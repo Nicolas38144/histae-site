@@ -42,7 +42,7 @@ Biographies and profile answers are analysed by rules targeting spam, insults, p
 
 ## 4. Plans and payments
 
-The Free plan allows profile creation, matching and initial conversations. Premium is offered in monthly and annual plans without a new free trial. Purchases take place only in the app through the App Store or Google Play. The chosen store shows the applicable prices, currency and terms before confirmation. Subscriptions cannot be purchased or renewed on the website.
+The Free plan allows profile creation, matching and initial conversations. Premium is offered in monthly and annual plans without a new free trial. Purchases take place only in the app through the App Store or Google Play. The chosen store shows the applicable prices, currency and terms before confirmation.
 
 **Validation in progress.** Final contractual renewal, cancellation, refund and withdrawal terms, any exceptions, and consumer mediation information remain to be finalised. They must match the payment process actually deployed and preserve applicable mandatory rights.
 

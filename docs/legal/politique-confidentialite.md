@@ -52,7 +52,7 @@ Une modification importante des finalités, destinataires, durées ou droits fer
 
 ## 6. Cookies du site
 
-Le site Histae n’utilise pas de traceurs publicitaires ni de mesure d’audience. La gestion du compte utilise un cookie de connexion nommé `__Host-histae_billing`, contenant uniquement un identifiant de session aléatoire associé au compte côté serveur. Il est déposé après validation du code SMS et permet de réaliser les actions demandées sur les données ou le compte. Il expire après 30 minutes, ou est supprimé à la déconnexion et lors de l’acceptation de la suppression du compte.
+Le site Histae n’utilise pas de traceurs publicitaires ni de mesure d’audience. La gestion du compte utilise un cookie de connexion nommé `__Host-histae_account`, contenant uniquement un identifiant de session aléatoire associé au compte côté serveur. Il est déposé après validation du code SMS et permet de réaliser les actions demandées sur les données ou le compte. Il expire après 30 minutes, ou est supprimé à la déconnexion et lors de l’acceptation de la suppression du compte.
 
 Ce cookie est protégé par les attributs `HttpOnly`, `Secure` et `SameSite=Strict` : il n’est pas lisible par les scripts de la page et n’est envoyé qu’en HTTPS, avec une restriction des envois depuis d’autres sites. Il ne contient ni numéro de téléphone, ni code SMS, ni jeton de connexion de l’application mobile, ni donnée bancaire. Les challenges SMS expirent au plus après dix minutes ; les sessions et challenges expirés sont supprimés par une passe de maintenance. Le choix de langue figure dans l’adresse de la page et ne nécessite pas de cookie.
 

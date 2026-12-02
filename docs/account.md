@@ -19,11 +19,10 @@ Only the `account` and `privacy` scopes are supported. Requests stay on the same
 reject redirects, include same-origin credentials and bypass caches. `lib/account-data.ts`
 validates the responses; `hooks/use-account-data.ts` owns the interaction state.
 
-The current API retains historical configuration names: `WEB_BILLING_ORIGIN` must equal the
-website origin, and the cookie is `__Host-histae_billing` in HTTPS (`histae_billing` in local
-HTTP development). These names are part of the API authentication contract, not a website
-payment feature. Account/privacy handlers work with `WEB_BILLING_ENABLED=false`. Do not
-rename the cookie in website documentation without a matching API change.
+Set the API's `WEB_ACCOUNT_ORIGIN` to the exact browser origin. The API sets
+`__Host-histae_account` over HTTPS and `histae_account` for local HTTP development.
+The [API contract](../../histae-api-rust/docs/api/http-contract.md#gestion-des-données-depuis-le-site)
+describes the request and response fields.
 
 ## Supported operations
 
@@ -36,7 +35,7 @@ rename the cookie in website documentation without a matching API change.
 | POST | `/api/web/privacy/deletion-token` | Issue a one-time account-deletion confirmation token |
 | DELETE | `/api/web/privacy/account` | Accept background erasure and expire the session |
 
-Deletion requires a separate confirmation by typing HISTAE. A successful account request
+Account erasure requires a separate confirmation by typing HISTAE. A successful account request
 returns `202` and an in-progress receipt, not proof that all background cleanup has finished.
 A lost destructive response is never retried automatically or shown as confirmed success.
 Session expiry returns the user to sign-in. Sign-out and erasure do not require browser storage.
@@ -48,12 +47,9 @@ Public plan cards show reference EUR prices, link to app availability and make n
 session requests. Store help links open the official subscription settings. Account deletion does not cancel those
 store subscriptions automatically.
 
-Deploy the fresh export and generated security headers together, replacing the old artifact.
-The outer proxy must forward only the account/privacy web scopes needed by the site, preserve
-Origin and cookie headers and bypass caches. Remove any former website-payment proxy rules.
-The retired localized and neutral payment pages must return 404. The postbuild check and
-export suite reject leftover pages, including slash and index.html variants.
+Deploy the export and generated security headers together. Follow the [API routing instructions](deployment.md#api-routing)
+to preserve the origin and cookie headers and bypass caches.
 
-Run the account, web-client, security, marketing and export regression tests documented in
-[Development](development.md#checks). They use synthetic responses and do not send SMS or
-perform production account deletion. Verify the deployed API origin, cookies and headers separately.
+Run the unit, browser and export suites listed in [Development](development.md#checks).
+Browser fixtures simulate account responses. Verify the deployed API origin, cookies and headers
+and exercise the account flows in the intended test environment.

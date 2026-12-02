@@ -42,7 +42,7 @@ Les biographies et réponses de profil sont analysées par des règles visant no
 
 ## 4. Offres et paiements
 
-L’offre Free permet de créer un profil, former un match et commencer à échanger. Premium est proposé en formules mensuelle et annuelle, sans nouvel essai gratuit. Les achats se font uniquement dans l’application via l’App Store ou Google Play. Le store choisi présente les prix, la devise et les conditions applicables avant confirmation. Aucun achat ni renouvellement d’abonnement ne se fait sur le site.
+L’offre Free permet de créer un profil, former un match et commencer à échanger. Premium est proposé en formules mensuelle et annuelle, sans nouvel essai gratuit. Les achats se font uniquement dans l’application via l’App Store ou Google Play. Le store choisi présente les prix, la devise et les conditions applicables avant confirmation.
 
 **En cours de validation.** Les conditions contractuelles définitives de renouvellement, résiliation, remboursement, droit de rétractation et exceptions éventuelles, ainsi que les informations de médiation de la consommation, restent à finaliser. Elles doivent correspondre au parcours de paiement effectivement déployé et préserver les droits impératifs applicables.
 

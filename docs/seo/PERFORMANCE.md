@@ -2,7 +2,9 @@
 
 ## Protocole
 
-Ces chiffres comparent l’état antérieur au chantier SEO au commit `9aa1a0f`. Le [contre-audit](CONTRE-AUDIT.md) compare séparément ce commit à la version révisée.
+Le tableau conserve les mesures du 2 décembre 2026 pour les pages toujours publiées. Pour établir
+une nouvelle référence, servir l’export avec Caddy et sa CSP, utiliser le même profil Lighthouse
+mobile et répéter les mesures sur chaque version.
 
 Mesures du 2 décembre 2026 avec Lighthouse 13.6.0 en profil mobile, Microsoft Edge 158 et Caddy 2.11.7. Le même poste a servi l’export avant et après intervention, avec la CSP et le Caddyfile propres à chaque version. Deux passages ont été effectués sur l’accueil français. Les autres pages ont un passage indicatif. Une mesure séparée a été réalisée sur l’accueil français de production en deux passages.
 
@@ -19,8 +21,6 @@ Mesures du 2 décembre 2026 avec Lighthouse 13.6.0 en profil mobile, Microsoft E
 | Accueil EN | 100 → 100 | 754 → 753 ms | 0 → 0 | 17 → 21 ms | 743 → 416 Kio |
 | Accueil ES | 83 → 96 | 4 675 → 2 854 ms | 0 → 0 | 21 → 43 ms | 745 → 418 Kio |
 | Accueil IT | 83 → 96 | 4 657 → 2 779 ms | 0 → 0 | 13 → 26 ms | 737 → 410 Kio |
-| Liste des guides FR | — → 100 | — → 753 ms | — → 0 | — → 15 ms | — → 278 Kio |
-| Article Slow dating | — → 100 | — → 752 ms | — → 0 | — → 43 ms | — → 290 Kio |
 
 Le gain sur le volume local correspond principalement à l’ajout de gzip pour les réponses JavaScript, confirmé sur Caddy par le type MIME et l’en-tête de compression. Le cache immutable des assets versionnés a été testé, y compris les réponses conditionnelles 304. Le protocole initial n’isole pas la contribution du préchargement des liens. En production, la compression au CDN est distincte. L’accueil public initial a obtenu 100 en performance, SEO et accessibilité lors des deux passes, 977 à 992 ms de LCP et 417 315 à 422 455 octets transférés.
 
@@ -41,7 +41,9 @@ Le script SEO calcule les octets gzip à partir des fichiers JS, CSS et HTML ini
 
 ## Accessibilité
 
-Lighthouse a mesuré 100 en SEO et en accessibilité, et 96 en bonnes pratiques, sur chaque page locale testée avant et après. Axe 4.14.0 a détecté 18 occurrences d’un même écart de libellé du sélecteur de langue lors des 18 contrôles initiaux. L’export de `9aa1a0f` comporte zéro occurrence sur 22 contrôles à 375 et 1440 px, guides inclus. Les contrôles de débordement à 320, 375, 390, 768, 1024 et 1440 px donnent zéro débordement sur 54 vues avant et 66 vues après.
+Comparer les résultats Axe sur des vues mobiles et de bureau, vérifier le nom accessible du
+sélecteur de langue et contrôler le débordement horizontal de 320 à 1440 px. La suite navigateur
+vérifie l’ouverture du menu mobile au clavier sans JavaScript.
 
 ## Suivi et limites
 

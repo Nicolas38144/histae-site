@@ -2,9 +2,7 @@
 
 [Documentation](README.md#documentation)
 
-This is the remaining release backlog, not a history of completed changes. Marketing and legal
-content is statically exported in four languages. Account management depends on the API through
-a same-origin proxy. Keep product availability and deployed behavior distinct from local code.
+This backlog tracks release work for the four-language site and its same-origin API integration.
 
 ## Priorities
 
@@ -21,7 +19,7 @@ a same-origin proxy. Keep product availability and deployed behavior distinct fr
 
 - Confirm publisher details, support/privacy/security contacts and website-specific notices.
 - Reconcile actual server/CDN logging, session cookies, processors and retention with the documents.
-- Review the four legal documents and translations, record approval and align published API versions.
+- Review the six legal documents and their translations. Record approval and align the four API versions.
 - Define version history and explicitly review indexing after approval.
 
 Done when the [legal workflow](docs/legal/README.md) has an identified owner and reviewed content
@@ -49,11 +47,8 @@ accurately. Fixture tests alone do not establish deployed API behavior.
 
 ## S04: automated quality
 
-- Extend static validation to missing internal assets/links and preserve retired-route checks.
-- Add runtime checks for empty translations where TypeScript shape checks are insufficient.
-- Validate structured data and social images, and add targeted navigation/accessibility regressions.
-- Consolidate release checks when the workflow needs it; keep production dependency review separate
-  from visitor page loads.
+- Keep static checks aligned with the published routes, metadata, assets and translations.
+- Add focused coverage when a change introduces a new release risk.
 
 Preserve the existing SEO, account and privacy regression checks. Done when important content and navigation
 errors fail the release checks without introducing a broad test suite for every visual change.
@@ -61,7 +56,8 @@ errors fail the release checks without introducing a broad test suite for every 
 ## S05: accessibility and performance
 
 - Agree supported devices, browsers and measurable asset/performance budgets.
-- Keep the focused keyboard, mobile overflow, image loading and reduced-motion checks in `tests/marketing.spec.ts`.
+- Keep keyboard navigation covered by `tests/mobile-navigation.spec.ts`. Check mobile overflow,
+  reduced motion and image loading when reviewing layout changes.
 - Complete manual screen-reader, zoom, contrast and cross-browser checks on representative devices.
 - Measure the hosted mobile experience, image loading and behavior on slow connections.
 

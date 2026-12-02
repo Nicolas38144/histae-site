@@ -52,7 +52,7 @@ Una modifica importante delle finalità, dei destinatari, delle durate o dei dir
 
 ## 6. Cookie del sito
 
-Il sito Histae non utilizza strumenti di tracciamento pubblicitario o di misurazione del pubblico. La gestione dell’account utilizza un cookie di accesso denominato `__Host-histae_billing`, contenente soltanto un identificatore di sessione casuale associato all’account sul server. Viene impostato dopo la convalida del codice SMS e consente le azioni richieste sui dati o sull’account. Scade dopo 30 minuti o viene eliminato alla disconnessione e quando viene accettata l’eliminazione dell’account.
+Il sito Histae non utilizza strumenti di tracciamento pubblicitario o di misurazione del pubblico. La gestione dell’account utilizza un cookie di accesso denominato `__Host-histae_account`, contenente soltanto un identificatore di sessione casuale associato all’account sul server. Viene impostato dopo la convalida del codice SMS e consente le azioni richieste sui dati o sull’account. Scade dopo 30 minuti o viene eliminato alla disconnessione e quando viene accettata l’eliminazione dell’account.
 
 Questo cookie ha gli attributi `HttpOnly`, `Secure` e `SameSite=Strict`: gli script della pagina non possono leggerlo e viene inviato solo tramite HTTPS, con restrizioni all’invio da altri siti. Non contiene numero di telefono, codice SMS, token di autenticazione dell’app mobile o dati bancari. Le richieste SMS scadono entro dieci minuti; la manutenzione elimina le sessioni e le richieste scadute. La lingua scelta è contenuta nell’indirizzo della pagina e non richiede un cookie.
 

@@ -52,7 +52,7 @@ Un cambio importante de las finalidades, destinatarios, plazos o derechos será 
 
 ## 6. Cookies del sitio
 
-El sitio Histae no utiliza rastreadores publicitarios ni de medición de audiencia. La gestión de la cuenta utiliza una cookie de acceso llamada `__Host-histae_billing`, que contiene únicamente un identificador de sesión aleatorio vinculado a la cuenta en el servidor. Se instala tras validar el código SMS y permite realizar las acciones solicitadas sobre los datos o la cuenta. Caduca después de 30 minutos o se elimina al cerrar la sesión y cuando se acepta la eliminación de la cuenta.
+El sitio Histae no utiliza rastreadores publicitarios ni de medición de audiencia. La gestión de la cuenta utiliza una cookie de acceso llamada `__Host-histae_account`, que contiene únicamente un identificador de sesión aleatorio vinculado a la cuenta en el servidor. Se instala tras validar el código SMS y permite realizar las acciones solicitadas sobre los datos o la cuenta. Caduca después de 30 minutos o se elimina al cerrar la sesión y cuando se acepta la eliminación de la cuenta.
 
 Esta cookie tiene los atributos `HttpOnly`, `Secure` y `SameSite=Strict`: los scripts de la página no pueden leerla y solo se envía mediante HTTPS, con restricciones para su envío desde otros sitios. No contiene número de teléfono, código SMS, token de autenticación de la aplicación móvil ni datos bancarios. Los desafíos SMS caducan como máximo a los diez minutos; el mantenimiento elimina sesiones y desafíos caducados. La elección del idioma figura en la dirección de la página y no requiere una cookie.
 

@@ -42,7 +42,7 @@ Le biografie e le risposte del profilo vengono analizzate tramite regole contro 
 
 ## 4. Piani e pagamenti
 
-Il piano Free consente di creare un profilo, formare un match e iniziare a conversare. Premium è disponibile con piani mensile e annuale, senza un nuovo periodo di prova gratuito. Gli acquisti avvengono soltanto nell’app tramite App Store o Google Play. Lo store scelto mostra prezzi, valuta e condizioni applicabili prima della conferma. Non è possibile acquistare o rinnovare abbonamenti sul sito.
+Il piano Free consente di creare un profilo, formare un match e iniziare a conversare. Premium è disponibile con piani mensile e annuale, senza un nuovo periodo di prova gratuito. Gli acquisti avvengono soltanto nell’app tramite App Store o Google Play. Lo store scelto mostra prezzi, valuta e condizioni applicabili prima della conferma.
 
 **In corso di validazione.** Le condizioni contrattuali definitive di rinnovo, disdetta, rimborso, recesso ed eventuali eccezioni, insieme alle informazioni sulla mediazione per i consumatori, restano da finalizzare. Devono corrispondere al percorso di pagamento effettivamente implementato e preservare i diritti inderogabili applicabili.
 

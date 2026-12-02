@@ -15,9 +15,8 @@ neither localStorage nor sessionStorage is required, including for sign-out and 
 
 Account/privacy handlers require the exact configured website origin on mutations and a valid
 session for private actions. Cookies are HttpOnly, SameSite=Strict and host-scoped with Secure in
-the production configuration. The current API retains the historical cookie/configuration names
-documented in the [account guide](account.md). These observations are a code review, not a test
-of the deployed API. No real SMS or production account operations were run for this website change.
+the production configuration. See the [account guide](account.md#authentication-and-requests) for
+the cookie and API configuration.
 
 ## Static content security policy
 
@@ -40,21 +39,14 @@ script element and create another HTML element. This defense is retained alongsi
 
 ## Dependencies and environment files
 
-The 2026-12-02 review moved Next.js and eslint-config-next from 16.4.1 to 16.4.6 and updated
-the lint dependency paths for cross-spawn, zod and minimatch. The patch incorporates the security
-fixes listed in the [Next.js 16.4.5 release](https://github.com/vercel/next.js/releases/tag/v16.4.5).
-Both production-only and full pnpm registry audits returned zero known advisories on the new
-lockfile. These results cover the JavaScript dependency graph at the time of the check. The
-Caddy image, the runtime infrastructure and the Rust API have separate release checks.
+Use `package.json` and `pnpm-lock.yaml` to identify the installed dependencies and run both
+registry audits below after dependency changes. The audits cover the JavaScript dependency
+graph. The Caddy image, runtime infrastructure and Rust API have separate release checks.
 
-`.gitignore` and `.dockerignore` exclude .env and .env.*. No example environment file is
-created. Ignore rules cannot remove a file already committed or revoke a leaked secret:
-any suspected historical exposure requires a separate review and rotation. No Git history
-or private environment content was examined by this change.
+`.gitignore` and `.dockerignore` exclude `.env` and `.env.*`. Review suspected secret exposure
+and rotate the affected credentials.
 
-References: [Next.js security release](https://nextjs.org/blog/nextjs-security-update-october-14-2026),
-[braces advisory](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm),
-[CSP script hashes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src).
+[CSP script hashes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src)
 
 ## Checks
 
@@ -69,8 +61,8 @@ pnpm audit
 
 The export suite serves the built files with the generated policies on localhost. Two browser
 scenarios exercise the language dialog and account page under the CSP, including blocking injected
-scripts and event handlers. Checks without a browser validate hashes, header sizes and the 404
-responses for retired URLs. The suite uses synthetic API responses and a local Node test server.
+scripts and event handlers. Checks without a browser validate hashes, header sizes and HTTP 404
+responses. The suite uses synthetic API responses and a local Node test server.
 
 For the actual runtime, build and validate the image with Docker:
 
@@ -79,6 +71,5 @@ docker build -t histae-site .
 docker run --rm --entrypoint caddy histae-site validate --config /etc/caddy/Caddyfile --adapter caddyfile
 ```
 
-Caddy 2.11.7 was verified locally using the released binary and a local bind address with the
-production configuration and generated export. After deployment, verify the CSP, cache and referrer headers, cookies
-and API origin checks through the CDN. Exercise real account flows in the intended test environment.
+After deployment, verify the CSP, cache and referrer headers, cookies and API origin checks
+through the CDN. Exercise real account flows in the intended test environment.

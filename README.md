@@ -19,11 +19,11 @@ pnpm dev
 ```
 
 Open the local URL printed by Next.js. Marketing and legal pages work without an API.
-Account management requires the API; see the [account guide](docs/account.md).
+Account management requires the [Histae API](docs/account.md).
 
 ## Documentation
 
-| Guide | Purpose |
+| Document | Purpose |
 | --- | --- |
 | [Development](docs/development.md) | Structure, translations, design, screenshots and checks |
 | [Account](docs/account.md) | Web authentication, data deletion and account erasure |
@@ -61,9 +61,7 @@ acknowledges acceptance of background erasure, rather than claiming that cleanup
 Neither paid access nor completed onboarding is required. Apple/Google subscriptions must be
 cancelled in their store.
 
-Deploy the API, site and reverse proxy together. The proxy must forward `/api/web/account/*` and
-`/api/web/privacy/*`. Remove former website-payment proxy rules. No database reset or migration is needed.
-`WEB_BILLING_ORIGIN` must match the website origin even if `WEB_BILLING_ENABLED=false`.
+Deploy compatible versions of the API, site and reverse proxy. See [API routing and configuration](docs/deployment.md#api-routing).
 
 Once deployed, the Google Play account-deletion URL can point to
 `https://www.histae.com/fr/account/data/#delete-account` and its optional partial-data-deletion URL

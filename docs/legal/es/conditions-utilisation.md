@@ -42,7 +42,7 @@ Las biografías y respuestas del perfil se analizan mediante reglas dirigidas al
 
 ## 4. Planes y pagos
 
-El plan Free permite crear un perfil, formar un match y comenzar a conversar. Premium se ofrece en planes mensual y anual, sin un nuevo período de prueba gratuito. Las compras se realizan únicamente en la aplicación mediante App Store o Google Play. La tienda elegida muestra los precios, la moneda y las condiciones aplicables antes de confirmar. No se pueden comprar ni renovar suscripciones en el sitio web.
+El plan Free permite crear un perfil, formar un match y comenzar a conversar. Premium se ofrece en planes mensual y anual, sin un nuevo período de prueba gratuito. Las compras se realizan únicamente en la aplicación mediante App Store o Google Play. La tienda elegida muestra los precios, la moneda y las condiciones aplicables antes de confirmar.
 
 **En proceso de validación.** Las condiciones contractuales definitivas de renovación, cancelación, reembolso, desistimiento y posibles excepciones, así como la información sobre mediación de consumo, siguen pendientes de finalización. Deben corresponder al proceso de pago realmente implantado y respetar los derechos imperativos aplicables.
 

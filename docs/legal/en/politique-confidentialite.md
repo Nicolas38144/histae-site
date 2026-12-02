@@ -52,7 +52,7 @@ A significant change to purposes, recipients, retention periods or rights will b
 
 ## 6. Website cookies
 
-The Histae website does not use advertising or audience measurement trackers. Account management uses a sign-in cookie named `__Host-histae_billing`, containing only a random session identifier linked to the account on the server. It is set after SMS code validation and enables requested actions on account data or the account itself. It expires after 30 minutes or is deleted on sign-out and when account deletion is accepted.
+The Histae website does not use advertising or audience measurement trackers. Account management uses a sign-in cookie named `__Host-histae_account`, containing only a random session identifier linked to the account on the server. It is set after SMS code validation and enables requested actions on account data or the account itself. It expires after 30 minutes or is deleted on sign-out and when account deletion is accepted.
 
 This cookie has the `HttpOnly`, `Secure` and `SameSite=Strict` attributes: page scripts cannot read it, and it is sent only over HTTPS, with restrictions on sending it from other websites. It contains no phone number, SMS code, mobile app authentication token or banking data. SMS challenges expire within ten minutes; maintenance removes expired sessions and challenges. The language choice is part of the page address and does not require a cookie.
 

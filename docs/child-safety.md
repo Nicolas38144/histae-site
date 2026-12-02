@@ -73,10 +73,6 @@ check the mailbox, and ensure the responsible person can carry out the removal/r
 before self-certifying the corresponding boxes. Also configure the Play age restriction for
 an adults-only dating app; the public policy is not a substitute for that console setting.
 
-The app changes require a new signed bundle. If build number `1` was already uploaded, use a
-new build number instead of attempting to reuse it. API and dashboard source code were not
-changed for this work, and no API tests, deployment or authority report were performed.
-
 Official operational references:
 
 - [Reporting illegal online content in France](https://www.service-public.gouv.fr/particuliers/vosdroits/F31979)

@@ -28,19 +28,19 @@ not to the static Caddy service. Preserve methods, request bodies, Origin, cooki
 Bypass CDN caching for these endpoints and retain API `no-store` responses and Set-Cookie headers.
 The site's Caddyfile does not provide this proxy route.
 
-Align the API's configured website origin with the public site origin. Its current setting is
-`WEB_BILLING_ORIGIN`, also used for account management with `WEB_BILLING_ENABLED=false`.
-Remove any former website-payment proxy routes. Keep session secrets on the API side.
+Set `WEB_ACCOUNT_ORIGIN` in the API to the public website origin, `https://www.histae.com`.
+Keep session secrets on the API side.
 
 ## Routes, headers and cache
 
 The canonical origin is `https://www.histae.com`. The non-www host redirects there with the path and
-query intact. Caddy selects a supported language for `/`, serves static directories with trailing
-slashes. Retired page names and former French legal URL aliases are not served.
+query intact. Caddy selects a supported language for `/` and serves static directories with trailing
+slashes. `config/site.json` defines the localized site and legal routes.
 
 The Caddyfile defines CSP, anti-framing, MIME sniffing protection, cross-origin policies and browser
 permissions. Account pages additionally use `Referrer-Policy: no-referrer`, `Cache-Control: no-store`
-and `X-Robots-Tag: noindex, follow`. Public assets have a one-day cache lifetime. Missing pages must
+and `X-Robots-Tag: noindex, follow`. Public assets at stable URLs have a one-day cache lifetime.
+Versioned `/_next/static/` files have an immutable one-year cache lifetime. Missing pages must
 retain a 404 status, and private paths and source maps must not be served.
 
 Verify the actual public responses: the static build cannot prove proxy or CDN behavior. Configure
@@ -53,8 +53,9 @@ JSON access logs. It keeps status, duration, numeric metrics, normalized method,
 a validated API request UUID. Do not reintroduce full URLs, query strings, IP addresses or cookies
 through another log sink. The public proxy and CDN need their own corresponding review.
 
-Shared infrastructure is documented in the API's [Caddy migration guide](../../histae-api-rust/docs/caddy-migration.md).
-The website repository does not define Docker log rotation or the entire hosting stack.
+See the [reverse proxy documentation](../../histae-reverse-proxy/README.md) for shared infrastructure
+and the [API deployment guide](../../histae-api-rust/docs/deployment/container-deployment.md) for
+the upstream service.
 
 ## Release verification
 
@@ -66,18 +67,7 @@ fictional screenshots and legal content with their owners.
 
 After deployment, check representative pages and an unknown URL, canonical and language redirects,
 account API routing, cookies, cache bypass and security headers. Exercise SMS sign-in, partial deletion,
-confirmed account erasure and sign-out in the intended test environment. Confirm retired payment
-addresses return 404. A local fixture test is not evidence of deployed account behavior.
+confirmed account erasure and sign-out in the intended test environment.
 
 Keep an identifiable previous artifact and verify the rollback procedure. Use the shared Histae
-monitoring setup for availability and certificates without introducing visitor tracking by default.
-Current release work belongs in the [roadmap](../roadmap.md), not in a dated README activity log.
-
-## Security page and retired addresses
-
-`/{locale}/security/` is the single project, safety and privacy page. `/about` and localized
-About paths are removed, including slash and `/index.html` variants. Former French legal URL
-aliases are also removed; current legal route names are defined in `config/site.json`.
-Retired addresses return 404 with no redirect or exported fallback. Deploy the Caddyfile with
-the fresh export, replacing older artifacts. The export check rejects retired HTML documents.
-Navigation, FAQ, canonicals and the sitemap use Security; `#privacy` and `#source-code` are its anchors.
+monitoring setup for availability and certificates. The [roadmap](../roadmap.md) tracks pending release work.

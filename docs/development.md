@@ -13,7 +13,7 @@
 | `config/site.json` | Locales, routes, repositories, marketing values and legal mappings |
 | `messages/{locale}/` | Translation files grouped by domain |
 | `i18n/` | next-intl routing and request configuration |
-| `public/` | Local fonts, branding and screenshots |
+| `public/` | Branding, app screenshots, crawler rules and the AdMob declaration |
 | `docs/legal/` | Markdown sources rendered as public legal pages |
 | `scripts/` | Static SEO checks and screenshot conversion |
 | `tests/` | Focused protocol and browser tests |
@@ -21,9 +21,7 @@
 Pages and presentation components remain Server Components unless state, events or browser APIs
 require a client boundary. Keep transport, parsing and storage out of presentation components.
 Read any project instructions and the relevant installed Next.js guide before changing framework
-behavior. Automatic `AGENTS.md` generation is disabled with `agentRules: false` in `next.config.ts`.
-On the next development-server startup, Next.js removes its managed block and deletes the file
-if it contains nothing else; handwritten project instructions are preserved.
+behavior. `next.config.ts` sets `agentRules: false` to disable automatic instruction-file generation.
 
 ## Content and translations
 
@@ -37,8 +35,7 @@ API for a release. Reference Premium prices in EUR are stored in cents in `confi
 seed in `db/002_insert_postgres.sql`; do not use synthetic app test fixtures as price sources.
 `lib/pricing.ts` builds static card content, rendered by `PricingCards` without client-side requests.
 Cards show the reference amounts with localized billing periods and link to app availability.
-The App Store or Google Play shows the applicable purchase prices and terms
-before an in-app purchase. Structured data includes only the static free offer.
+The App Store or Google Play shows the applicable purchase prices and terms before an in-app purchase.
 
 Keep route and legal source identifiers stable. Public legal text has a separate
 [publication workflow](legal/README.md); its language is independent of the English developer docs.
@@ -60,7 +57,7 @@ The logo is the open book. The name is an optional accompanying signature:
 - `lib/branding.ts`: shared favicon and Apple touch icon metadata.
 
 The manifest uses explicit PNG icon sizes. Keep native app icons and site assets consistent.
-The narrow mobile header uses the standalone book. Keep fonts and brand assets local.
+The narrow mobile header uses the standalone book. The site uses system fonts and local brand assets.
 
 ## App screenshots
 
@@ -101,7 +98,7 @@ If invoking Next.js directly, run that postbuild script separately. See [SEO](se
 for its coverage and production checks. The same postbuild also generates the per-page CSP map
 in `.generated/`; keep it with the matching HTML when deploying or rolling back.
 
-Run the validation, JSON-LD and HTTP client unit tests without a browser or a local server:
+Run the SEO, JSON-LD, account response and HTTP client checks without a browser or a local server:
 
 ```bash
 pnpm test:unit
@@ -119,30 +116,22 @@ Playwright starts a dedicated local development server. Account fixtures simulat
 sending SMS or deleting real accounts. Add regression tests for important behavior, rather than testing
 every presentation change. Report what ran; do not treat fixture tests as production verification.
 
-Run `pnpm build` before the export checks. The export suite runs two browser scenarios for
-the CSP and two checks for the generated headers and retired URLs. To run just the browser tests
-against the export, select `tests/export-security.spec.ts`.
+Run `pnpm build` before the export suite. It verifies the generated CSP headers, HTTP 404 responses
+and browser behavior under the CSP.
 
 ```bash
 pnpm exec playwright test --config=playwright.export.config.ts
 ```
 
-See [Security](security.md) for the separate runtime validation and outstanding dependency finding.
+See [Security](security.md#checks) for Caddy and dependency checks.
 
 Generated `.next/`, `out/`, `.generated/` and TypeScript build caches are not source files. Dependencies and the
 lockfile should stay aligned with the package manager declared in `package.json`.
 
-## Accessibility and weight of the current export
+## Accessibility and performance
 
-The local export was checked on 2026-10-23 with Edge and axe-core 4.13.0: ten representative
-routes, desktop and 375 px mobile, using the WCAG 2 A/AA and 2.1 AA rule sets. No automated
-violations or horizontal overflow were reported in those twenty views. The mobile browser test
-checks keyboard navigation with JavaScript disabled.
-
-The twenty localized WebP screenshots were refreshed from the current app on 2026-11-06.
-Lazy loading is retained except for the hero. Keep each capture below 100 KiB when refreshing
-them, and check the actual page request mix after layout or dependency changes. Local asset
-sizes do not establish hosted Core Web Vitals or performance on a slow mobile connection.
+The mobile browser test checks keyboard navigation with JavaScript disabled. Use the
+[performance and accessibility procedure](seo/PERFORMANCE.md) when changing layout or dependencies.
 
 Manual screen-reader, 200% zoom, touch/device and cross-browser review remain release checks.
 Verify deployed account authentication, API origin checks and headers in the intended environment;
@@ -175,9 +164,9 @@ public download badge or infer an enrolment URL from the package name. The owner
 Google Play listing is stored in `config/site.json` under `mobilePlatforms.android.testUrl` and displayed
 with an invited-tester label. Opening it does not grant test access. iOS remains in preparation.
 When access changes, update availability, home, footer, FAQ and SEO together. Keep test access
-distinct from a free Premium trial.
+distinct from Premium access.
 
-The product copy now covers reading controls, saved message/answer drafts, unread counts,
+The product copy covers reading controls, saved message/answer drafts, unread counts,
 profile access from chats, withdrawal/replacement of shared photos and the continuation action
 inside the composer. Notification copy describes implemented events, not proof of deployment
 or real-device delivery; those checks remain in the app/API release checklist.
@@ -185,8 +174,8 @@ or real-device delivery; those checks remain in the app/API release checklist.
 ## Content ownership and regression scope
 
 `FeaturePage` and `SecurityPage` own their typed translation blocks and page composition.
-The unified Security page includes the project rationale, consent controls, account access, data
-rights and source-code section. The former About page is removed and returns 404; it has no redirect or fallback document.
+The Security page includes the project rationale, consent controls, account access, data rights
+and the source-code section. Its anchors include `#privacy` and `#source-code`.
 `InformationPage` supplies only the shared frame; `AppStory`, `StoryPassage` and `StoryDetails`
 render provided content without selecting blocks by unchecked strings. Only credit text needs
 commercial interpolation. Availability remains in `DownloadPage`.
@@ -194,7 +183,5 @@ commercial interpolation. Availability remains in `DownloadPage`.
 Import account transport from `lib/web-client.ts` and account response validation from `lib/account-data.ts`.
 Branding owns the real social image and its dimensions; the export check verifies the image exists.
 
-Keep security, account authentication, privacy and retired-route regression tests.
-Regression tests assert behavior and asset loading. They no longer write manual screenshots on
-each run; use a deliberate browser capture when reviewing a design. Availability checks protect
-invited access and store destinations without comparing the page to its own translation files.
+The export audit checks the availability pages and referenced assets. Capture screenshots separately
+when reviewing a visual change.

@@ -20,14 +20,14 @@ French originals are in this directory. Translations are in `en/`, `es/` and `it
 | `protocole-forces-ordre.md` | `law-enforcement-policy/` | No separate API variable |
 
 Each of the four API prefixes has `_VERSION` and `_URL` settings. Do not rename sources or public routes as part of a documentation cleanup. The footer and language selector link to rendered HTML pages.
-Retired French route aliases return 404.
 
 The public support and privacy contact is [support.histae@gmail.com](mailto:support.histae@gmail.com).
 The footer and subscription help use `supportEmail` in `config/site.json`; keep the contact links in all four document languages and the app's `SUPPORT_EMAIL` aligned when it changes.
 
 ## Review and publication
 
-Public draft banners have been removed. Missing information uses the localized equivalent of “Validation in progress.” This wording does not mean the documents have been approved. The pages remain `noindex, follow` and are excluded from the sitemap.
+Pending information uses the localized equivalent of “Validation in progress.” The pages use
+`noindex, follow` and are excluded from the sitemap.
 
 Use Histae as the service/publisher name; keep the publisher/controller's legal identity and address separately marked as pending until the owner supplies them. Do not replace approval, version, retention or contractual placeholders with the brand name.
 
@@ -39,7 +39,8 @@ Their publication does not change API consent versions or establish legal approv
 The build checks legal page metadata and footer destinations in the static export for all four languages.
 The publisher/controller identity, version approval and final mobile subscription terms still require completion. An operational owner must validate request authentication, secure transmission, preservation and logging procedures before representing them as operational.
 
-The website supports account/data management only. Purchases and subscription management take place through the mobile app and its Apple/Google store. The privacy policy describes the remaining account-authentication cookie; no payment retry storage remains in the website.
+Purchases and subscription management take place through the mobile app and its Apple/Google store.
+The privacy policy describes the website's account-authentication cookie.
 See the [account guide](../account.md) for its API contract and deployment requirements.
 
 ## Finalization checks
@@ -56,7 +57,10 @@ they are not replaced by these four app documents.
 
 See the [4 November 2026 API alignment review](api-alignment.md) for factual corrections, source references and outstanding operational/legal decisions. Keep age/identity checks, photo moderation, approximate presence, report/appeal procedures and provider prices aligned across all four languages.
 
-Use the API [HTTP contract](../../../histae-api-rust/docs/http-contract.md), [continuation and rewards guide](../../../histae-api-rust/docs/continuation-and-rewards.md) and [billing guide](../../../histae-api-rust/docs/store-billing.md), together with the current privacy maintenance implementation and actual provider configuration. These are inputs for review, not proof of legal compliance.
+Use the API [HTTP contract](../../../histae-api-rust/docs/api/http-contract.md),
+[continuation and rewards guide](../../../histae-api-rust/docs/features/continuation-and-rewards.md)
+and [store purchases guide](../../../histae-api-rust/docs/features/store-billing.md),
+together with the current privacy maintenance implementation and actual provider configuration.
 
 Keep translations aligned when changing continuation decisions, per-participant credit use, rewarded advertising, retention or payments. Mobile purchases use Apple/Google; website account management uses UUID/phone/SMS authentication. Documentation edits do not change published API consent versions, advertising settings or legal approval references.
 
