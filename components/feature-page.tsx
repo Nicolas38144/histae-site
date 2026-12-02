@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getCommercialValues } from "../lib/plans";
+import { getGuides } from "../lib/guides";
+import { localePath } from "../lib/seo-routes";
 import { localizedHref, type Locale } from "../lib/site-config";
 import { getMessagesForLocale } from "../messages";
 import { AppStory, StoryDetails, StoryPassage } from "./app-story";
@@ -13,6 +15,7 @@ export async function FeaturePage({ locale }: { locale: Locale }) {
   const messages = getMessagesForLocale(locale);
   const page = messages.pages.feature;
   const blocks = page.blocks;
+  const bioGuide = getGuides(locale).find(guide => guide.id === "bio");
   const credits = {
     ...blocks.continuationCredits,
     text: t("pages.feature.blocks.continuationCredits.text", getCommercialValues()),
@@ -20,7 +23,9 @@ export async function FeaturePage({ locale }: { locale: Locale }) {
   return (
     <InformationPage locale={locale} page={page}>
       <ProductDemo copy={messages.discovery} />
-      <ProfileWritingGuide copy={messages.discovery} />
+      <ProfileWritingGuide copy={messages.discovery} guideLink={bioGuide && {
+        href: localePath(locale, `guides/${bioGuide.slug}`), title: bioGuide.title,
+      }} />
       <AppStory locale={locale} screen="feed" id="profile" main={blocks.profile}
         supporting={{ reading: blocks.reading, preferences: blocks.preferences }}
         more={{ discovery: blocks.discovery, location: blocks.location, stableDecisions: blocks.stableDecisions, pause: blocks.pause }} />

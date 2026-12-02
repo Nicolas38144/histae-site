@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { childSafetyHref, type Locale } from "../lib/site-config";
+import { accountDataHref, childSafetyHref, type Locale } from "../lib/site-config";
 import { getMessagesForLocale } from "../messages";
 import { AppStory, StoryPassage } from "./app-story";
 import { InformationPage } from "./information-page";
@@ -17,7 +17,10 @@ export function SecurityPage({ locale }: { locale: Locale }) {
         supporting={{ consentWithdrawal: blocks.consentWithdrawal }} reverse />
       <section className="shell editorial-pair">
         <StoryPassage block={blocks.passwordless} />
-        <StoryPassage block={blocks.rights} />
+        <div>
+          <StoryPassage block={blocks.rights} />
+          <Link className="text-link" href={accountDataHref(locale)} prefetch={false}>{messages.accountData.footer} →</Link>
+        </div>
       </section>
       <section className="shell credits-invitation" aria-labelledby="child-safety-title">
         <h2 id="child-safety-title">{messages.childSafety.title}</h2>

@@ -6,11 +6,11 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
   isLegalDocumentId,
-  legalDocumentHref,
   legalDocumentIds,
   readLegalDocument,
 } from "../../../../lib/legal-documents";
-import { defaultLocale, isLocale, localeConfig, locales, localizedHref, publicUrl } from "../../../../lib/site-config";
+import { createPathMetadata } from "../../../../lib/metadata";
+import { isLocale, localizedHref } from "../../../../lib/site-config";
 
 type LegalPageProps = { params: Promise<{ lang: string; document: string }> };
 
@@ -30,25 +30,7 @@ export async function generateMetadata({ params }: LegalPageProps): Promise<Meta
   const title = source.match(/^# (.+)/)?.[1] ?? t(`footer.legalLinks.${document}`);
   const description = `${t("footer.legalTitle")} — ${t(`footer.legalLinks.${document}`)}. Histae.`;
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `${publicUrl}${legalDocumentHref(lang, document)}`,
-      languages: Object.fromEntries([
-        ...locales.map((locale) => [locale, `${publicUrl}${legalDocumentHref(locale, document)}`]),
-        ["x-default", `${publicUrl}${legalDocumentHref(defaultLocale, document)}`],
-      ]),
-    },
-    openGraph: {
-      title,
-      description,
-      locale: localeConfig[lang].openGraph,
-      alternateLocale: locales.filter((locale) => locale !== lang).map((locale) => localeConfig[locale].openGraph),
-    },
-    twitter: { title, description },
-    robots: { index: false, follow: true },
-  };
+  return createPathMetadata(lang, `legal/${document}`, title, description, { indexable: false });
 }
 
 export default async function LegalPage({ params }: LegalPageProps) {

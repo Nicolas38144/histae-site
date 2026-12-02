@@ -28,7 +28,7 @@ Account management requires the API; see the [account guide](docs/account.md).
 | [Account](docs/account.md) | Web authentication, data deletion and account erasure |
 | [Security](docs/security.md) | Static CSP, dependency findings and security checks |
 | [Deployment](docs/deployment.md) | Static export, API routing, caching and release checks |
-| [SEO](docs/seo-indexation.md) | Canonical URLs, indexing rules and verification |
+| [SEO](docs/seo-indexation.md) | Audit, SEO checks, performance, publishing and indexation |
 | [Child safety](docs/child-safety.md) | Published standards, in-app reporting and operator procedure |
 | [Legal content](docs/legal/README.md) | Localized document sources and publication workflow |
 | [Roadmap](roadmap.md) | Remaining work and acceptance criteria |
@@ -44,6 +44,7 @@ and legal document mappings.
 Premium cards show the reference EUR catalogue prices from `config/site.json` and link to app availability;
 the applicable purchase price is confirmed by the mobile store in the app.
 `messages/` contains localized interface copy. Account data and sessions belong to the API.
+Guide copy lives in `content/guides/` with publication and translation data in `config/guides.json`.
 
 ## Account and data deletion
 

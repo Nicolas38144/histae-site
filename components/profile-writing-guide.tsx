@@ -1,8 +1,9 @@
 import type { AppMessages } from '../messages';
+import Link from 'next/link';
 
 type Copy = Pick<AppMessages['discovery'], 'guideTitle' | 'guideIntro' | 'tips' | 'guideEnd'>;
 
-export function ProfileWritingGuide({ copy }: { copy: Copy }) {
+export function ProfileWritingGuide({ copy, guideLink }: { copy: Copy; guideLink?: { href: string; title: string } }) {
   return (
     <section className="shell writing-guide" id="writing-guide" aria-labelledby="writing-title">
       <div className="section-heading">
@@ -15,6 +16,7 @@ export function ProfileWritingGuide({ copy }: { copy: Copy }) {
         ))}
       </div>
       <p className="writing-note">{copy.guideEnd}</p>
+      {guideLink && <Link className="text-link" href={guideLink.href} prefetch={false}>{guideLink.title} →</Link>}
     </section>
   );
 }

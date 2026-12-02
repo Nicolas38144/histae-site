@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import siteConfig from "../config/site.json";
 import { brandSocialImage } from "./branding";
+import { languageAlternates, localePath, localizedPaths } from "./seo-routes";
 import {
-  defaultLocale,
   localeConfig,
   locales,
   publicUrl,
@@ -11,50 +12,50 @@ import {
 } from "./site-config";
 
 export function absoluteLocalizedUrl(locale: Locale, routeId: SiteRouteId): string {
-  return absoluteLocalizedPathUrl(locale, siteRoutes[routeId].path);
-}
-
-function absoluteLocalizedPathUrl(locale: Locale, path: string): string {
-  return `${publicUrl}/${locale}/${path ? `${path}/` : ""}`;
+  return `${publicUrl}${localePath(locale, siteRoutes[routeId].path)}`;
 }
 
 export function createLocaleMetadata(locale: Locale, routeId: SiteRouteId, title: string, description: string): Metadata {
   return createPathMetadata(locale, siteRoutes[routeId].path, title, description);
 }
 
-export function createPathMetadata(locale: Locale, path: string, title: string, description: string, indexable = true): Metadata {
-  const canonical = absoluteLocalizedPathUrl(locale, path);
-  const languages = Object.fromEntries([
-    ...locales.map((targetLocale) => [targetLocale, absoluteLocalizedPathUrl(targetLocale, path)]),
-    ["x-default", absoluteLocalizedPathUrl(defaultLocale, path)],
-  ]);
-  const socialImage = `${publicUrl}${brandSocialImage.url}`;
-  const alternateLocale = locales
-    .filter((targetLocale) => targetLocale !== locale)
-    .map((targetLocale) => localeConfig[targetLocale].openGraph);
+type PageMetadataOptions = {
+  indexable?: boolean;
+  paths?: Partial<Record<Locale, string>>;
+  article?: { publishedAt?: string; updatedAt?: string; image?: typeof brandSocialImage };
+};
+
+export function createPathMetadata(locale: Locale, path: string, title: string, description: string,
+  { indexable = true, paths = localizedPaths(locales, path), article }: PageMetadataOptions = {},
+): Metadata {
+  const canonical = `${publicUrl}${localePath(locale, path)}`;
+  const languages = indexable ? languageAlternates(siteConfig, paths) : {};
+  const configuredImage = article?.image ?? brandSocialImage;
+  const image = { ...configuredImage, url: `${publicUrl}${configuredImage.url}` };
+  const socialTitle = `${title} · Histae`;
+  const alternateLocale = locales.filter(target => target !== locale && paths[target] !== undefined)
+    .map(target => localeConfig[target].openGraph);
 
   return {
     title,
     description,
-    alternates: { canonical, languages },
+    alternates: { canonical, languages: Object.keys(languages).length ? languages : undefined },
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article" as const, publishedTime: article.publishedAt, modifiedTime: article.updatedAt } : { type: "website" as const }),
+      url: canonical,
+      siteName: "Histae",
       locale: localeConfig[locale].openGraph,
       alternateLocale,
-      title: `Histae — ${title}`,
+      title: socialTitle,
       description,
-      images: [{ url: socialImage, width: brandSocialImage.width, height: brandSocialImage.height, alt: brandSocialImage.alt }],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
-      title: `Histae — ${title}`,
+      title: socialTitle,
       description,
-      images: [socialImage],
+      images: [{ url: image.url, alt: image.alt }],
     },
     robots: { index: indexable, follow: true },
   };
-}
-
-export function routePriority(routeId: SiteRouteId): number {
-  return siteRoutes[routeId].priority;
 }

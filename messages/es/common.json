@@ -18,22 +18,28 @@
   },
   "seo": {
     "home": {
-      "title": "Una app de citas más humana"
+      "title": "Una app de citas centrada en la personalidad",
+      "description": "Lee los perfiles, empieza a escribir si el interés es mutuo y decidid cuándo mostraros las fotos. Histae está en pruebas en Android por invitación."
     },
     "feature": {
-      "title": "Funciones de la aplicación"
+      "title": "Cómo funcionan los matches y las fotos",
+      "description": "Descubre los perfiles escritos, los matches mutuos y las primeras 24 horas de conversación. Conoce cómo se muestran las fotos y cómo se usan los créditos."
     },
     "pricing": {
-      "title": "Precios de Free, Premium Mensual y Anual"
+      "title": "Precios de los planes gratuito y Premium",
+      "description": "Compara los créditos incluidos, las ventajas de Premium y sus precios mensual y anual. La suscripción se contrata en la aplicación."
     },
     "security": {
-      "title": "Seguridad"
+      "title": "Consentimiento, privacidad y seguridad",
+      "description": "Descubre cómo gestionar tus datos y consentimientos, bloquear o denunciar un perfil y consultar el código público de Histae."
     },
     "faq": {
-      "title": "Preguntas frecuentes sobre Histae"
+      "title": "Preguntas sobre matches, fotos, créditos y acceso",
+      "description": "Resuelve tus dudas sobre los matches, la pausa tras 24 horas, cómo compartir fotos, para qué sirven los créditos y cómo acceder a la prueba."
     },
     "download": {
-      "title": "Prueba Android por invitación y disponibilidad en iOS"
+      "title": "Prueba en Android y disponibilidad en iPhone",
+      "description": "La prueba de Histae para Android en Google Play es por invitación. La versión para iPhone está en preparación. Consulta las condiciones de acceso."
     }
   },
   "footer": {

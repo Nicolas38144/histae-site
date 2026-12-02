@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { localizedHref, storeLinks, type Locale } from "../lib/site-config";
+import { localizedHref, mobilePlatforms, type Locale } from "../lib/site-config";
 import { getMessagesForLocale } from "../messages";
 import { AppScreenshot } from "./app-screenshot";
 
@@ -21,7 +21,7 @@ export async function DownloadPage({ locale }: { locale: Locale }) {
           <h2 id="android-title">{page.android.status}</h2>
           <p>{page.android.text}</p>
           <p className="availability-access">{page.android.access}</p>
-          <a className="text-link" href={storeLinks.androidTest}>
+          <a className="text-link" href={mobilePlatforms.android.testUrl}>
             {page.android.action}<span aria-hidden="true"> →</span>
           </a>
         </article>

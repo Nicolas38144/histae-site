@@ -23,20 +23,7 @@ export function createLocalizedPage(render: (locale: Locale) => ReactNode) {
 }
 
 export function getRouteMetadataCopy(messages: AppMessages, routeId: SiteRouteId) {
-  switch (routeId) {
-    case "home":
-      return { title: messages.seo.home.title, description: messages.home.intro };
-    case "pricing":
-      return { title: messages.seo.pricing.title, description: messages.pricing.intro };
-    case "feature":
-      return { title: messages.seo.feature.title, description: messages.pages.feature.intro };
-    case "security":
-      return { title: messages.seo.security.title, description: messages.pages.security.intro };
-    case "faq":
-      return { title: messages.seo.faq.title, description: messages.faq.intro };
-    case "download":
-      return { title: messages.seo.download.title, description: messages.pages.download.intro };
-  }
+  return messages.seo[routeId];
 }
 
 export function createPageMetadata(routeId: SiteRouteId) {

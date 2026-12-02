@@ -172,7 +172,7 @@ The server pages compose localized content. `lib/faq.ts` owns FAQ metadata and f
 `DownloadPage` owns the platform status and invited-tester store link. Its copy lives in
 `pages.download` in all four locales. Android testing is invitation-only; do not publish a
 public download badge or infer an enrolment URL from the package name. The owner-provided
-Google Play listing is stored in `config/site.json` under `storeLinks.androidTest` and displayed
+Google Play listing is stored in `config/site.json` under `mobilePlatforms.android.testUrl` and displayed
 with an invited-tester label. Opening it does not grant test access. iOS remains in preparation.
 When access changes, update availability, home, footer, FAQ and SEO together. Keep test access
 distinct from a free Premium trial.

@@ -18,22 +18,28 @@
   },
   "seo": {
     "home": {
-      "title": "Application de rencontre plus humaine"
+      "title": "Application de rencontre axée sur la personnalité",
+      "description": "Lisez les profils, échangez après un intérêt réciproque et choisissez ensemble quand montrer vos photos. Histae est en test Android sur invitation."
     },
     "feature": {
-      "title": "Fonctionnalités de l’application"
+      "title": "Comment fonctionnent les matchs et les photos ?",
+      "description": "Des profils à lire, un match réciproque et 24 heures pour s’écrire. Découvrez le dévoilement mutuel des photos et les crédits pour poursuivre un échange."
     },
     "pricing": {
-      "title": "Tarifs Free, Premium Mensuel et Annuel"
+      "title": "Offre gratuite et tarifs Premium",
+      "description": "Comparez les crédits inclus dans l’offre gratuite, les avantages Premium et les prix mensuel et annuel. La souscription se fait dans l’application."
     },
     "security": {
-      "title": "Sécurité"
+      "title": "Consentement, confidentialité et sécurité",
+      "description": "Découvrez comment gérer vos données et vos consentements, bloquer ou signaler un profil et accéder au code public de Histae."
     },
     "faq": {
-      "title": "Questions fréquentes sur Histae"
+      "title": "FAQ : matchs, photos, crédits et accès",
+      "description": "Retrouvez les réponses sur les matchs, la pause après 24 heures, le dévoilement des photos, les crédits et l’essai sur invitation."
     },
     "download": {
-      "title": "Essai Android sur invitation et disponibilité iOS"
+      "title": "Disponibilité : essai Android et version iPhone",
+      "description": "Histae est en test Android sur Google Play pour les personnes invitées. La version iPhone est en préparation. Consultez les conditions d’accès."
     }
   },
   "footer": {

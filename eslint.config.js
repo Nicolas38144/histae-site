@@ -5,5 +5,5 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores([".next", "out", "dist", "dist-ssr", "node_modules"]),
+  globalIgnores([".next", ".generated", "out", "dist", "dist-ssr", "node_modules"]),
 ]);

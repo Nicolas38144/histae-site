@@ -3,6 +3,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  experimental: { globalNotFound: true },
   output: "export",
   trailingSlash: true,
   ...(process.env.NODE_ENV === "development" ? {

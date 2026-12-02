@@ -24,7 +24,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <div className="shell footer-main">
         <div className="footer-brand">
-          <Link className="wordmark" href={localizedHref(locale, "home")} aria-label="Histae"><BrandSignature /></Link>
+          <Link className="wordmark" href={localizedHref(locale, "home")} aria-label="Histae" prefetch={false}><BrandSignature /></Link>
           <p className="footer-tagline">{t("footer.line")}</p>
           <p className="footer-summary">{t("footer.summary")}</p>
           <p><a className="text-link" href={`mailto:${supportEmail}`}>{supportEmail}</a></p>
@@ -37,11 +37,11 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               <ul>
                 {group.routes.map((routeId) => (
                   <li key={routeId}>
-                    <Link href={localizedHref(locale, routeId)}>{navigationLabels[routeId]}</Link>
+                    <Link href={localizedHref(locale, routeId)} prefetch={false}>{navigationLabels[routeId]}</Link>
                   </li>
                 ))}
                 {group.titleKey === "projectTitle" ? (
-                  <li><Link href={`${localizedHref(locale, "security")}#source-code`}>{t("transparency.footerLink")}</Link></li>
+                  <li><Link href={`${localizedHref(locale, "security")}#source-code`} prefetch={false}>{t("transparency.footerLink")}</Link></li>
                 ) : null}
               </ul>
             </div>
@@ -57,11 +57,11 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         <nav className="footer-column footer-legal" aria-label={t("footer.legalTitle")}>
           <h2>{t("footer.legalTitle")}</h2>
           <ul>
-            <li><Link href={childSafetyHref(locale)}>{t("childSafety.footer")}</Link></li>
-            <li><Link href={accountDataHref(locale)}>{t("accountData.footer")}</Link></li>
+            <li><Link href={childSafetyHref(locale)} prefetch={false}>{t("childSafety.footer")}</Link></li>
+            <li><Link href={accountDataHref(locale)} prefetch={false}>{t("accountData.footer")}</Link></li>
             {legalDocumentIds.map((document) => (
               <li key={document}>
-                <Link href={legalDocumentHref(locale, document)}>
+                <Link href={legalDocumentHref(locale, document)} prefetch={false}>
                   {t(`footer.legalLinks.${document}`)}
                 </Link>
               </li>

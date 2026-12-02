@@ -4,10 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { PageShell } from "../../components/page-shell";
-import { createLocaleMetadata } from "../../lib/metadata";
-import { getRouteMetadataCopy } from "../../lib/localized-page";
 import { isLocale, locales, publicUrl } from "../../lib/site-config";
-import { getMessagesForLocale } from "../../messages";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -15,18 +12,11 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-
-  const copy = getRouteMetadataCopy(getMessagesForLocale(lang), "home");
-  return {
-    ...createLocaleMetadata(lang, "home", copy.title, copy.description),
-    metadataBase: new URL(publicUrl),
-    title: { default: `${copy.title} · Histae`, template: "%s · Histae" },
-    icons: brandIcons,
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(publicUrl),
+  title: { default: "Histae", template: "%s · Histae" },
+  icons: brandIcons,
+};
 
 export default async function LocaleLayout({ children, params }: Readonly<{ children: React.ReactNode; params: Promise<{ lang: string }> }>) {
   const { lang } = await params;

@@ -9,8 +9,8 @@ export const brandIcons = {
 } satisfies Metadata["icons"];
 
 export const brandSocialImage = {
-  url: "/logo.png",
-  width: 1024,
-  height: 1024,
+  url: "/branding/share.jpg",
+  width: 1200,
+  height: 630,
   alt: "Histae",
 };

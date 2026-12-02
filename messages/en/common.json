@@ -18,22 +18,28 @@
   },
   "seo": {
     "home": {
-      "title": "A more human dating app"
+      "title": "A personality-first dating app",
+      "description": "Read people’s profiles, start writing when the interest is mutual and choose together when to reveal your photos. Android testing is by invitation."
     },
     "feature": {
-      "title": "Dating app features"
+      "title": "How matching and photo sharing work",
+      "description": "Explore written profiles, mutual matches and the first 24 hours of chat. See how photo sharing works and how credits let you continue a conversation."
     },
     "pricing": {
-      "title": "Free, Premium Monthly and Annual pricing"
+      "title": "Free and Premium plans and prices",
+      "description": "Compare free credits, Histae Premium features and monthly and annual pricing. Subscriptions are purchased in the app."
     },
     "security": {
-      "title": "Security"
+      "title": "Consent, privacy and safety",
+      "description": "See how to manage your data and consent, block or report a profile and find Histae’s publicly available source code."
     },
     "faq": {
-      "title": "Frequently asked questions about Histae"
+      "title": "FAQ: matches, photos, credits and access",
+      "description": "Find answers about mutual matches, what happens after 24 hours, how photo sharing works, and how to get invited to test Histae."
     },
     "download": {
-      "title": "Android invitation-only test and iOS availability"
+      "title": "Android test access and iPhone availability",
+      "description": "Histae is in invitation-only Android testing on Google Play. The iPhone version is in preparation. Find out what access is currently available."
     }
   },
   "footer": {

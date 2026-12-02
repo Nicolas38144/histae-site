@@ -36,7 +36,11 @@ export type SiteHeaderCopy = {
   nav: Record<SiteRouteId, string> & { account: string };
 };
 
-export function SiteHeader({ copy, locale }: { copy: SiteHeaderCopy; locale: Locale }) {
+export function SiteHeader({ copy, locale, guideLanguagePaths }: {
+  copy: SiteHeaderCopy;
+  locale: Locale;
+  guideLanguagePaths: Record<string, Record<string, string>>;
+}) {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
@@ -57,6 +61,7 @@ export function SiteHeader({ copy, locale }: { copy: SiteHeaderCopy; locale: Loc
   }, [isLanguageOpen]);
 
   const normalizedPath = pathname.replace(/\/$/, "") || `/${locale}`;
+  const guideVariants = guideLanguagePaths[normalizedPath];
   const navigation = [
     ...navigationRouteIds.map((routeId) => ({
       routeId,
@@ -87,6 +92,7 @@ export function SiteHeader({ copy, locale }: { copy: SiteHeaderCopy; locale: Loc
               <li key={item.routeId}>
                 <Link
                   href={item.href}
+                  prefetch={false}
                   aria-current={normalizedPath === item.href.replace(/\/$/, "") ? "page" : undefined}
                   onClick={closeMenu}
                 >
@@ -98,11 +104,11 @@ export function SiteHeader({ copy, locale }: { copy: SiteHeaderCopy; locale: Loc
         </nav>
 
         <div className="header-actions">
-          <button className="language-trigger" type="button" onClick={() => setIsLanguageOpen(true)} aria-label={copy.common.language} aria-haspopup="dialog" aria-controls="language-dialog" aria-expanded={isLanguageOpen}>
-            <span className="language-marker" aria-hidden="true">{locale.toUpperCase()}</span>
+          <button className="language-trigger" type="button" onClick={() => setIsLanguageOpen(true)} aria-label={`${locale.toUpperCase()} ${copy.common.language}`} aria-haspopup="dialog" aria-controls="language-dialog" aria-expanded={isLanguageOpen}>
+            <span className="language-marker" aria-hidden="true">{locale.toUpperCase()}</span>{" "}
             <span>{copy.common.language}</span>
           </button>
-          <Link className="header-cta" href={localizedHref(locale, "download")}>
+          <Link className="header-cta" href={localizedHref(locale, "download")} prefetch={false}>
             {copy.nav.download}
           </Link>
         </div>
@@ -123,7 +129,8 @@ export function SiteHeader({ copy, locale }: { copy: SiteHeaderCopy; locale: Loc
             {locales.map((targetLocale) => (
               <Link
                 key={targetLocale}
-                href={switchPathLocale(normalizedPath, targetLocale)}
+                href={guideVariants ? `/${targetLocale}/${guideVariants[targetLocale] ?? ""}` : switchPathLocale(normalizedPath, targetLocale)}
+                prefetch={false}
                 lang={targetLocale}
                 aria-current={targetLocale === locale ? "true" : undefined}
                 onClick={() => dialogRef.current?.close()}

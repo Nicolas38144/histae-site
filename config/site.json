@@ -28,33 +28,27 @@
   "routes": {
     "home": {
       "path": "",
-      "navigation": true,
-      "priority": 1
+      "navigation": true
     },
     "feature": {
       "path": "feature",
-      "navigation": true,
-      "priority": 0.8
+      "navigation": true
     },
     "pricing": {
       "path": "pricing",
-      "navigation": true,
-      "priority": 0.8
+      "navigation": true
     },
     "faq": {
       "path": "faq",
-      "navigation": false,
-      "priority": 0.8
+      "navigation": false
     },
     "security": {
       "path": "security",
-      "navigation": true,
-      "priority": 0.8
+      "navigation": true
     },
     "download": {
       "path": "download",
-      "navigation": false,
-      "priority": 0.8
+      "navigation": false
     }
   },
   "policyPages": {
@@ -114,7 +108,16 @@
       ]
     }
   },
-  "storeLinks": {
-    "androidTest": "https://play.google.com/store/apps/details?id=com.histae.histae_app"
+  "mobilePlatforms": {
+    "android": {
+      "name": "Android",
+      "id": "com.histae.histae_app",
+      "status": "invitation-only",
+      "testUrl": "https://play.google.com/store/apps/details?id=com.histae.histae_app"
+    },
+    "ios": {
+      "name": "iOS",
+      "status": "in-preparation"
+    }
   }
 }

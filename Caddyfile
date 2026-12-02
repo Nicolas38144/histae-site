@@ -21,8 +21,11 @@ import caddy-common.caddy
 			header Content-Type text/html*
 			header Content-Type text/plain*
 			header Content-Type text/css*
+			header Content-Type text/javascript*
 			header Content-Type application/javascript*
 			header Content-Type application/json*
+			header Content-Type application/xml*
+			header Content-Type text/xml*
 			header Content-Type image/svg+xml*
 		}
 	}
@@ -49,27 +52,31 @@ import caddy-common.caddy
 	@canonical host histae.com
 	redir @canonical https://www.histae.com{uri} 308
 
-	@english {
-		path /
-		header_regexp Accept-Language (?i)^en
+	map {header.Accept-Language} {histae_root_locale} {
+		~(?i)^en(?:[-,;[:space:]]|$) en
+		~(?i)^es(?:[-,;[:space:]]|$) es
+		~(?i)^it(?:[-,;[:space:]]|$) it
+		default fr
 	}
-	@spanish {
-		path /
-		header_regexp Accept-Language (?i)^es
-	}
-	@italian {
-		path /
-		header_regexp Accept-Language (?i)^it
-	}
-	# Keep language selection ordered, with French as the default.
-	route / {
-		redir @english /en/ 302
-		redir @spanish /es/ 302
-		redir @italian /it/ 302
-		redir * /fr/ 302
+	@language_entry path / /index.html
+	route @language_entry {
+		header Vary Accept-Language
+		header Cache-Control "private, no-store"
+		redir * /{histae_root_locale}/{?query} 302
 	}
 
-	@asset path_regexp (?i)\.(?:js|css|png|jpg|jpeg|gif|webp|avif|svg|ico|woff2?|eot|ttf|otf|webmanifest)$
+	@directory_index {
+		path_regexp directory_index ^(/.+/)index\.html$
+		file {path}
+	}
+	redir @directory_index {re.directory_index.1}{?query} 308
+
+	@versioned path /_next/static/*
+	header @versioned Cache-Control "public, max-age=31536000, immutable"
+	@asset {
+		not path /_next/static/*
+		path_regexp (?i)\.(?:js|css|png|jpg|jpeg|gif|webp|avif|svg|ico|woff2?|eot|ttf|otf|webmanifest)$
+	}
 	header @asset Cache-Control "public, max-age=86400"
 	# Dotfiles and source maps must never be served, even if included by mistake.
 	@private path_regexp (?i)(?:^|/)\.|\.(?:map|ts|tsx|jsx)$

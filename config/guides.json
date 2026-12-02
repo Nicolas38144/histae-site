@@ -1,0 +1,116 @@
+{
+  "index": {
+    "fr": {
+      "title": "Guides pour faire connaissance en ligne",
+      "label": "Guides de rencontre",
+      "description": "Des exemples pour écrire sa bio, envoyer un premier message et prendre le temps de faire connaissance, photo visible ou non.",
+      "breadcrumb": "Fil d’Ariane",
+      "updated": "Mis à jour le",
+      "published": "Publié le",
+      "by": "Par",
+      "related": "À lire aussi"
+    },
+    "en": {
+      "title": "Guides to getting to know someone online",
+      "label": "Dating guides",
+      "description": "Practical tips for writing a dating bio, sending a first message and getting to know someone at your own pace.",
+      "breadcrumb": "Breadcrumb",
+      "updated": "Updated on",
+      "published": "Published on",
+      "by": "By",
+      "related": "Read next"
+    },
+    "es": {
+      "title": "Guías para conocer a alguien en línea",
+      "label": "Guías de citas",
+      "description": "Ideas para escribir tu presentación, enviar un primer mensaje y conocer a alguien a tu ritmo.",
+      "breadcrumb": "Ruta de navegación",
+      "updated": "Actualizado el",
+      "published": "Publicado el",
+      "by": "Por",
+      "related": "También te puede interesar"
+    },
+    "it": {
+      "title": "Guide per conoscere qualcuno online",
+      "label": "Guide agli incontri",
+      "description": "Spunti per scrivere il tuo profilo, inviare un primo messaggio e conoscere qualcuno con i tuoi tempi.",
+      "breadcrumb": "Percorso di navigazione",
+      "updated": "Aggiornato il",
+      "published": "Pubblicato il",
+      "by": "Di",
+      "related": "Leggi anche"
+    }
+  },
+  "articles": [
+    {
+      "id": "slow-dating",
+      "related": ["personality", "first-message"],
+      "translations": {
+        "fr": {
+          "slug": "slow-dating",
+          "title": "Slow dating : prendre le temps de faire connaissance",
+          "description": "Qu’est-ce que le slow dating ? Des repères concrets pour choisir son rythme, prendre le temps d’échanger et décider à deux de la suite.",
+          "category": "Rythme des rencontres",
+          "status": "published",
+          "updatedAt": "2026-12-02"
+        }
+      }
+    },
+    {
+      "id": "photos",
+      "related": ["personality", "slow-dating"],
+      "translations": {
+        "fr": {
+          "slug": "rencontre-photos-masquees",
+          "title": "Rencontres en ligne : faire connaissance avant de voir les photos",
+          "description": "Que signifie une photo masquée sur une application de rencontre ? Découvrez comment commencer à échanger et décider ensemble du dévoilement.",
+          "category": "Photos et consentement",
+          "status": "published",
+          "updatedAt": "2026-12-02"
+        }
+      }
+    },
+    {
+      "id": "personality",
+      "related": ["bio", "photos"],
+      "translations": {
+        "fr": {
+          "slug": "rencontres-et-personnalite",
+          "title": "Faire des rencontres en privilégiant la personnalité",
+          "description": "Apprenez à lire un profil au-delà de ses étiquettes, à poser une question et à repérer ce que vous avez envie de partager.",
+          "category": "Personnalité et rencontres",
+          "status": "published",
+          "updatedAt": "2026-12-02"
+        }
+      }
+    },
+    {
+      "id": "bio",
+      "related": ["first-message", "personality"],
+      "translations": {
+        "fr": {
+          "slug": "ecrire-une-bio-de-rencontre",
+          "title": "Comment écrire une bio de rencontre ? Exemples et méthode",
+          "description": "Une méthode en trois phrases et deux exemples de bios pour vous présenter avec des détails qui donnent vraiment matière à répondre.",
+          "category": "Profils et bios",
+          "status": "published",
+          "updatedAt": "2026-12-02"
+        }
+      }
+    },
+    {
+      "id": "first-message",
+      "related": ["bio", "slow-dating"],
+      "translations": {
+        "fr": {
+          "slug": "premier-message-apres-un-match",
+          "title": "Que dire dans un premier message après un match ?",
+          "description": "Cinq exemples de premiers messages après un match, des idées pour rebondir et une façon simple de respecter le rythme de l’autre.",
+          "category": "Conversations",
+          "status": "published",
+          "updatedAt": "2026-12-02"
+        }
+      }
+    }
+  ]
+}

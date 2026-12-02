@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
-    "test:unit": "playwright test --config=playwright.unit.config.ts"
+    "test:unit": "playwright test --config=playwright.unit.config.ts",
+    "seo:check": "node scripts/seo-export.mjs",
+    "seo:crawl": "node scripts/seo-crawl.mjs"
   },
   "packageManager": "pnpm@12.10.1+sha512.ba40a37eb1a370d60fea8c4cf1d364c13bcccef518e98ad2bcee954f539d38da37458e58261a3fa55e06523450ea0ffff9f497b135be41f2c15c1642bacace6c",
   "dependencies": {
@@ -28,6 +30,8 @@
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.1",
     "eslint-config-next": "16.4.1",
+    "parse5": "8.1.1",
+    "saxes": "6.0.0",
     "typescript": "~5.9.3"
   },
   "type": "module"
