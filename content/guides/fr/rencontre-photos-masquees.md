@@ -14,4 +14,4 @@ Vous pouvez aussi dire ce qui compte pour vous avant d’aller plus loin. Une pe
 
 ## Comment cela fonctionne sur Histae
 
-Les photos restent masquées au début. Le dévoilement dépend d’un choix réciproque, distinct de la décision de poursuivre la conversation. Vous trouverez le détail des étapes sur la [page de fonctionnement de Histae](/fr/feature/#story-conversationWindow).
+Une photo est nécessaire pour accéder aux profils, où elle reste masquée. Dans une conversation, le dévoilement dépend d’un choix réciproque, distinct de la décision de poursuivre. Vous pouvez retirer cet accord pour masquer de nouveau les deux photos. Vous trouverez le détail des étapes sur la [page de fonctionnement de Histae](/fr/feature/#story-conversationWindow).

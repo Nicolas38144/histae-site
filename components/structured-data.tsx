@@ -1,8 +1,7 @@
-import { brandSocialImage } from "../lib/branding";
 import { serializeJsonLd } from "../lib/json-ld";
 import { absoluteLocalizedUrl } from "../lib/metadata";
 import { localePath, type GuideTranslation } from "../lib/seo-routes";
-import { mobilePlatforms, publicUrl, type Locale } from "../lib/site-config";
+import { defaultLocale, mobilePlatforms, publicUrl, type Locale } from "../lib/site-config";
 import { getMessagesForLocale } from "../messages";
 
 type SchemaNode = {
@@ -32,7 +31,7 @@ export function StructuredData({ locale }: { locale: Locale }) {
       "@type": "MobileApplication", "@id": applicationId, name: "Histae",
       applicationCategory: "LifestyleApplication",
       operatingSystem: Object.values(mobilePlatforms).filter(platform => platform.status !== "in-preparation").map(platform => platform.name).join(", "),
-      url: absoluteLocalizedUrl(locale, "download"), description: home.intro, inLanguage: locale,
+      url: absoluteLocalizedUrl(defaultLocale, "download"),
     },
   ]} />;
 }
@@ -43,7 +42,7 @@ export function articleGraph(locale: Locale, guide: GuideTranslation, homeLabel:
     {
       "@type": "Article", "@id": `${url}#article`, url, mainEntityOfPage: url, headline: guide.title,
       description: guide.description, inLanguage: locale, articleSection: guide.category,
-      image: `${publicUrl}${guide.image?.url ?? brandSocialImage.url}`,
+      image: guide.image ? `${publicUrl}${guide.image.url}` : undefined,
       datePublished: guide.publishedAt, dateModified: guide.updatedAt,
       author: guide.author ? { "@type": "Person", name: guide.author } : undefined,
       isPartOf: { "@id": websiteId },

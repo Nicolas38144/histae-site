@@ -92,7 +92,7 @@ export function SiteHeader({ copy, locale, guideLanguagePaths }: {
               <li key={item.routeId}>
                 <Link
                   href={item.href}
-                  prefetch={false}
+                  prefetch={item.routeId === "account" ? false : undefined}
                   aria-current={normalizedPath === item.href.replace(/\/$/, "") ? "page" : undefined}
                   onClick={closeMenu}
                 >
@@ -108,7 +108,7 @@ export function SiteHeader({ copy, locale, guideLanguagePaths }: {
             <span className="language-marker" aria-hidden="true">{locale.toUpperCase()}</span>{" "}
             <span>{copy.common.language}</span>
           </button>
-          <Link className="header-cta" href={localizedHref(locale, "download")} prefetch={false}>
+          <Link className="header-cta" href={localizedHref(locale, "download")}>
             {copy.nav.download}
           </Link>
         </div>
@@ -135,7 +135,10 @@ export function SiteHeader({ copy, locale, guideLanguagePaths }: {
                 aria-current={targetLocale === locale ? "true" : undefined}
                 onClick={() => dialogRef.current?.close()}
               >
-                <span>{localeConfig[targetLocale].label}</span>
+                <span>
+                  {localeConfig[targetLocale].label}
+                  {guideVariants && guideVariants[targetLocale] === undefined && <> · <span lang={locale}>{copy.nav.home}</span></>}
+                </span>
                 <span aria-hidden="true">{targetLocale.toUpperCase()}</span>
               </Link>
             ))}

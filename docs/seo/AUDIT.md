@@ -2,6 +2,8 @@
 
 ## État initial
 
+Ce document conserve les résultats de l’intervention initiale sur `a6f60c4`. Le [contre-audit](CONTRE-AUDIT.md) décrit les constats sur `9aa1a0f`, la production observée ensuite et la validation des correctifs.
+
 Le dépôt était synchronisé avec sa branche locale de référence et le répertoire de travail était propre. Le commit de référence est `a6f60c4`. Le projet utilise Next.js App Router, React, TypeScript, next-intl, pnpm et Caddy. Le conteneur publie l’export statique. Aucun Compose ni workflow GitHub était présent dans ce dépôt. Les conditions de consultation du code sont définies par [la licence](../../LICENSE.md).
 
 Le 2 décembre 2026, les 56 pages localisées de production interrogées répondaient en HTML. Le sitemap public contenait 28 URL et les anciennes routes testées renvoyaient 404. La production servait néanmoins les fichiers `index.html` explicites en 200 et perdait les paramètres UTM sur la redirection de langue à la racine. Cloudflare annonce HTTP/3 via Alt-Svc et émet HSTS sur les réponses HTTPS observées. Les requêtes d’audit ont effectivement négocié HTTP/1.1. Le robots.txt public permet les chemins vérifiés à Googlebot et Bingbot avec des règles Cloudflare distinctes pour certains robots d’entraînement.
@@ -66,7 +68,7 @@ Le workflow GitHub a été ajouté localement. Les mêmes contrôles sont exécu
 
 Cette intervention prépare le prochain déploiement. La production observée était encore sur l’ancienne version. Le propriétaire doit publier le nouvel export, soumettre le sitemap, vérifier les canonicals retenues et consulter les données de terrain. Les informations d’éditeur, les conditions juridiques, les identifiants et pays des stores suivent leurs validations propres. La page Sécurité porte déjà la présentation du projet. Les archives supplémentaires, les pages géographiques, les offres structurées et les campagnes externes dépendent d’informations vérifiables ou d’un changement de maturité.
 
-Next.js 16.4.1 a émis son avertissement préexistant lors du build et du lancement du serveur de développement. La relance locale a permis de poursuivre les vérifications. Le Dockerfile n’a pas été exécuté sur ce poste. Le binaire Caddy natif de même version a servi l’export et validé sa configuration. La conformité d’accessibilité complète demande des vérifications humaines.
+Pendant l’intervention initiale, Next.js 16.4.1 a émis son avertissement lors du build et du lancement du serveur de développement. Le binaire Caddy natif de même version que l’image a servi l’export et validé sa configuration. Les vérifications humaines de l’accessibilité et de la production figurent dans le contre-audit.
 
 [Déploiement](DEPLOYMENT-SEO.md) · [Mesures](PERFORMANCE.md) · [Feuille de route](SEO-STRATEGY.md)
 

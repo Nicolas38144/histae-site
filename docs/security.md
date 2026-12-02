@@ -40,24 +40,12 @@ script element and create another HTML element. This defense is retained alongsi
 
 ## Dependencies and environment files
 
-On 2026-11-18, the build and development commands reported a known security vulnerability in
-the installed Next.js 16.4.1. Rerunning allowed the checks to finish but did not resolve the alert.
-Update Next.js and the matching ESLint configuration to a reviewed patched release. The official
-[16.4.5 release](https://github.com/vercel/next.js/releases/tag/v16.4.5) lists subsequent security fixes.
-Dependency versions were not changed as part of removing website payments.
-
-The 2026-10-14 Next.js security release was checked against the official advisory. Next.js
-and eslint-config-next are pinned to 16.4.1; React and React DOM to 19.2.9. The Next.js-resolved
-Sharp version is 0.35.5. The static runtime does not expose a Next.js server, but keeping
-the build and development dependencies patched is still required.
-
-On 2026-10-23, `pnpm audit --prod --audit-level=high` reported no known vulnerabilities.
-The full audit still reports GHSA-vfj7-8cjw-p6xm in braces 3.0.3, reached through the Next.js
-ESLint plugin's glob tooling. No patched version is published in the advisory. It parses
-repository-controlled lint patterns, not website visitor input, and is not shipped as a
-server in the static Caddy image. Keep the finding visible, do not accept untrusted glob
-patterns, and update the dependency when an upstream fix is available. This is not an
-assertion that the dependency is fixed or that a registry scan is a complete security audit.
+The 2026-12-02 review moved Next.js and eslint-config-next from 16.4.1 to 16.4.6 and updated
+the lint dependency paths for cross-spawn, zod and minimatch. The patch incorporates the security
+fixes listed in the [Next.js 16.4.5 release](https://github.com/vercel/next.js/releases/tag/v16.4.5).
+Both production-only and full pnpm registry audits returned zero known advisories on the new
+lockfile. These results cover the JavaScript dependency graph at the time of the check. The
+Caddy image, the runtime infrastructure and the Rust API have separate release checks.
 
 `.gitignore` and `.dockerignore` exclude .env and .env.*. No example environment file is
 created. Ignore rules cannot remove a file already committed or revoke a leaked secret:
@@ -75,8 +63,8 @@ pnpm build
 pnpm test:unit
 pnpm test
 pnpm exec playwright test --config=playwright.export.config.ts
-pnpm audit --prod --audit-level=high
-pnpm audit --audit-level=high
+pnpm audit --prod
+pnpm audit
 ```
 
 The export suite serves the built files with the generated policies on localhost. Two browser
@@ -91,8 +79,7 @@ docker build -t histae-site .
 docker run --rm --entrypoint caddy histae-site validate --config /etc/caddy/Caddyfile --adapter caddyfile
 ```
 
-Native Caddy validation was not run locally: Docker/Caddy were not installed, and a temporary
-download failed its published checksum comparison and was not extracted or executed.
-The runtime version and pinned container digest were not changed. After deployment, verify
-the actual response CSP, no-store/referrer headers, cookies and API origin checks. Exercise
-real account flows only in the intended test environment.
+Caddy 2.11.7 was verified locally using the released binary and a local bind address with the
+production configuration and generated export. The workflow defines a separate check using
+the pinned Caddy image. After deployment, verify the CSP, cache and referrer headers, cookies
+and API origin checks through the CDN. Exercise real account flows in the intended test environment.

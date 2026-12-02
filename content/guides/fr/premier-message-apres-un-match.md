@@ -16,4 +16,4 @@ Si l’autre répond en quelques mots, essayez de rebondir sur un détail ou de 
 
 Laissez un espace après votre message. Si l’échange s’interrompt, vous pouvez arrêter là. Lorsque la conversation continue, le partage de photos ou de coordonnées peut faire l’objet d’une demande séparée.
 
-Sur Histae, un match réciproque ouvre [une première conversation de 24 heures](/fr/feature/#story-conversationWindow). Après la pause, les deux personnes doivent choisir de continuer pour que l’échange reprenne.
+Sur Histae, un match réciproque ouvre [une première conversation de 24 heures](/fr/feature/#story-conversationWindow). Pendant la pause qui suit, les deux personnes peuvent choisir de continuer. L’échange reprend si les deux le souhaitent.

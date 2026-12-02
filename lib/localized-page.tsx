@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { createLocaleMetadata } from "./metadata";
 import { isLocale, type Locale, type SiteRouteId } from "./site-config";
-import { getMessagesForLocale, type AppMessages } from "../messages";
+import { getMessagesForLocale } from "../messages";
 
 export type LocalizedPageProps = { params: Promise<{ lang: string }> };
 
@@ -22,15 +22,11 @@ export function createLocalizedPage(render: (locale: Locale) => ReactNode) {
   };
 }
 
-export function getRouteMetadataCopy(messages: AppMessages, routeId: SiteRouteId) {
-  return messages.seo[routeId];
-}
-
 export function createPageMetadata(routeId: SiteRouteId) {
   return async function generateLocalizedMetadata({ params }: LocalizedPageProps): Promise<Metadata> {
     const { lang } = await params;
     if (!isLocale(lang)) return {};
-    const copy = getRouteMetadataCopy(getMessagesForLocale(lang), routeId);
+    const copy = getMessagesForLocale(lang).seo[routeId];
     return createLocaleMetadata(lang, routeId, copy.title, copy.description);
   };
 }

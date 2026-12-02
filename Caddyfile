@@ -43,6 +43,13 @@ import caddy-common.caddy
 		X-Content-Type-Options nosniff
 		X-Frame-Options DENY
 	}
+	# Keep public contact links and hashed HTML intact at the CDN.
+	header {
+		+Cache-Control no-transform
+		match {
+			header Content-Type text/html*
+		}
+	}
 	@account_data path_regexp ^/(fr|en|es|it)/account/data(/index\.html|/)?$
 	header @account_data {
 		Cache-Control no-store
@@ -52,25 +59,32 @@ import caddy-common.caddy
 	@canonical host histae.com
 	redir @canonical https://www.histae.com{uri} 308
 
-	map {header.Accept-Language} {histae_root_locale} {
-		~(?i)^en(?:[-,;[:space:]]|$) en
-		~(?i)^es(?:[-,;[:space:]]|$) es
-		~(?i)^it(?:[-,;[:space:]]|$) it
+	# Browsers send preferred languages in order. Skip unsupported entries and q=0.
+	map {header.Accept-Language} {histae_requested_locale} {
+		~(?i)(?:^|,)[[:space:]]*(fr|en|es|it)(?:-[a-z0-9]+)*(?:[[:space:]]*;[[:space:]]*q=(?:1(?:\.0{0,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9])))?[[:space:]]*(?:,|$) "${1}"
 		default fr
 	}
-	@language_entry path / /index.html
+	map {histae_requested_locale} {histae_root_locale} {
+		~(?i)^en$ en
+		~(?i)^es$ es
+		~(?i)^it$ it
+		default fr
+	}
+	@language_entry path / /index.html /index.html/
 	route @language_entry {
 		header Vary Accept-Language
 		header Cache-Control "private, no-store"
 		redir * /{histae_root_locale}/{?query} 302
 	}
 
-	@directory_index {
-		path_regexp directory_index ^(/.+/)index\.html$
-		file {path}
+	@directory_index path_regexp directory_index ^(/[a-z]{2}/(?:[a-z0-9-]+/)*)index\.html/?$
+	route @directory_index {
+		@known_index file {re.directory_index.1}index.html
+		redir @known_index {re.directory_index.1}{?query} 308
 	}
-	redir @directory_index {re.directory_index.1}{?query} 308
 
+	@error_document path /404 /404/* /404.html /404.html/ /_not-found /_not-found/* /_not-found.html
+	error @error_document 404
 	@versioned path /_next/static/*
 	header @versioned Cache-Control "public, max-age=31536000, immutable"
 	@asset {

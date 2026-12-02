@@ -1,8 +1,8 @@
 Le slow dating consiste à se laisser du temps pour découvrir une personne et choisir la suite. En ligne, cela peut vouloir dire lire un profil, prendre le temps de faire une réponse et vérifier que l’envie de continuer est partagée. Chaque échange peut trouver son propre rythme.
 
-## Choisir une chose à découvrir
+## Choisir un rythme que vous pouvez tenir
 
-Quand un profil vous intéresse, relevez un détail dont vous aimeriez entendre l’histoire. Une personne dit qu’elle aime refaire les mêmes promenades ? Demandez-lui ce qu’elle remarque la troisième fois qu’elle passe au même endroit. Partagez ensuite un détail comparable sur vous. Cela donne à l’autre un point d’appui pour poursuivre librement.
+Regardez à quels moments vous avez réellement envie de discuter. Si vous êtes disponible le soir, vous pouvez proposer de vous écrire à ce moment-là. Si les notifications vous distraient, choisissez quand ouvrir l’application. À deux, vous pouvez aussi préférer quelques messages courts entre deux occupations.
 
 ## Se donner le droit de répondre plus tard
 

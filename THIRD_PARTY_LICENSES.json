@@ -1,11 +1,10 @@
 {
-  "reviewed_on": "2026-10-23",
+  "reviewed_on": "2026-12-02",
   "repository": "histae-site",
-  "scope": "Declared licenses of the installed dependency graph after the security update, including build/test and installed optional platforms; not a release SBOM or full license-text bundle.",
+  "scope": "Previously inventoried npm dependencies still in the lockfile together with package versions introduced by the SEO changes and review. Includes build/test and changed optional platforms. This records declared licenses.",
   "limitations": [
-    "Registry metadata and local license inspection are not a certification of compliance.",
-    "Native SDKs, complete container contents, model weights and historical grants require separate review.",
-    "Python inventory covers direct pinned requirements only."
+    "Registry metadata records the declared license for each listed version.",
+    "Release review also covers the actual distributed bundles, native artifacts and container contents."
   ],
   "packages": [
     {
@@ -268,6 +267,13 @@
       "metadata_source": "https://registry.npmjs.org/%40img%2Fsharp-win32-x64/0.35.5"
     },
     {
+      "name": "@isaacs/nonrecursive-glob-match",
+      "version": "1.1.0",
+      "license": "BlueOak-1.0.0",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/%40isaacs%2Fnonrecursive-glob-match/1.1.0"
+    },
+    {
       "name": "@jridgewell/gen-mapping",
       "version": "0.3.13",
       "license": "MIT",
@@ -304,24 +310,73 @@
     },
     {
       "name": "@next/env",
-      "version": "16.4.1",
+      "version": "16.4.6",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40next%2Fenv/16.4.1"
+      "metadata_source": "https://registry.npmjs.org/%40next%2Fenv/16.4.6"
     },
     {
       "name": "@next/eslint-plugin-next",
-      "version": "16.4.1",
+      "version": "16.4.6",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40next%2Feslint-plugin-next/16.4.1"
+      "metadata_source": "https://registry.npmjs.org/%40next%2Feslint-plugin-next/16.4.6"
+    },
+    {
+      "name": "@next/swc-darwin-arm64",
+      "version": "16.4.6",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/%40next%2Fswc-darwin-arm64/16.4.6"
+    },
+    {
+      "name": "@next/swc-darwin-x64",
+      "version": "16.4.6",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/%40next%2Fswc-darwin-x64/16.4.6"
+    },
+    {
+      "name": "@next/swc-linux-arm64-gnu",
+      "version": "16.4.6",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/%40next%2Fswc-linux-arm64-gnu/16.4.6"
+    },
+    {
+      "name": "@next/swc-linux-arm64-musl",
+      "version": "16.4.6",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/%40next%2Fswc-linux-arm64-musl/16.4.6"
+    },
+    {
+      "name": "@next/swc-linux-x64-gnu",
+      "version": "16.4.6",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/%40next%2Fswc-linux-x64-gnu/16.4.6"
+    },
+    {
+      "name": "@next/swc-linux-x64-musl",
+      "version": "16.4.6",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/%40next%2Fswc-linux-x64-musl/16.4.6"
+    },
+    {
+      "name": "@next/swc-win32-arm64-msvc",
+      "version": "16.4.6",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/%40next%2Fswc-win32-arm64-msvc/16.4.6"
     },
     {
       "name": "@next/swc-win32-x64-msvc",
-      "version": "16.4.1",
+      "version": "16.4.6",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40next%2Fswc-win32-x64-msvc/16.4.1"
+      "metadata_source": "https://registry.npmjs.org/%40next%2Fswc-win32-x64-msvc/16.4.6"
     },
     {
       "name": "@nodelib/fs.scandir",
@@ -514,73 +569,73 @@
     },
     {
       "name": "@typescript-eslint/eslint-plugin",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Feslint-plugin/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Feslint-plugin/8.74.0"
     },
     {
       "name": "@typescript-eslint/parser",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Fparser/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Fparser/8.74.0"
     },
     {
       "name": "@typescript-eslint/project-service",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Fproject-service/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Fproject-service/8.74.0"
     },
     {
       "name": "@typescript-eslint/scope-manager",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Fscope-manager/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Fscope-manager/8.74.0"
     },
     {
       "name": "@typescript-eslint/tsconfig-utils",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Ftsconfig-utils/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Ftsconfig-utils/8.74.0"
     },
     {
       "name": "@typescript-eslint/type-utils",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Ftype-utils/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Ftype-utils/8.74.0"
     },
     {
       "name": "@typescript-eslint/types",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Ftypes/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Ftypes/8.74.0"
     },
     {
       "name": "@typescript-eslint/typescript-estree",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.74.0"
     },
     {
       "name": "@typescript-eslint/utils",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Futils/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Futils/8.74.0"
     },
     {
       "name": "@typescript-eslint/visitor-keys",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.74.0"
     },
     {
       "name": "@ungap/structured-clone",
@@ -906,10 +961,10 @@
     },
     {
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/cross-spawn/7.0.6"
+      "metadata_source": "https://registry.npmjs.org/cross-spawn/7.1.0"
     },
     {
       "name": "csstype",
@@ -1038,6 +1093,13 @@
       "metadata_source": "https://registry.npmjs.org/emoji-regex/9.2.2"
     },
     {
+      "name": "entities",
+      "version": "9.0.0",
+      "license": "BSD-2-Clause",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/entities/9.0.0"
+    },
+    {
       "name": "es-abstract",
       "version": "1.24.2",
       "license": "MIT",
@@ -1130,10 +1192,10 @@
     },
     {
       "name": "eslint-config-next",
-      "version": "16.4.1",
+      "version": "16.4.6",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/eslint-config-next/16.4.1"
+      "metadata_source": "https://registry.npmjs.org/eslint-config-next/16.4.6"
     },
     {
       "name": "eslint-import-resolver-node",
@@ -2299,10 +2361,10 @@
     },
     {
       "name": "minimatch",
-      "version": "10.2.6",
+      "version": "11.0.8",
       "license": "BlueOak-1.0.0",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/minimatch/10.2.6"
+      "metadata_source": "https://registry.npmjs.org/minimatch/11.0.8"
     },
     {
       "name": "minimatch",
@@ -2355,10 +2417,10 @@
     },
     {
       "name": "next",
-      "version": "16.4.1",
+      "version": "16.4.6",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/next/16.4.1"
+      "metadata_source": "https://registry.npmjs.org/next/16.4.6"
     },
     {
       "name": "next-intl",
@@ -2492,6 +2554,13 @@
       "license": "MIT",
       "ecosystem": "npm",
       "metadata_source": "https://registry.npmjs.org/parse-entities/4.0.2"
+    },
+    {
+      "name": "parse5",
+      "version": "8.1.1",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/parse5/8.1.1"
     },
     {
       "name": "path-exists",
@@ -2730,6 +2799,13 @@
       "license": "MIT",
       "ecosystem": "npm",
       "metadata_source": "https://registry.npmjs.org/safe-regex-test/1.1.0"
+    },
+    {
+      "name": "saxes",
+      "version": "6.0.0",
+      "license": "ISC",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/saxes/6.0.0"
     },
     {
       "name": "scheduler",
@@ -3041,10 +3117,10 @@
     },
     {
       "name": "typescript-eslint",
-      "version": "8.67.0",
+      "version": "8.74.0",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/typescript-eslint/8.67.0"
+      "metadata_source": "https://registry.npmjs.org/typescript-eslint/8.74.0"
     },
     {
       "name": "unbox-primitive",
@@ -3187,6 +3263,13 @@
       "metadata_source": "https://registry.npmjs.org/word-wrap/1.2.5"
     },
     {
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "license": "MIT",
+      "ecosystem": "npm",
+      "metadata_source": "https://registry.npmjs.org/xmlchars/2.2.0"
+    },
+    {
       "name": "yallist",
       "version": "3.1.1",
       "license": "ISC",
@@ -3202,10 +3285,10 @@
     },
     {
       "name": "zod",
-      "version": "4.4.3",
+      "version": "4.6.6",
       "license": "MIT",
       "ecosystem": "npm",
-      "metadata_source": "https://registry.npmjs.org/zod/4.4.3"
+      "metadata_source": "https://registry.npmjs.org/zod/4.6.6"
     },
     {
       "name": "zod-validation-error",

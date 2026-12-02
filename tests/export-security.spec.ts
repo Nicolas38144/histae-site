@@ -5,7 +5,7 @@ type AuditWindow = Window & { blocked: string[]; injected?: boolean };
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     (window as unknown as AuditWindow).blocked = [];
-    document.addEventListener("securitypolicyviolation", event => (window as unknown as AuditWindow).blocked.push(event.violatedDirective));
+    document.addEventListener("securitypolicyviolation", event => (window as unknown as AuditWindow).blocked.push(event.effectiveDirective));
   });
   await page.route("**/api/web/account/**", route => route.fulfill({ status: 401, json: { error: { code: "web_authentication_failed" } } }));
 });
@@ -29,7 +29,9 @@ test("injected inline scripts and event handlers are blocked", async ({ page }) 
     document.body.append(button);
     button.click();
   });
-  await expect.poll(() => page.evaluate(() => (window as unknown as AuditWindow).blocked.length)).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => page.evaluate(() => (window as unknown as AuditWindow).blocked)).toEqual(
+    expect.arrayContaining(["script-src-elem", "script-src-attr"]),
+  );
   expect(await page.evaluate(() => (window as unknown as AuditWindow).injected)).toBeUndefined();
 });
 

@@ -2,6 +2,8 @@
 
 ## Protocole
 
+Ces chiffres comparent l’état antérieur au chantier SEO au commit `9aa1a0f`. Le [contre-audit](CONTRE-AUDIT.md) compare séparément ce commit à la version révisée.
+
 Mesures du 2 décembre 2026 avec Lighthouse 13.6.0 en profil mobile, Microsoft Edge 158 et Caddy 2.11.7. Le même poste a servi l’export avant et après intervention, avec la CSP et le Caddyfile propres à chaque version. Deux passages ont été effectués sur l’accueil français. Les autres pages ont un passage indicatif. Une mesure séparée a été réalisée sur l’accueil français de production en deux passages.
 
 ## Lighthouse mobile
@@ -20,7 +22,7 @@ Mesures du 2 décembre 2026 avec Lighthouse 13.6.0 en profil mobile, Microsoft E
 | Liste des guides FR | — → 100 | — → 753 ms | — → 0 | — → 15 ms | — → 278 Kio |
 | Article Slow dating | — → 100 | — → 752 ms | — → 0 | — → 43 ms | — → 290 Kio |
 
-Le gain sur le volume local vient principalement du gzip des réponses JavaScript, confirmé sur Caddy par le type MIME et l’en-tête de compression. Le cache immutable des assets versionnés a été testé, y compris les réponses conditionnelles 304. Le préchargement spéculatif des routes du menu et du pied de page est limité. En production, la compression au CDN est distincte. L’accueil public initial a obtenu 100 en performance, SEO et accessibilité lors des deux passes, 977 à 992 ms de LCP et 417 315 à 422 455 octets transférés.
+Le gain sur le volume local correspond principalement à l’ajout de gzip pour les réponses JavaScript, confirmé sur Caddy par le type MIME et l’en-tête de compression. Le cache immutable des assets versionnés a été testé, y compris les réponses conditionnelles 304. Le protocole initial n’isole pas la contribution du préchargement des liens. En production, la compression au CDN est distincte. L’accueil public initial a obtenu 100 en performance, SEO et accessibilité lors des deux passes, 977 à 992 ms de LCP et 417 315 à 422 455 octets transférés.
 
 ## Poids et budgets
 

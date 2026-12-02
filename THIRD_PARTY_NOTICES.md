@@ -1,6 +1,6 @@
 # Third-party licensing review
 
-Reviewed on 2026-10-23.
+Reviewed on 2026-12-02.
 
 [Histae's proprietary source-access terms](LICENSE.md) apply only to original Histae
 materials. Dependencies, SDKs, fonts, container images and other third-party materials
@@ -17,9 +17,10 @@ require their own release review. The website's original code remains proprietar
 
 ## Recorded package metadata
 
-459 installed package-version entries are recorded in [THIRD_PARTY_LICENSES.json](THIRD_PARTY_LICENSES.json).
-The inventory was refreshed after the Next.js/React security update. Build/test and installed
-optional packages are included; packages for other deployment platforms require separate review.
+471 package-version entries are recorded in [THIRD_PARTY_LICENSES.json](THIRD_PARTY_LICENSES.json).
+The inventory retains previously inventoried versions still in the lockfile and includes the
+versions introduced during the SEO changes and review. This includes build and test dependencies
+and some platform-specific packages. Review the actual target-platform artifacts separately.
 These counts do not describe the contents of a production artifact.
 
 | Declared license expression | Entries |
@@ -28,13 +29,13 @@ These counts do not describe the contents of a production artifact.
 | `Apache-2.0` | 27 |
 | `Apache-2.0 AND LGPL-3.0-or-later` | 1 |
 | `Apache-2.0 AND MIT` | 1 |
-| `BSD-2-Clause` | 7 |
+| `BSD-2-Clause` | 8 |
 | `BSD-3-Clause` | 3 |
-| `BlueOak-1.0.0` | 1 |
+| `BlueOak-1.0.0` | 2 |
 | `CC-BY-4.0` | 1 |
 | `CC0-1.0` | 1 |
-| `ISC` | 15 |
-| `MIT` | 399 |
+| `ISC` | 16 |
+| `MIT` | 408 |
 | `MPL-2.0` | 1 |
 | `Python-2.0` | 1 |
 

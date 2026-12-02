@@ -3,6 +3,7 @@
 | Document | Usage |
 | --- | --- |
 | [Audit](seo/AUDIT.md) | État initial, corrections, preuves et limites |
+| [Contre-audit](seo/CONTRE-AUDIT.md) | Défauts reproduits, corrections et vérification de la version révisée |
 | [Stratégie](seo/SEO-STRATEGY.md) | Intentions de recherche, concurrence, acquisition et suivi |
 | [Checklist](seo/SEO-CHECKLIST.md) | Contrôles de publication et de mise en production |
 | [Performance](seo/PERFORMANCE.md) | Mesures comparatives, budgets et accessibilité |

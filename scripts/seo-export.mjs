@@ -3,47 +3,13 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import {
-  attr, directives, elements, expectedPages, guides, localePath, locales, parsePage, retired, site,
-  text, tidy, validatePage, validateRobots, validateSitemap,
+  attr, directives, elements, expectedPages, guides, internalUrl, localePath, locales, parsePage, retired, site,
+  text, tidy, validatePage, validateRobots, validateSitemap, verifyInternalLinks,
 } from "./seo-html.mjs";
 
-const publicHost = new URL(site.publicUrl).hostname;
-const canonicalHosts = [publicHost, publicHost.replace(/^www\./, "")];
-
 function assetPath(value, base) {
-  const url = new URL(value, base);
-  return canonicalHosts.includes(url.hostname) ? decodeURIComponent(url.pathname) : undefined;
-}
-
-function verifyLinks(page, expected, pages, files, addError) {
-  const targets = new Set();
-  for (const link of page.links) {
-    const href = attr(link, "href");
-    try {
-      const url = new URL(href, expected.url);
-      if (!canonicalHosts.includes(url.hostname)) continue;
-      const pathname = decodeURIComponent(url.pathname);
-      const target = pages.get(pathname);
-      if (url.origin !== site.publicUrl || pathname === "/" || pathname.endsWith("/index.html")) {
-        addError("noncanonical-link", href);
-      }
-      if (!target && (!files.has(pathname) || files.get(pathname)?.endsWith(".html"))) {
-        addError("broken-link", href);
-        continue;
-      }
-      if (target) {
-        targets.add(pathname);
-        if (target.expected.locale !== expected.locale && attr(link, "lang") !== target.expected.locale) {
-          addError("cross-language-link", href);
-        }
-        const fragment = decodeURIComponent(url.hash.slice(1));
-        if (fragment && !target.page.ids.has(fragment) && fragment !== "top") addError("broken-fragment", href);
-      }
-    } catch (error) {
-      addError("invalid-link", `${href} (${error.message})`);
-    }
-  }
-  return targets;
+  const url = internalUrl(value, base);
+  return url ? decodeURIComponent(url.pathname) : undefined;
 }
 
 async function validateTranslations(issue) {
@@ -109,8 +75,9 @@ export async function auditExport(directory = "out", { baseline = false } = {}) 
     const html = await readFile(file, "utf8");
     pages.set(definition.path, { expected: definition, page: parsePage(html), html });
   }
+  const expectedFiles = new Set([...expectedPaths].map(pathname => `${pathname}index.html`));
   for (const relativePath of files.keys()) {
-    if (/^\/[a-z]{2}\/(?:.*\/)?index\.html$/.test(relativePath) && !expectedPaths.has(relativePath.slice(0, -"index.html".length))) {
+    if (/^\/[a-z]{2}\/.*\.html$/.test(relativePath) && !expectedFiles.has(relativePath)) {
       addIssue("unexpected-page", relativePath, "localized HTML is outside the publication manifest");
     }
   }
@@ -128,11 +95,14 @@ export async function auditExport(directory = "out", { baseline = false } = {}) 
   for (const [pathname, { expected: definition, page, html }] of pages) {
     const error = (code, message) => addIssue(code, pathname, message);
     validatePage(page, definition, error);
-    graph.set(pathname, verifyLinks(page, definition, pages, files, error));
-    const alternateTarget = new Map(page.links.filter(node => attr(node, "lang")).map(node => [attr(node, "lang"), attr(node, "href")]));
+    graph.set(pathname, verifyInternalLinks(page, definition, pages, target => files.has(target) && !target.endsWith(".html"), error));
+    const languageDialog = page.nodes.find(node => node.tagName === "dialog" && attr(node, "id") === "language-dialog");
+    const languageLinks = elements(languageDialog).filter(node => node.tagName === "a");
+    if (languageLinks.length !== locales.length) error("language-selector", "expected exactly one link per language in the dialog");
     for (const locale of locales) {
       const target = localePath(locale, definition.paths[locale] ?? "");
-      if (alternateTarget.get(locale) !== target) error("language-selector", `expected ${locale} destination ${target}`);
+      const links = languageLinks.filter(node => attr(node, "lang") === locale);
+      if (links.length !== 1 || attr(links[0], "href") !== target) error("language-selector", `expected ${locale} destination ${target}`);
     }
     const nav = page.nodes.find(node => attr(node, "id") === "site-navigation");
     const footer = page.nodes.find(node => node.tagName === "footer");
@@ -149,7 +119,10 @@ export async function auditExport(directory = "out", { baseline = false } = {}) 
       if (definition.routePath.endsWith("privacy-policy") && !page.main.some(node => node.tagName === "table")) error("legal", "missing privacy table");
     }
     if (definition.routePath === site.accountPages.data.path && page.meta("referrer")[0] !== "no-referrer") error("privacy", "missing no-referrer");
-    if ((definition.routePath === "" || definition.routePath.startsWith("guides/")) && !page.jsonLd.length) error("json-ld", "missing structured data");
+    if (definition.routePath.startsWith("guides/")) {
+      const articleCopy = page.main.find(node => attr(node, "class")?.split(" ").includes("guide-copy"));
+      if (!elements(articleCopy).some(node => node.tagName === "p" && tidy(text(node)))) error("content", "empty guide body");
+    }
     if (page.main.filter(node => !["script", "style"].includes(node.tagName)).every(node => !tidy(text(node)))) error("content", "empty initial HTML");
     for (const image of page.images) {
       if (attr(image, "alt") === undefined) error("image-alt", attr(image, "src"));

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { parse } from "parse5";
 import { SaxesParser } from "saxes";
 import site from "../config/site.json" with { type: "json" };
@@ -7,6 +8,8 @@ import { getSeoRoutes, languageAlternates, localePath } from "../lib/seo-routes.
 export { site, guides, localePath };
 export const locales = Object.keys(site.locales);
 export const sitemapUrl = `${site.publicUrl}/sitemap.xml`;
+const canonicalHost = new URL(site.publicUrl).hostname;
+const canonicalHosts = new Set([canonicalHost, canonicalHost.replace(/^www\./, "")]);
 export const retired = ["about", "billing/subscribe", "billing/success", "billing/cancel", "billing/return",
   "legal/conditions-utilisation", "legal/politique-confidentialite", "legal/consentement-donnees-sensibles", "legal/consentement-localisation"];
 
@@ -24,8 +27,37 @@ export function expectedPages({ baseline = false } = {}) {
 
 export const attr = (node, name) => node?.attrs?.find(attribute => attribute.name === name)?.value;
 export const text = node => node?.value ?? (node?.childNodes ?? []).map(text).join("");
-export const tidy = value => (value ?? "").replace(/\s+/gu, " ").trim();
+export const tidy = value => typeof value === "string" ? value.replace(/\s+/gu, " ").trim() : "";
 export const directives = value => (value ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
+
+export function internalUrl(value, base) {
+  if (typeof value !== "string") return undefined;
+  const url = new URL(value, base);
+  return ["http:", "https:"].includes(url.protocol) && canonicalHosts.has(url.hostname) ? url : undefined;
+}
+
+export function verifyInternalLinks(page, expected, destinations, isFile, issue) {
+  const targets = new Set();
+  for (const link of page.links) {
+    const href = attr(link, "href");
+    try {
+      const url = internalUrl(href, expected.url);
+      if (!url) continue;
+      const pathname = decodeURIComponent(url.pathname);
+      const fragment = decodeURIComponent(url.hash.slice(1));
+      const target = destinations.get(pathname);
+      if (url.origin !== site.publicUrl || pathname === "/" || pathname.endsWith("/index.html")) issue("noncanonical-link", href);
+      if (!target && !isFile(pathname)) issue("broken-link", href);
+      if (!target) continue;
+      targets.add(pathname);
+      if (target.expected.locale !== expected.locale && attr(link, "lang") !== target.expected.locale) issue("cross-language-link", href);
+      if (fragment && fragment !== "top" && !target.page.ids.has(fragment)) issue("broken-fragment", href);
+    } catch (error) {
+      issue("invalid-link", `${href} (${error.message})`);
+    }
+  }
+  return targets;
+}
 
 export function validateRobots(source, paths, issue) {
   const groups = [];
@@ -85,12 +117,12 @@ export function parsePage(html) {
   const mains = nodes.filter(node => node.tagName === "main");
   const main = elements(mains[0]);
   const images = nodes.filter(node => node.tagName === "img");
-  const meta = name => head.filter(node => node.tagName === "meta" && (attr(node, "name") === name || attr(node, "property") === name))
+  const meta = name => head.filter(node => node.tagName === "meta" && (attr(node, "name") ?? attr(node, "property"))?.toLowerCase() === name)
     .map(node => tidy(attr(node, "content")));
   const links = nodes.filter(node => node.tagName === "a" && attr(node, "href") !== undefined);
-  const alternates = head.filter(node => node.tagName === "link" && attr(node, "rel") === "alternate" && attr(node, "hreflang"))
+  const alternates = head.filter(node => node.tagName === "link" && attr(node, "rel")?.toLowerCase() === "alternate" && attr(node, "hreflang") !== undefined)
     .map(node => [attr(node, "hreflang"), attr(node, "href")]);
-  const canonicals = head.filter(node => node.tagName === "link" && attr(node, "rel") === "canonical").map(node => attr(node, "href"));
+  const canonicals = head.filter(node => node.tagName === "link" && attr(node, "rel")?.toLowerCase() === "canonical").map(node => attr(node, "href"));
   const titles = head.filter(node => node.tagName === "title").map(node => tidy(text(node)));
   const robots = meta("robots").flatMap(directives);
   const scripts = nodes.filter(node => node.tagName === "script");
@@ -105,9 +137,23 @@ export function parsePage(html) {
     ...images.flatMap(node => [attr(node, "src"), ...tidy(attr(node, "srcset")).split(/,\s*/).map(candidate => candidate.split(/\s+/)[0])]),
     ...meta("og:image"), ...meta("twitter:image"),
   ].filter(Boolean);
+  const ids = nodes.map(node => attr(node, "id")).filter(Boolean);
   return { nodes, parseErrors, root, mains, main, images, meta, links, alternates, canonicals, titles,
-    robots, assets, initialAssets, ids: new Set(nodes.map(node => attr(node, "id")).filter(Boolean)),
+    robots, assets, initialAssets, ids: new Set(ids), duplicateIds: ids.length - new Set(ids).size,
+    inlineScripts: scripts.filter(node => attr(node, "src") === undefined).map(text).filter(Boolean),
     jsonLd: scripts.filter(node => attr(node, "type") === "application/ld+json").map(text) };
+}
+
+export function verifyPageCsp(page, policy, issue) {
+  const entries = (policy ?? "").split(";").map(entry => entry.trim()).filter(Boolean).map(entry => entry.split(/\s+/));
+  const rules = new Map(entries.map(([name, ...sources]) => [name.toLowerCase(), sources]));
+  const hashes = page.inlineScripts.map(body => `'sha256-${createHash("sha256").update(body).digest("base64")}'`);
+  const allowed = [...new Set(["'self'", ...hashes])].sort().join(" ");
+  if (entries.length !== rules.size || rules.has("script-src-elem") || rules.get("script-src")?.sort().join(" ") !== allowed ||
+    rules.get("default-src")?.join(" ") !== "'self'" || rules.get("script-src-attr")?.join(" ") !== "'none'" || rules.get("frame-ancestors")?.join(" ") !== "'none'" ||
+    rules.get("object-src")?.join(" ") !== "'none'" || Buffer.byteLength(policy ?? "") > 7500) {
+    issue("policy must match the served inline scripts and restrict frames, objects and event handlers");
+  }
 }
 
 export function validatePage(page, expected, issue) {
@@ -115,14 +161,21 @@ export function validatePage(page, expected, issue) {
   const must = (condition, code, message) => { if (!condition) issue(code, message); };
   must(page.parseErrors.length === 0, "html", page.parseErrors.join(", "));
   must(attr(page.root, "lang") === locale, "lang", `expected lang ${locale}`);
-  must(page.mains.length === 1 && page.main.filter(node => node.tagName === "h1" && tidy(text(node))).length === 1,
+  const h1 = page.main.find(node => node.tagName === "h1");
+  must(page.mains.length === 1 && page.nodes.filter(node => node.tagName === "h1").length === 1 && tidy(text(h1)),
     "heading", "expected one main and one non-empty main H1");
+  must(!page.duplicateIds, "html-id", "duplicate DOM identifiers");
   must(page.titles.length === 1 && page.titles[0], "title", "expected one non-empty title");
   must(page.meta("description").length === 1 && page.meta("description")[0], "description", "expected one non-empty description");
   must(page.canonicals.length === 1 && page.canonicals[0] === url, "canonical", `expected only ${url}`);
-  must(page.robots.includes(indexable ? "index" : "noindex") && page.robots.includes("follow")
+  must(page.meta("robots").length === 1 && page.robots.includes(indexable ? "index" : "noindex") && page.robots.includes("follow")
     && !page.robots.includes(indexable ? "noindex" : "index") && !page.robots.includes("nofollow")
     && !page.robots.includes("none"), "robots", "conflicting or missing directives");
+  for (const agent of ["googlebot", "googlebot-news", "bingbot", "msnbot"]) {
+    const override = page.meta(agent).flatMap(directives);
+    must(!override.some(value => indexable ? ["noindex", "nofollow", "none"].includes(value) : value === "index"),
+      "robots", `conflicting directive for ${agent}`);
+  }
   must(Object.entries(alternates).length === page.alternates.length && new Set(page.alternates.map(([language]) => language)).size === page.alternates.length
     && page.alternates.every(([language, href]) => alternates[language] === href), "hreflang", "alternates differ from the indexable translations");
   if (indexable) {
@@ -135,16 +188,50 @@ export function validatePage(page, expected, issue) {
     must(page.meta("og:locale")[0] === site.locales[locale].openGraph
       && [...page.meta("og:locale:alternate")].sort().join() === expectedSocialLocales.sort().join(), "social", "Open Graph locales differ from translations");
   }
+  const data = [];
   for (const source of page.jsonLd) {
     try {
       const value = JSON.parse(source);
-      must(value["@context"] === "https://schema.org" && Array.isArray(value["@graph"]) && value["@graph"].length > 0
-        && value["@graph"].every(item => item["@type"] && new URL(item["@id"]).origin === site.publicUrl),
-      "json-ld", "expected a Schema.org graph with stable site identifiers");
-      must(new Set(value["@graph"].map(item => item["@id"])).size === value["@graph"].length, "json-ld", "duplicate graph identifier");
+      if (value["@context"] !== "https://schema.org" || !Array.isArray(value["@graph"]) || !value["@graph"].length) {
+        throw new Error("expected a non-empty Schema.org graph");
+      }
+      for (const item of value["@graph"]) {
+        if (!item?.["@type"] || typeof item["@id"] !== "string" || new URL(item["@id"]).origin !== site.publicUrl) {
+          throw new Error("expected stable graph identifiers on the canonical origin");
+        }
+        data.push(item);
+      }
     } catch (error) {
       issue("json-ld", error.message);
     }
+  }
+  must(new Set(data.map(item => item["@id"])).size === data.length, "json-ld", "duplicate graph identifier");
+  const nodeOfType = type => data.find(item => item["@type"] === type);
+  if (!expected.routePath) {
+    const websiteId = `${site.publicUrl}/#website`;
+    const applicationId = `${site.publicUrl}/#app`;
+    const website = nodeOfType("WebSite");
+    const webpage = nodeOfType("WebPage");
+    const app = nodeOfType("MobileApplication");
+    const supportedSystems = Object.values(site.mobilePlatforms).filter(platform => platform.status !== "in-preparation").map(platform => platform.name).join(", ");
+    must(website?.["@id"] === websiteId && website.url === `${site.publicUrl}/` && website.name === "Histae"
+      && webpage?.url === url && webpage.inLanguage === locale && webpage.isPartOf?.["@id"] === websiteId
+      && webpage.mainEntity?.["@id"] === applicationId && app?.["@id"] === applicationId
+      && app.name === "Histae" && app.operatingSystem === supportedSystems
+      && app.url === site.publicUrl + localePath(site.defaultLocale, site.routes.download.path),
+    "json-ld", "homepage graph must match the canonical site and the actual mobile availability");
+  }
+  if (expected.routePath.startsWith("guides/")) {
+    const article = nodeOfType("Article");
+    const breadcrumbs = nodeOfType("BreadcrumbList")?.itemListElement ?? [];
+    const breadcrumbUrls = ["", "guides", expected.routePath].map(path => site.publicUrl + localePath(locale, path));
+    must(article?.url === url && article.mainEntityOfPage === url && article.inLanguage === locale
+      && tidy(article.headline) === tidy(text(h1))
+      && (!article.image || page.images.some(image => internalUrl(attr(image, "src"), url)?.href === article.image)),
+    "json-ld", "article markup must match its canonical page, language, title and visible image");
+    must(Array.isArray(breadcrumbs) && breadcrumbs.length === breadcrumbUrls.length && breadcrumbs.every((item, index) =>
+      item?.["@type"] === "ListItem" && item.position === index + 1 && tidy(item.name) && item.item === breadcrumbUrls[index]),
+    "json-ld", "guide breadcrumbs must link to the canonical hierarchy");
   }
 }
 
@@ -197,7 +284,7 @@ export function validateSitemap(xml, expected, issue) {
       || new Set(row.alternates.map(([language]) => language)).size !== row.alternates.length) {
       issue("sitemap-hreflang", row.loc, "sitemap translations differ from HTML policy");
     }
-    if (row.lastmod !== page.lastModified || row.priority || row.changefreq) {
+    if (row.lastmod !== page.lastModified || row.priority !== undefined || row.changefreq !== undefined) {
       issue("sitemap-fields", row.loc, "unexpected dates or obsolete fields");
     }
   }

@@ -148,7 +148,7 @@ Manual screen-reader, 200% zoom, touch/device and cross-browser review remain re
 Verify deployed account authentication, API origin checks and headers in the intended environment;
 browser fixtures never establish those outcomes. Store purchase checks belong to the mobile release.
 
-Next.js 16.4.1's generated development validator imports unused route-handler types even when
+The generated development validator has imported unused route-handler types even when
 there are no route handlers. Only `.next/dev/types/validator.ts` is excluded from standalone
 TypeScript checks for that reason. The build validator in `.next/types/` and the strict checks
 on application/test source remain enabled; do not disable noUnusedLocals globally.

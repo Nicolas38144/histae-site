@@ -2,7 +2,8 @@
 
 The public website for Histae, a dating app built around conversation, time and mutual consent.
 It presents the product in French, English, Spanish and Italian and lets existing users manage
-their account and data. Purchases and subscriptions use the Apple and Google stores in the app.
+their account and data. The Android test is invitation-only. The iOS version is in preparation.
+Premium subscriptions are handled through the mobile stores in the app.
 
 **Website:** [www.histae.com](https://www.histae.com/)
 

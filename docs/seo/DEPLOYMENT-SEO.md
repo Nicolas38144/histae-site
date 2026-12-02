@@ -5,9 +5,9 @@ Le build Next.js 16 et son postbuild livrent `out/` et `.generated/security-head
 ## URL et cache
 
 - Chaque page indexable a une URL canonique sous `https://www.histae.com` avec slash final. Caddy redirige l’index explicite uniquement quand le fichier HTML existe et conserve les paramètres.
-- La racine choisit la première langue du navigateur en FR, EN, ES ou IT et utilise le français comme secours. Sa réponse 302 préserve la requête et envoie `Vary: Accept-Language` et `Cache-Control: private, no-store`. Les URL localisées restent directement accessibles quel que soit cet en-tête.
-- `/_next/static/` reçoit un cache immutable d’un an. Les assets publics à URL stable conservent leur cache court. Le HTML garde la revalidation et les pages de compte envoient `no-store`, `no-referrer` et `X-Robots-Tag: noindex, follow`.
-- Les pages juridiques restent explorables avec `noindex, follow`. Les anciennes routes sans équivalent renvoient 404. La page 404 propose des liens vers les quatre accueils.
+- La racine parcourt les langues dans l’ordre déclaré, ignore les entrées non prises en charge ou de poids nul et utilise le français comme secours. Sa réponse 302 préserve la requête et envoie `Vary: Accept-Language` et `Cache-Control: private, no-store`. Les URL localisées restent directement accessibles quel que soit cet en-tête.
+- `/_next/static/` reçoit un cache immutable d’un an à l’origine. Les assets publics à URL stable conservent leur cache court. Le HTML porte `no-transform` pour préserver les liens de contact et les octets associés à la CSP. Les pages de compte envoient également `no-store`, `no-referrer` et `X-Robots-Tag: noindex, follow`.
+- Les pages juridiques restent explorables avec `noindex, follow`. Les anciennes routes sans équivalent et les adresses directes des documents d’erreur renvoient 404. La page de secours propose des liens vers les quatre accueils.
 - Vérifier les réglages Cloudflare après déploiement. La production ajoute déjà des directives robots gérées pour certains agents. Les règles correspondant à Googlebot et Bingbot sont vérifiées séparément. Préserver la politique existante des robots d’entraînement.
 
 ## Commandes
@@ -19,7 +19,7 @@ pnpm seo:crawl http://127.0.0.1:33110 --json=.generated/seo-local-http.json
 pnpm seo:crawl https://www.histae.com --json=.generated/seo-production.json
 ```
 
-Le test local doit viser Caddy avec les redirections et en-têtes de production. Pour la validation native, adapter l’adresse et la racine au poste local et conserver les imports de la configuration et de la CSP. Le test HTTP utilise un maximum de trois requêtes simultanées et un délai d’expiration par requête.
+Le test local doit viser Caddy avec les redirections et en-têtes de production. Pour la validation native, adapter l’adresse et la racine au poste local et conserver les imports de la configuration et de la CSP. La CI définit le même contrôle HTTP sur l’image Caddy du Dockerfile, avec l’export et ses en-têtes montés en lecture seule. Le crawl vérifie les ressources citées et les liens internes avec au plus trois requêtes simultanées et un délai d’expiration. Après déploiement, vérifier les liens e-mail et le cache des chunks également au CDN. [Documentation Cloudflare sur les liens e-mail](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/)
 
 ## Search Console et Bing
 

@@ -5,8 +5,12 @@ import { routing } from "../../i18n/routing";
 import { localeConfig, type Locale } from "../../lib/site-config";
 
 function getBrowserLanguage(): Locale {
-  const primaryLanguage = (navigator.languages[0] ?? navigator.language).toLowerCase().split("-")[0];
-  return routing.locales.find((locale) => locale === primaryLanguage) ?? routing.defaultLocale;
+  for (const language of [...navigator.languages, navigator.language]) {
+    const primary = language.toLowerCase().split("-")[0];
+    const supported = routing.locales.find((locale) => locale === primary);
+    if (supported) return supported;
+  }
+  return routing.defaultLocale;
 }
 
 export default function RootPage() {
