@@ -2,7 +2,7 @@
 
 ## État initial
 
-Ce document conserve les résultats de l’intervention initiale sur `a6f60c4`. Le [contre-audit](CONTRE-AUDIT.md) décrit les constats sur `9aa1a0f`, la production observée ensuite et la validation des correctifs.
+Ce document conserve les résultats de l’intervention initiale sur `a6f60c4`. Le [contre-audit](CONTRE-AUDIT.md) décrit les constats sur `9aa1a0f`, la production observée ensuite et la validation des correctifs. Les guides et le workflow GitHub cités dans ce rapport historique ont été retirés depuis.
 
 Le dépôt était synchronisé avec sa branche locale de référence et le répertoire de travail était propre. Le commit de référence est `a6f60c4`. Le projet utilise Next.js App Router, React, TypeScript, next-intl, pnpm et Caddy. Le conteneur publie l’export statique. Aucun Compose ni workflow GitHub était présent dans ce dépôt. Les conditions de consultation du code sont définies par [la licence](../../LICENSE.md).
 
@@ -54,11 +54,11 @@ Les 146 écarts rétrospectifs se répartissent en 84 champs sociaux absents, 28
 | Contrôles de détection sur une copie de l’export | Canonical dupliquée, lien cassé et URL noindex dans le sitemap détectés. Groupes robots et slugs traduits vérifiés |
 | Lighthouse et axe | [Comparatif complet](PERFORMANCE.md), y compris deux passages sur l’accueil public initial |
 
-Le workflow GitHub a été ajouté localement. Les mêmes contrôles sont exécutables sur le poste, et le premier résultat GitHub sera disponible après publication du commit.
+Les contrôles d’export et de crawl sont exécutables sur le poste.
 
 ## Fichiers et dépendances
 
-- **Pages et contenu créés** · `app/global-not-found.tsx`, les deux routes dans `app/[lang]/guides/`, `config/guides.json` et les cinq Markdown de [content/guides/fr](../../content/guides/fr/).
+- **Pages et contenu créés** · `app/global-not-found.tsx`, les deux routes dans `app/[lang]/guides/`, `config/guides.json` et les cinq Markdown de `content/guides/fr/`.
 - **Validation créée** · `lib/guides.ts`, `lib/seo-routes.ts`, `scripts/seo-html.mjs`, `scripts/seo-export.mjs`, `scripts/seo-crawl.mjs`, `.github/workflows/site-checks.yml` et [l’image sociale](../../public/branding/share.jpg).
 - **Métadonnées, navigation et infrastructure modifiées** · `Caddyfile`, `next.config.ts`, `eslint.config.js`, `app/sitemap.ts`, le groupe racine, le layout et les pages Accueil, Compte et Juridique, `app/globals.css`, `lib/branding.ts`, `lib/localized-page.tsx`, `lib/metadata.ts`, `lib/site-config.ts`, les quatre `common.json`, les composants Accueil, Disponibilité, Fonctionnalités, guide de profil, sécurité, en-tête, page, pied de page et données structurées.
 - **Outillage et documentation modifiés** · `scripts/fix-static-seo.mjs`, `package.json`, `pnpm-lock.yaml`, `README.md`, `docs/development.md`, `docs/seo-indexation.md` et les six rapports de ce dossier.

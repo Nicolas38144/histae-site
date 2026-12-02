@@ -19,13 +19,13 @@ pnpm seo:crawl http://127.0.0.1:33110 --json=.generated/seo-local-http.json
 pnpm seo:crawl https://www.histae.com --json=.generated/seo-production.json
 ```
 
-Le test local doit viser Caddy avec les redirections et en-têtes de production. Pour la validation native, adapter l’adresse et la racine au poste local et conserver les imports de la configuration et de la CSP. La CI définit le même contrôle HTTP sur l’image Caddy du Dockerfile, avec l’export et ses en-têtes montés en lecture seule. Le crawl vérifie les ressources citées et les liens internes avec au plus trois requêtes simultanées et un délai d’expiration. Après déploiement, vérifier les liens e-mail et le cache des chunks également au CDN. [Documentation Cloudflare sur les liens e-mail](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/)
+Le test local doit viser Caddy avec les redirections et en-têtes de production. Pour la validation native, adapter l’adresse et la racine au poste local et conserver les imports de la configuration et de la CSP. Le crawl vérifie les ressources citées et les liens internes avec au plus trois requêtes simultanées et un délai d’expiration. Après déploiement, vérifier les liens e-mail et le cache des chunks également au CDN. [Documentation Cloudflare sur les liens e-mail](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/)
 
 ## Search Console et Bing
 
 1. Confirmer la propriété de domaine `histae.com` par DNS. Vérifier la propriété Bing ou l’importer depuis Search Console. Employer les valeurs de vérification des comptes propriétaires.
 2. Soumettre [le sitemap canonique](https://www.histae.com/sitemap.xml) aux deux outils.
-3. Inspecter les accueils localisés, les pages Fonctionnalités et les guides prioritaires. Comparer les canonicals déclarées et retenues. Demander l’exploration des pages prioritaires une fois le déploiement vérifié.
+3. Inspecter les accueils localisés et les pages Fonctionnalités. Comparer les canonicals déclarées et retenues. Demander l’exploration des pages prioritaires une fois le déploiement vérifié.
 4. Surveiller les pages exclues. Une ancienne adresse en 404 et une variante permanente de nom d’hôte sont des réponses attendues. Cibler les URL canoniques que l’on souhaite voir indexées.
 5. Utiliser les rapports de performance et de Core Web Vitals avec l’accès propriétaire. L’API d’indexation Google est réservée à ses types de contenu éligibles. IndexNow peut être évalué quand le rythme de publication le justifiera.
 

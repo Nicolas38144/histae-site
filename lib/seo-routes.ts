@@ -8,22 +8,6 @@ type SiteRoutesConfig = {
   legalDocuments: Record<string, unknown>;
 };
 
-export type GuideTranslation = {
-  slug: string;
-  title: string;
-  description: string;
-  category: string;
-  status: string;
-  publishedAt?: string;
-  updatedAt?: string;
-  author?: string;
-  image?: { url: string; width: number; height: number; alt: string };
-};
-
-type GuidesConfig = {
-  articles: { id: string; translations: Partial<Record<string, GuideTranslation>> }[];
-};
-
 export type SeoRoute = {
   paths: Record<string, string>;
   indexable: boolean;
@@ -46,28 +30,8 @@ export function languageAlternates(site: Pick<SiteRoutesConfig, "publicUrl" | "d
   return languages;
 }
 
-export function publishedTranslations(article: GuidesConfig["articles"][number]) {
-  return Object.entries(article.translations).flatMap(([locale, translation]) =>
-    translation?.status === "published" ? [{ locale, ...translation }] : []);
-}
-
-export function getSeoRoutes(site: SiteRoutesConfig, guides: GuidesConfig): SeoRoute[] {
+export function getSeoRoutes(site: SiteRoutesConfig): SeoRoute[] {
   const locales = Object.keys(site.locales);
-  const guideLocales = new Set<string>();
-  const articleRoutes = guides.articles.flatMap(article => {
-    const translations = publishedTranslations(article);
-    if (!translations.length) return [];
-    for (const { locale } of translations) guideLocales.add(locale);
-    return [{
-      indexable: true,
-      paths: Object.fromEntries(translations.map(({ locale, slug }) => [locale, `guides/${slug}`])),
-      lastModified: Object.fromEntries(translations.flatMap(({ locale, publishedAt, updatedAt }) => {
-        const date = updatedAt ?? publishedAt;
-        return date ? [[locale, date]] : [];
-      })),
-    }];
-  });
-
   return [
     ...Object.values(site.routes).map(({ path }) => ({ paths: localizedPaths(locales, path), indexable: true })),
     ...Object.values(site.policyPages).map(({ path, updatedAt }) => ({
@@ -79,7 +43,5 @@ export function getSeoRoutes(site: SiteRoutesConfig, guides: GuidesConfig): SeoR
     ...Object.keys(site.legalDocuments).map(id => ({
       paths: localizedPaths(locales, `legal/${id}`), indexable: false,
     })),
-    ...(guideLocales.size ? [{ paths: localizedPaths([...guideLocales], "guides"), indexable: true }] : []),
-    ...articleRoutes,
   ];
 }

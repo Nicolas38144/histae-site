@@ -10,8 +10,7 @@ const base = new URL(argumentsList.find(parameter => !parameter.startsWith("--")
 if (!["http:", "https:"].includes(base.protocol) || base.username || base.password || base.pathname !== "/" || base.search || base.hash) {
   throw new Error("Provide an HTTP(S) origin, such as https://www.histae.com");
 }
-const baseline = argumentsList.includes("--baseline");
-const expected = expectedPages({ baseline });
+const expected = expectedPages();
 const expectedPaths = new Set(expected.map(page => page.path));
 const issues = [];
 const redirects = [];
@@ -157,7 +156,6 @@ if (missing.status !== 404 || !notFoundPage.robots.includes("noindex") ||
 const retiredLocations = locales.flatMap(locale => retired.map(route => localePath(locale, route)));
 retiredLocations.push("/about", "/billing/subscribe/", "/fr/about/index.html",
   "/404.html", "/404/", "/404/index.html", "/_not-found/", "/_not-found/index.html");
-if (!baseline) for (const locale of locales) if (!expectedPaths.has(localePath(locale, "guides"))) retiredLocations.push(localePath(locale, "guides"));
 await batches(retiredLocations, location => checkStatus(location, 404));
 
 resources.add("/branding/favicon.png");

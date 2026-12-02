@@ -2,12 +2,11 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
 import {
-  expectedPages, parsePage, sitemapUrl, validatePage, validateRobots, validateSitemap, verifyInternalLinks, verifyPageCsp,
+  expectedPages, parsePage, sitemapUrl, validateImageAlternatives, validatePage, validateRobots, validateSitemap, verifyInternalLinks, verifyPageCsp,
 } from "../scripts/seo-html.mjs";
 
 const pages = expectedPages();
 const pricing = pages.find(page => page.path === "/fr/pricing/");
-const guide = pages.find(page => page.path === "/fr/guides/slow-dating/");
 const html = (head, main) => `<!doctype html><html lang="fr"><head>${head}</head><body><main>${main}</main></body></html>`;
 
 test("the HTML audit catches crawler-specific noindex and a second empty heading", () => {
@@ -45,11 +44,12 @@ test("the XML audit rejects noindex URLs, duplicate entries and empty obsolete f
   assert(findings.includes("sitemap-fields"));
 });
 
-test("a syntactically valid graph cannot replace the article and its breadcrumbs", () => {
-  const page = parsePage(html("", '<h1>Slow dating</h1><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.histae.com/fr/#fake"}]}</script>'));
+test("images need an alt attribute and decorative images can use an empty alternative", () => {
+  const page = parsePage(html("", `<img src="/missing.webp"><img src="/photo.webp" alt=" ">
+    <img src="/brand.svg" alt=""><img src="/profile.webp" alt="Profil de démonstration">`));
   const findings = [];
-  validatePage(page, guide, (code, message) => { if (code === "json-ld") findings.push(message); });
-  assert.equal(findings.length, 2);
+  validateImageAlternatives(page, (...issue) => findings.push(issue));
+  assert.deepEqual(findings, [["image-alt", "/missing.webp"], ["image-alt", "/photo.webp"]]);
 });
 
 test("the delivered CSP must contain exactly the expected inline hashes and no override", () => {
@@ -78,7 +78,7 @@ Disallow: /
 
 User-agent: *
 Disallow: /fr/*
-Allow: /fr/guides/$
-Sitemap: ${sitemapUrl}`, ["/fr/guides/", "/fr/guides/test/"], (...args) => findings.push(args));
-  assert.deepEqual(findings, [["robots-txt", "/fr/guides/test/", "blocked for bingbot"]]);
+Allow: /fr/security/$
+Sitemap: ${sitemapUrl}`, ["/fr/security/", "/fr/security/test/"], (...args) => findings.push(args));
+  assert.deepEqual(findings, [["robots-txt", "/fr/security/test/", "blocked for bingbot"]]);
 });

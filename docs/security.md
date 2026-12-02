@@ -80,6 +80,5 @@ docker run --rm --entrypoint caddy histae-site validate --config /etc/caddy/Cadd
 ```
 
 Caddy 2.11.7 was verified locally using the released binary and a local bind address with the
-production configuration and generated export. The workflow defines a separate check using
-the pinned Caddy image. After deployment, verify the CSP, cache and referrer headers, cookies
+production configuration and generated export. After deployment, verify the CSP, cache and referrer headers, cookies
 and API origin checks through the CDN. Exercise real account flows in the intended test environment.

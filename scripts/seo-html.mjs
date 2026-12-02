@@ -2,20 +2,20 @@ import { createHash } from "node:crypto";
 import { parse } from "parse5";
 import { SaxesParser } from "saxes";
 import site from "../config/site.json" with { type: "json" };
-import guides from "../config/guides.json" with { type: "json" };
 import { getSeoRoutes, languageAlternates, localePath } from "../lib/seo-routes.ts";
 
-export { site, guides, localePath };
+export { site, localePath };
 export const locales = Object.keys(site.locales);
 export const sitemapUrl = `${site.publicUrl}/sitemap.xml`;
 const canonicalHost = new URL(site.publicUrl).hostname;
 const canonicalHosts = new Set([canonicalHost, canonicalHost.replace(/^www\./, "")]);
 export const retired = ["about", "billing/subscribe", "billing/success", "billing/cancel", "billing/return",
-  "legal/conditions-utilisation", "legal/politique-confidentialite", "legal/consentement-donnees-sensibles", "legal/consentement-localisation"];
+  "legal/conditions-utilisation", "legal/politique-confidentialite", "legal/consentement-donnees-sensibles", "legal/consentement-localisation",
+  "guide", "guides", "guides/slow-dating", "guides/rencontre-photos-masquees", "guides/rencontres-et-personnalite",
+  "guides/ecrire-une-bio-de-rencontre", "guides/premier-message-apres-un-match"];
 
-export function expectedPages({ baseline = false } = {}) {
-  const routes = getSeoRoutes(site, guides).filter(route => !baseline || !Object.values(route.paths).some(path => path.startsWith("guides")));
-  return routes.flatMap(route => {
+export function expectedPages() {
+  return getSeoRoutes(site).flatMap(route => {
     const alternates = route.indexable ? languageAlternates(site, route.paths) : {};
     return Object.entries(route.paths).map(([locale, routePath]) => ({
       locale, routePath, path: localePath(locale, routePath), paths: route.paths,
@@ -156,9 +156,17 @@ export function verifyPageCsp(page, policy, issue) {
   }
 }
 
+export function validateImageAlternatives(page, issue) {
+  for (const image of page.images) {
+    const alt = attr(image, "alt");
+    if (alt === undefined || (alt !== "" && !tidy(alt))) issue("image-alt", attr(image, "src"));
+  }
+}
+
 export function validatePage(page, expected, issue) {
   const { url, locale, indexable, alternates } = expected;
   const must = (condition, code, message) => { if (!condition) issue(code, message); };
+  validateImageAlternatives(page, issue);
   must(page.parseErrors.length === 0, "html", page.parseErrors.join(", "));
   must(attr(page.root, "lang") === locale, "lang", `expected lang ${locale}`);
   const h1 = page.main.find(node => node.tagName === "h1");
@@ -220,18 +228,6 @@ export function validatePage(page, expected, issue) {
       && app.name === "Histae" && app.operatingSystem === supportedSystems
       && app.url === site.publicUrl + localePath(site.defaultLocale, site.routes.download.path),
     "json-ld", "homepage graph must match the canonical site and the actual mobile availability");
-  }
-  if (expected.routePath.startsWith("guides/")) {
-    const article = nodeOfType("Article");
-    const breadcrumbs = nodeOfType("BreadcrumbList")?.itemListElement ?? [];
-    const breadcrumbUrls = ["", "guides", expected.routePath].map(path => site.publicUrl + localePath(locale, path));
-    must(article?.url === url && article.mainEntityOfPage === url && article.inLanguage === locale
-      && tidy(article.headline) === tidy(text(h1))
-      && (!article.image || page.images.some(image => internalUrl(attr(image, "src"), url)?.href === article.image)),
-    "json-ld", "article markup must match its canonical page, language, title and visible image");
-    must(Array.isArray(breadcrumbs) && breadcrumbs.length === breadcrumbUrls.length && breadcrumbs.every((item, index) =>
-      item?.["@type"] === "ListItem" && item.position === index + 1 && tidy(item.name) && item.item === breadcrumbUrls[index]),
-    "json-ld", "guide breadcrumbs must link to the canonical hierarchy");
   }
 }
 

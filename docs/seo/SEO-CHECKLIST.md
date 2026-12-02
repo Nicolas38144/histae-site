@@ -28,4 +28,4 @@
 
 - [ ] Analyser les exclusions, les canonicals sélectionnées et les requêtes par langue.
 - [ ] Reporter les signaux de terrain et les dérives de poids. Rechercher un changement durable avant de fixer un seuil.
-- [ ] Relire les guides et vérifier la disponibilité et les liens de support lors des changements de produit.
+- [ ] Relire les pages produit et vérifier la disponibilité et les liens de support lors des changements de produit.

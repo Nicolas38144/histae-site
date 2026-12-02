@@ -1,18 +1,17 @@
 import { serializeJsonLd } from "../lib/json-ld";
 import { absoluteLocalizedUrl } from "../lib/metadata";
-import { localePath, type GuideTranslation } from "../lib/seo-routes";
 import { defaultLocale, mobilePlatforms, publicUrl, type Locale } from "../lib/site-config";
 import { getMessagesForLocale } from "../messages";
 
 type SchemaNode = {
-  "@type": "WebSite" | "WebPage" | "MobileApplication" | "Article" | "BreadcrumbList";
+  "@type": "WebSite" | "WebPage" | "MobileApplication";
   "@id": string;
 } & Record<string, unknown>;
 
 const websiteId = `${publicUrl}/#website`;
 const applicationId = `${publicUrl}/#app`;
 
-export function JsonLd({ graph }: { graph: SchemaNode[] }) {
+function JsonLd({ graph }: { graph: SchemaNode[] }) {
   const data = { "@context": "https://schema.org", "@graph": graph };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }} />;
 }
@@ -34,26 +33,4 @@ export function StructuredData({ locale }: { locale: Locale }) {
       url: absoluteLocalizedUrl(defaultLocale, "download"),
     },
   ]} />;
-}
-
-export function articleGraph(locale: Locale, guide: GuideTranslation, homeLabel: string, guideLabel: string): SchemaNode[] {
-  const url = `${publicUrl}${localePath(locale, `guides/${guide.slug}`)}`;
-  return [
-    {
-      "@type": "Article", "@id": `${url}#article`, url, mainEntityOfPage: url, headline: guide.title,
-      description: guide.description, inLanguage: locale, articleSection: guide.category,
-      image: guide.image ? `${publicUrl}${guide.image.url}` : undefined,
-      datePublished: guide.publishedAt, dateModified: guide.updatedAt,
-      author: guide.author ? { "@type": "Person", name: guide.author } : undefined,
-      isPartOf: { "@id": websiteId },
-    },
-    {
-      "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: homeLabel, item: absoluteLocalizedUrl(locale, "home") },
-        { "@type": "ListItem", position: 2, name: guideLabel, item: `${publicUrl}${localePath(locale, "guides")}` },
-        { "@type": "ListItem", position: 3, name: guide.title, item: url },
-      ],
-    },
-  ];
 }

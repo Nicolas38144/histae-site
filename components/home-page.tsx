@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { localizedHref, type Locale } from "../lib/site-config";
-import { guideIndexCopy, guideIndexPaths } from "../lib/guides";
-import { localePath } from "../lib/seo-routes";
 import { PricingCards } from "./pricing-cards";
 import { StructuredData } from "./structured-data";
 import { AppScreenshot } from "./app-screenshot";
@@ -26,12 +24,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
       <section className="shell reading-note" aria-labelledby="reading-title">
         <h2 id="reading-title">{t("home.readingTitle")}</h2>
-        <div>
-          <p>{t("home.readingText")}</p><p>{t("home.readingAfterthought")}</p>
-          {guideIndexPaths[locale] && (
-            <Link className="text-link" href={localePath(locale, "guides")} prefetch={false}>{guideIndexCopy[locale].label} →</Link>
-          )}
-        </div>
+        <div><p>{t("home.readingText")}</p><p>{t("home.readingAfterthought")}</p></div>
       </section>
       <section className="shell conversation-story" aria-labelledby="conversation-title">
         <AppScreenshot locale={locale} screen="chat" />

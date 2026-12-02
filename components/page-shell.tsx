@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
-import { getGuideLanguagePaths } from "../lib/guides";
 import type { Locale } from "../lib/site-config";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader, type SiteHeaderCopy } from "./site-header";
@@ -28,7 +27,7 @@ export async function PageShell({ children, locale }: { children: ReactNode; loc
   return (
     <div className="site-frame" lang={locale}>
       <a className="skip-link" href="#main-content">{t("common.skip")}</a>
-      <SiteHeader copy={headerCopy} locale={locale} guideLanguagePaths={getGuideLanguagePaths(locale)} />
+      <SiteHeader copy={headerCopy} locale={locale} />
       {children}
       <SiteFooter locale={locale} />
     </div>

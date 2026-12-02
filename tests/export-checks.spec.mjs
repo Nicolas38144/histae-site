@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { parsePage, verifyPageCsp } from "../scripts/seo-html.mjs";
+import { parsePage, retired, verifyPageCsp } from "../scripts/seo-html.mjs";
 
 test("every exported page has exact inline-script hashes and a bounded header", async () => {
   const { policies, fallback } = JSON.parse(await readFile(".generated/security-headers.json", "utf8"));
@@ -32,6 +32,9 @@ test("retired addresses return 404 without redirecting", async ({ request }) => 
     "legal/consentement-donnees-sensibles/", "legal/consentement-localisation/"];
   const paths = ["/about", "/about/", ...retiredPaths.filter(path => path.startsWith("billing/")).map(path => `/${path}`), ...["fr", "en", "es", "it"].flatMap(locale =>
     retiredPaths.map(path => `/${locale}/${path}`))];
+  for (const route of retired.filter(route => /^guides?(?:\/|$)/.test(route))) {
+    paths.push(`/fr/${route}`, `/fr/${route}/`, `/fr/${route}/index.html`);
+  }
   for (const path of paths) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status(), path).toBe(404);

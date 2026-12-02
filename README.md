@@ -45,7 +45,6 @@ and legal document mappings.
 Premium cards show the reference EUR catalogue prices from `config/site.json` and link to app availability;
 the applicable purchase price is confirmed by the mobile store in the app.
 `messages/` contains localized interface copy. Account data and sessions belong to the API.
-Guide copy lives in `content/guides/` with publication and translation data in `config/guides.json`.
 
 ## Account and data deletion
 

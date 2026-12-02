@@ -2,6 +2,8 @@
 
 La revue part du diff entre `a6f60c4` et `9aa1a0f` et reprend les fichiers de contenu, de traduction, de configuration, de déploiement et de validation. Les contrôles HTTP ont été refaits sur le site public et sur Caddy 2.11.7 local. Le commit de référence est déjà en ligne. Les corrections de cette revue sont dans le dépôt local.
 
+Les résultats ci-dessous datent d’avant le retrait des guides et du workflow GitHub.
+
 ## Constats reproduits et corrections
 
 | Constat | Preuve et correction |
@@ -48,4 +50,4 @@ La version publique de l’accueil FR a aussi obtenu 100 en performance, SEO et 
 
 - **SEO** · Les pages Fonctionnalités et Tarifs répondent à des recherches sur le produit. Les guides répondent à des questions pratiques. La cannibalisation réelle et l’indexation se vérifient par requête et par URL dans Search Console ou Bing, avec des données après déploiement.
 - **Cloudflare** · Vérifier que les liens e-mail restent directement utilisables sans JavaScript et que les chunks versionnés servent les en-têtes de cache attendus. Selon le relevé, sept à dix ressources publiques renvoyaient un cache différent de celui attendu. Un chunk interrogé séparément était servi depuis le cache du CDN. Vérifier les règles de cache et l’ancienneté des réponses.
-- **Release** · Exécuter le workflow sur GitHub et vérifier les parcours du compte avec un compte dédié à la préproduction. Docker était indisponible sur le poste. La vérification locale porte sur le binaire Caddy et les fichiers réels, tandis que le workflow définit aussi un contrôle de l’image Docker épinglée. Les contrôles automatisés ne couvrent pas tous les usages des lecteurs d’écran ni les données de performance de terrain.
+- **Release** · Vérifier les parcours du compte avec un compte dédié à la préproduction. Docker était indisponible sur le poste. La vérification locale portait sur le binaire Caddy et les fichiers réels. Les contrôles automatisés ne couvrent pas tous les usages des lecteurs d’écran ni les données de performance de terrain.

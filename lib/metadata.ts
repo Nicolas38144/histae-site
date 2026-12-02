@@ -19,29 +19,22 @@ export function createLocaleMetadata(locale: Locale, routeId: SiteRouteId, title
   return createPathMetadata(locale, siteRoutes[routeId].path, title, description);
 }
 
-type PageMetadataOptions = {
-  indexable?: boolean;
-  paths?: Partial<Record<Locale, string>>;
-  article?: { publishedAt?: string; updatedAt?: string; image?: typeof brandSocialImage };
-};
-
 export function createPathMetadata(locale: Locale, path: string, title: string, description: string,
-  { indexable = true, paths = localizedPaths(locales, path), article }: PageMetadataOptions = {},
+  { indexable = true }: { indexable?: boolean } = {},
 ): Metadata {
   const canonical = `${publicUrl}${localePath(locale, path)}`;
-  const languages = indexable ? languageAlternates(siteConfig, paths) : {};
-  const configuredImage = article?.image ?? brandSocialImage;
-  const image = { ...configuredImage, url: `${publicUrl}${configuredImage.url}` };
+  const languages = indexable ? languageAlternates(siteConfig, localizedPaths(locales, path)) : undefined;
+  const image = { ...brandSocialImage, url: `${publicUrl}${brandSocialImage.url}` };
   const socialTitle = `${title} · Histae`;
-  const alternateLocale = locales.filter(target => target !== locale && paths[target] !== undefined)
+  const alternateLocale = locales.filter(target => target !== locale)
     .map(target => localeConfig[target].openGraph);
 
   return {
     title,
     description,
-    alternates: { canonical, languages: Object.keys(languages).length ? languages : undefined },
+    alternates: { canonical, languages },
     openGraph: {
-      ...(article ? { type: "article" as const, publishedTime: article.publishedAt, modifiedTime: article.updatedAt } : { type: "website" as const }),
+      type: "website",
       url: canonical,
       siteName: "Histae",
       locale: localeConfig[locale].openGraph,

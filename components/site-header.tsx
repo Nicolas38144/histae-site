@@ -36,11 +36,7 @@ export type SiteHeaderCopy = {
   nav: Record<SiteRouteId, string> & { account: string };
 };
 
-export function SiteHeader({ copy, locale, guideLanguagePaths }: {
-  copy: SiteHeaderCopy;
-  locale: Locale;
-  guideLanguagePaths: Record<string, Record<string, string>>;
-}) {
+export function SiteHeader({ copy, locale }: { copy: SiteHeaderCopy; locale: Locale }) {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
@@ -61,7 +57,6 @@ export function SiteHeader({ copy, locale, guideLanguagePaths }: {
   }, [isLanguageOpen]);
 
   const normalizedPath = pathname.replace(/\/$/, "") || `/${locale}`;
-  const guideVariants = guideLanguagePaths[normalizedPath];
   const navigation = [
     ...navigationRouteIds.map((routeId) => ({
       routeId,
@@ -129,16 +124,13 @@ export function SiteHeader({ copy, locale, guideLanguagePaths }: {
             {locales.map((targetLocale) => (
               <Link
                 key={targetLocale}
-                href={guideVariants ? `/${targetLocale}/${guideVariants[targetLocale] ?? ""}` : switchPathLocale(normalizedPath, targetLocale)}
+                href={switchPathLocale(normalizedPath, targetLocale)}
                 prefetch={false}
                 lang={targetLocale}
                 aria-current={targetLocale === locale ? "true" : undefined}
                 onClick={() => dialogRef.current?.close()}
               >
-                <span>
-                  {localeConfig[targetLocale].label}
-                  {guideVariants && guideVariants[targetLocale] === undefined && <> · <span lang={locale}>{copy.nav.home}</span></>}
-                </span>
+                <span>{localeConfig[targetLocale].label}</span>
                 <span aria-hidden="true">{targetLocale.toUpperCase()}</span>
               </Link>
             ))}

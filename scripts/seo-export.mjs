@@ -3,8 +3,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import {
-  attr, directives, elements, expectedPages, guides, internalUrl, localePath, locales, parsePage, retired, site,
-  text, tidy, validatePage, validateRobots, validateSitemap, verifyInternalLinks,
+  attr, directives, elements, expectedPages, internalUrl, localePath, locales, parsePage, retired, site,
+  text, tidy, validateImageAlternatives, validatePage, validateRobots, validateSitemap, verifyInternalLinks,
 } from "./seo-html.mjs";
 
 function assetPath(value, base) {
@@ -35,30 +35,10 @@ async function validateTranslations(issue) {
   }
 }
 
-function validateGuideConfig(issue) {
-  const ids = new Set(guides.articles.map(guide => guide.id));
-  if (ids.size !== guides.articles.length) issue("guide-config", "config/guides.json", "duplicate guide ID");
-  for (const guide of guides.articles) {
-    for (const id of guide.related) if (!ids.has(id) || id === guide.id) issue("guide-config", guide.id, `invalid related guide ${id}`);
-    for (const [locale, translation] of Object.entries(guide.translations)) {
-      const { slug, status, title, description, category, updatedAt, publishedAt } = translation;
-      if (!locales.includes(locale) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !["draft", "published"].includes(status)
-        || !title.trim() || !description.trim() || !category.trim()) issue("guide-config", guide.id, `invalid ${locale} translation`);
-      for (const date of [publishedAt, updatedAt].filter(Boolean)) {
-        const time = new Date(date);
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(time.getTime()) || time.toISOString().slice(0, 10) !== date) {
-          issue("guide-config", guide.id, `invalid date ${date}`);
-        }
-      }
-      if (updatedAt && publishedAt && updatedAt < publishedAt) issue("guide-config", guide.id, "update precedes publication");
-    }
-  }
-}
-
-export async function auditExport(directory = "out", { baseline = false } = {}) {
+export async function auditExport(directory = "out") {
   const issues = [];
   const addIssue = (code, location, message, severity = "error") => issues.push({ severity, code, location, message });
-  const expected = expectedPages({ baseline });
+  const expected = expectedPages();
   const expectedPaths = new Set(expected.map(page => page.path));
   if (expectedPaths.size !== expected.length) addIssue("routes", "config", "duplicate canonical paths");
   const root = path.resolve(directory);
@@ -119,13 +99,8 @@ export async function auditExport(directory = "out", { baseline = false } = {}) 
       if (definition.routePath.endsWith("privacy-policy") && !page.main.some(node => node.tagName === "table")) error("legal", "missing privacy table");
     }
     if (definition.routePath === site.accountPages.data.path && page.meta("referrer")[0] !== "no-referrer") error("privacy", "missing no-referrer");
-    if (definition.routePath.startsWith("guides/")) {
-      const articleCopy = page.main.find(node => attr(node, "class")?.split(" ").includes("guide-copy"));
-      if (!elements(articleCopy).some(node => node.tagName === "p" && tidy(text(node)))) error("content", "empty guide body");
-    }
     if (page.main.filter(node => !["script", "style"].includes(node.tagName)).every(node => !tidy(text(node)))) error("content", "empty initial HTML");
     for (const image of page.images) {
-      if (attr(image, "alt") === undefined) error("image-alt", attr(image, "src"));
       if (![attr(image, "width"), attr(image, "height")].every(value => Number(value) > 0)) error("image-size", attr(image, "src"));
     }
     for (const asset of new Set(page.assets)) {
@@ -175,13 +150,13 @@ export async function auditExport(directory = "out", { baseline = false } = {}) 
   validateRobots(robots, [...expectedPaths, "/sitemap.xml", ...[...files.keys()].filter(name => /^\/(?:_next\/static|images|branding)\//.test(name))], addIssue);
   for (const [file, fallback] of [["index.html", "language chooser"], ["404.html", "not-found page"]]) {
     const document = parsePage(await readFile(path.join(root, file), "utf8"));
+    validateImageAlternatives(document, (code, message) => addIssue(code, file, message));
     if (!directives(document.meta("robots").join(",")).includes("noindex")
       || !locales.every(locale => document.links.some(link => attr(link, "lang") === locale && attr(link, "href") === localePath(locale, "")))) {
       addIssue("fallback", file, `${fallback} must link to every language and be noindex`);
     }
   }
   await validateTranslations(addIssue);
-  validateGuideConfig(addIssue);
   return {
     localizedPages: pages.size,
     sitemapEntries,
@@ -205,7 +180,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = process.argv.slice(2);
   const json = args.indexOf("--json");
   const directory = args[0] && !args[0].startsWith("--") ? args[0] : "out";
-  const result = await auditExport(directory, { baseline: args.includes("--baseline") });
+  const result = await auditExport(directory);
   if (json >= 0) await writeFile(args[json + 1], JSON.stringify(result, null, 2) + "\n");
   if (printReport(result) && !args.includes("--report-only")) process.exitCode = 1;
 }

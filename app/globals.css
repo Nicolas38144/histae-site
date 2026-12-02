@@ -297,23 +297,6 @@ h1, h2, h3 { text-wrap: balance; }
 .footer-bottom p { color: var(--faint); font-size: 0.8rem; }
 
 
-.guide-list { display: grid; gap: 1.25rem; list-style: none; padding-block-end: 4rem; }
-.guide-list li { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
-.guide-list li p:last-child { margin-top: .75rem; color: var(--muted); }
-.guide-content { max-width: 860px; overflow-wrap: anywhere; }
-.guide-content .page-intro { padding-bottom: 1.5rem; }
-.guide-content .page-intro h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); }
-.guide-breadcrumb { padding-top: 1.5rem; }
-.guide-breadcrumb ol { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin: 0; padding: 0; list-style: none; color: var(--muted); }
-.guide-breadcrumb li a { text-underline-offset: .2em; }
-.guide-breadcrumb li + li::before { content: "/"; padding-inline-end: .8rem; }
-.guide-copy { color: var(--muted); }
-.guide-copy h2 { margin: 2rem 0 .75rem; color: var(--ink); font-family: Georgia, serif; font-weight: 500; font-size: clamp(1.5rem, 4vw, 2.2rem); }
-.guide-copy p, .guide-copy li + li { margin-top: .75rem; }
-.guide-copy blockquote { margin: 1rem 0; padding: .5rem 1rem 1rem; border-inline-start: 3px solid var(--coral); background: var(--panel); }
-.guide-copy a { color: var(--lavender); text-underline-offset: .2em; }
-.guide-copy img { max-width: 100%; height: auto; }
-.guide-related { margin-top: 2.5rem; padding-block: 1.5rem 4rem; border-top: 1px solid var(--line); }
 
 @media (max-width: 850px) {
   .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 4.8rem 4rem; }

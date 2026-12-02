@@ -41,10 +41,10 @@ Le script SEO calcule les octets gzip à partir des fichiers JS, CSS et HTML ini
 
 ## Accessibilité
 
-Lighthouse a mesuré 100 en SEO et en accessibilité, et 96 en bonnes pratiques, sur chaque page locale testée avant et après. Axe 4.14.0 a détecté 18 occurrences d’un même écart de libellé du sélecteur de langue lors des 18 contrôles initiaux. La version finale comporte zéro occurrence sur 22 contrôles à 375 et 1440 px, guides inclus. Les contrôles de débordement à 320, 375, 390, 768, 1024 et 1440 px donnent zéro débordement sur 54 vues avant et 66 vues après.
+Lighthouse a mesuré 100 en SEO et en accessibilité, et 96 en bonnes pratiques, sur chaque page locale testée avant et après. Axe 4.14.0 a détecté 18 occurrences d’un même écart de libellé du sélecteur de langue lors des 18 contrôles initiaux. L’export de `9aa1a0f` comporte zéro occurrence sur 22 contrôles à 375 et 1440 px, guides inclus. Les contrôles de débordement à 320, 375, 390, 768, 1024 et 1440 px donnent zéro débordement sur 54 vues avant et 66 vues après.
 
 ## Suivi et limites
 
 Lighthouse mesure le laboratoire. Les variations du TBT et du LCP sur un seul passage servent à orienter une nouvelle mesure. Les accueils ES et IT restent à suivre sur plusieurs passages et via les signaux de terrain. Utiliser CrUX ou Search Console pour le 75e percentile réel de LCP, CLS et INP. Les objectifs terrain sont 2,5 s, 0,1 et 200 ms respectivement. [Core Web Vitals](https://web.dev/articles/vitals)
 
-Les contrôles CI jouent sur les seuils déterministes de l’export. Pour les évolutions d’interface, exécuter Lighthouse sur Caddy local avec le même profil mobile et répéter les mesures. Les examens du zoom, de la lecture d’écran et des appareils réels complètent les contrôles automatisés.
+L’audit de build vérifie les seuils déterministes de l’export. Pour les évolutions d’interface, exécuter Lighthouse sur Caddy local avec le même profil mobile et répéter les mesures. Les examens du zoom, de la lecture d’écran et des appareils réels complètent les contrôles automatisés.
