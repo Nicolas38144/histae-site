@@ -1,187 +1,86 @@
 # Development
 
-[Documentation](../README.md#documentation)
+The [README](../README.md#get-started) lists the prerequisites and startup commands.
+`pnpm dev` runs the Next.js development server. To exercise the account page against a local API,
+set `HISTAE_API_DEV_UPSTREAM` in `.env.local` to its origin, with no trailing slash. The default is
+`http://127.0.0.1:8080`. Restart Next.js after changing it. The API must accept the exact origin
+open in the browser, including its scheme, host and port. See the [account contract](account.md).
 
-## Project structure
+## Pages and navigation
 
-| Path | Responsibility |
-| --- | --- |
-| `app/` | Localized product, legal and account pages and layouts |
-| `components/` | Presentation and interactive UI boundaries |
-| `hooks/` | Browser state and user actions |
-| `lib/` | Typed configuration, metadata, mobile plan descriptions, legal content and account helpers |
-| `config/site.json` | Locales, routes, repositories, marketing values and legal mappings |
-| `messages/{locale}/` | Translation files grouped by domain |
-| `i18n/` | next-intl routing and request configuration |
-| `public/` | Branding, app screenshots, crawler rules and the AdMob declaration |
-| `docs/legal/` | Markdown sources rendered as public legal pages |
-| `scripts/` | Static SEO checks and screenshot conversion |
-| `tests/` | Focused protocol and browser tests |
+The site uses Next.js App Router, React, strict TypeScript and next-intl. `app/[lang]/` contains
+the localized page entry points, while `components/` holds the layouts and presentation.
+`app/[lang]/layout.tsx` enumerates the locales for static export and applies the shared header and
+footer through `PageShell`. Pages render at build time. Interactive parts such as the language dialog,
+FAQ search, product demo and account form use client components. The demo uses fictional content
+and keeps its state in memory.
 
-Pages and presentation components remain Server Components unless state, events or browser APIs
-require a client boundary. Keep transport, parsing and storage out of presentation components.
-Read any project instructions and the relevant installed Next.js guide before changing framework
-behavior. `next.config.ts` sets `agentRules: false` to disable automatic instruction-file generation.
+`config/site.json` defines route paths, languages and which product pages appear in the main menu.
+The header uses those navigation flags, and the footer defines its own groups, including the FAQ and
+legal links. The language selector changes the first path segment so visitors stay on the
+corresponding page. `app/(redirect)/` supplies the static language picker at the root.
+With JavaScript, that page redirects using the browser’s language settings.
+[Caddy handles root requests on the deployed site](deployment.md#routing-and-caching).
 
 ## Content and translations
 
-Support `fr`, `en`, `es` and `it`, with French as the fallback. Add visible copy to the appropriate
-translation domain in every locale. `messages/index.ts` assembles the domains and checks their
-TypeScript shape. Do not use translated labels as React keys.
+`messages/{locale}/` holds the visible copy and metadata. Add or change the same keys in `fr`, `en`,
+`es` and `it`. `messages/index.ts` checks the message shape and `i18n/request.ts` configures next-intl
+with French as its fallback. Use stable IDs for code and links, and review the rendered text in each
+language.
 
-Credit limits and feature identifiers come from `config/site.json`; reconcile those rules with the
-API for a release. Reference Premium prices in EUR are stored in cents in `config/site.json` under
-`plans.premium.monthlyPriceCents` and `annualPriceCents`. Keep them aligned with the API catalogue
-seed in `db/002_insert_postgres.sql`; do not use synthetic app test fixtures as price sources.
-`lib/pricing.ts` builds static card content, rendered by `PricingCards` without client-side requests.
-Cards show the reference amounts with localized billing periods and link to app availability.
-The App Store or Google Play shows the applicable purchase prices and terms before an in-app purchase.
+App availability, reference EUR prices and credit limits are maintained in `config/site.json`.
+The pricing cards read that configuration at build time and link to app availability. The mobile
+store supplies the actual purchase price. Recheck availability copy and store links when publishing
+a change to the launch status. The [legal content guide](legal/README.md) covers Markdown pages.
 
-Keep route and legal source identifiers stable. Public legal text has a separate
-[publication workflow](legal/README.md); its language is independent of the English developer docs.
+## Images and accessibility
 
-## Brand and writing
+`public/branding/` contains the logo, icons and social image. `lib/branding.ts` defines the metadata
+for the icons and share image, and `app/manifest.ts` defines the manifest icons. Colours, type and
+responsive layouts are in `app/globals.css`.
 
-Use the existing dark palette, typography and shared button styles. Write concrete, welcoming
-copy with short paragraphs rather than repeated numbered feature lists. Explain something a visitor
-can do or see before making a broad promise. Avoid repeated three-part slogans, invented founder
-stories, testimonials, community counts or claims that public source code has already been audited.
-Keep timing, consent, credit and launch limitations accurate. Adapt the wording naturally in each
-locale rather than reproducing every French sentence word for word. Long profile biographies
-are intentional: the product encourages discovering people through their words.
+To refresh app screenshots, start with PNGs of the five screens using fictional profiles and
+messages. The input folder must contain `{fr,en,es,it}/{feed,profile,chat,credits,privacy}.png`,
+each at 780 × 1688 px. Pass its path explicitly. The source PNGs can be supplied from any location.
 
-The logo is the open book. The name is an optional accompanying signature:
-
-- `public/branding/histae-logo.svg`: standalone symbol;
-- `public/branding/histae-signature.svg`: symbol with outlined lettering;
-- `lib/branding.ts`: shared favicon and Apple touch icon metadata.
-
-The manifest uses explicit PNG icon sizes. Keep native app icons and site assets consistent.
-The narrow mobile header uses the standalone book. The site uses system fonts and local brand assets.
-
-## App screenshots
-
-Screenshots come from real Flutter widgets with fictional profiles and conversations. Keep the
-fictional-content captions and localized alt text. Preserve full screen proportions; load the hero
-eagerly and other captures lazily.
-
-From the adjacent `histae-app` repository, with its Flutter dependencies installed and `FLUTTER_ROOT`
-pointing to the SDK:
-
-```bash
-flutter test tool/preview_website_test.dart
+```sh
+node scripts/export-app-screenshots.mjs /path/to/website-screenshots
 ```
 
-Then, from this repository:
+The converter writes 320 and 780 px WebP variants in `public/images/app/` and updates their cache
+versions in `config/app-screenshots.json`. Keep both outputs in the change. Review the localized
+alternatives in `messages/{locale}/home.json` if a screen changes. `AppScreenshot` loads the home
+hero eagerly and the other captures lazily. Use empty alternatives for decorative images, including
+the logos inside already named links.
 
-```bash
-node scripts/export-app-screenshots.mjs
-```
-
-The converter writes 320 px and 780 px WebP versions and hashes each file in
-`config/app-screenshots.json`. `AppScreenshot` uses `srcset` and `sizes` so the browser can choose
-a suitable resolution. Keep `sizes` aligned with the screenshot widths in `app/globals.css`.
-
-The converter reads `../histae-app/build/previews/website` by default and writes localized WebP files
-to `public/images/app/{locale}/`. An optional first argument selects another input directory.
+When changing navigation or layout, check focus order, visible focus, the skip link, the Escape key
+in the language dialog and native mobile navigation. Review narrow screens and 200% zoom. For
+changes to a form or dialog, check labels, focus and status announcements with a screen reader.
 
 ## Checks
 
-```bash
+Run the build first to generate Next.js types and the static export.
+
+```sh
+pnpm build
 pnpm typecheck
 pnpm lint
-pnpm build
-```
-
-`pnpm build` exports `out/` and runs `scripts/fix-static-seo.mjs` through the postbuild script.
-If invoking Next.js directly, run that postbuild script separately. See [SEO](seo-indexation.md)
-for its coverage and production checks. The same postbuild also generates the per-page CSP map
-in `.generated/`; keep it with the matching HTML when deploying or rolling back.
-
-Run the SEO, JSON-LD, account response and HTTP client checks without a browser or a local server:
-
-```bash
 pnpm test:unit
 ```
 
-For the account and mobile navigation scenarios, install Chromium once:
+Unit checks cover the SEO parser, JSON-LD serialization, API response validation and request
+handling. Playwright runs the account and keyboard navigation scenarios against a local
+development server. The export suite serves the build with its generated CSP and checks hashes,
+404s and browser behavior. The account browser tests use simulated responses.
 
-```bash
+```sh
 pnpm exec playwright install chromium
 pnpm test
-```
-
-Set `PLAYWRIGHT_CHANNEL=msedge` to use an already installed Edge instead of Playwright Chromium.
-Playwright starts a dedicated local development server. Account fixtures simulate the API without
-sending SMS or deleting real accounts. Add regression tests for important behavior, rather than testing
-every presentation change. Report what ran; do not treat fixture tests as production verification.
-
-Run `pnpm build` before the export suite. It verifies the generated CSP headers, HTTP 404 responses
-and browser behavior under the CSP.
-
-```bash
 pnpm exec playwright test --config=playwright.export.config.ts
 ```
 
-See [Security](security.md#checks) for Caddy and dependency checks.
-
-Generated `.next/`, `out/`, `.generated/` and TypeScript build caches are not source files. Dependencies and the
-lockfile should stay aligned with the package manager declared in `package.json`.
-
-## Accessibility and performance
-
-The mobile browser test checks keyboard navigation with JavaScript disabled. Use the
-[performance and accessibility procedure](seo/PERFORMANCE.md) when changing layout or dependencies.
-
-Manual screen-reader, 200% zoom, touch/device and cross-browser review remain release checks.
-Verify deployed account authentication, API origin checks and headers in the intended environment;
-browser fixtures never establish those outcomes. Store purchase checks belong to the mobile release.
-
-The generated development validator has imported unused route-handler types even when
-there are no route handlers. Only `.next/dev/types/validator.ts` is excluded from standalone
-TypeScript checks for that reason. The build validator in `.next/types/` and the strict checks
-on application/test source remain enabled; do not disable noUnusedLocals globally.
-
-## Discovery and self-service help
-
-The features page includes a fictional interactive profile, conversation and mutual-photo-consent
-demonstration, followed by a profile-writing guide. Home links directly to the demo. State stays
-in component memory; the demo sends no account, message or consent requests. The FAQ searches
-localized answers and combines search with topic filters. Pricing and FAQ include a channel
-selector for Google Play and Apple subscription help. Copy lives in discovery.json in
-all four locales.
-
-
-### Discovery feature boundaries
-
-The server pages compose localized content. `lib/faq.ts` owns FAQ metadata and filtering; `FaqExplorer` owns input state and renders results. Subscription guidance uses explicit store IDs and `lib/store-subscriptions.ts` for destinations, rather than parallel translation arrays. The product demo separates its local journey state (`use-product-demo.ts`) from its controlled presentation panels (`demo-panels.tsx`). None of these modules makes account or payment requests.
-
-## Product availability
-
-`DownloadPage` owns the platform status and invited-tester store link. Its copy lives in
-`pages.download` in all four locales. Android testing is invitation-only; do not publish a
-public download badge or infer an enrolment URL from the package name. The owner-provided
-Google Play listing is stored in `config/site.json` under `mobilePlatforms.android.testUrl` and displayed
-with an invited-tester label. Opening it does not grant test access. iOS remains in preparation.
-When access changes, update availability, home, footer, FAQ and SEO together. Keep test access
-distinct from Premium access.
-
-The product copy covers reading controls, saved message/answer drafts, unread counts,
-profile access from chats, withdrawal/replacement of shared photos and the continuation action
-inside the composer. Notification copy describes implemented events, not proof of deployment
-or real-device delivery; those checks remain in the app/API release checklist.
-
-## Content ownership and regression scope
-
-`FeaturePage` and `SecurityPage` own their typed translation blocks and page composition.
-The Security page includes the project rationale, consent controls, account access, data rights
-and the source-code section. Its anchors include `#privacy` and `#source-code`.
-`InformationPage` supplies only the shared frame; `AppStory`, `StoryPassage` and `StoryDetails`
-render provided content without selecting blocks by unchecked strings. Only credit text needs
-commercial interpolation. Availability remains in `DownloadPage`.
-
-Import account transport from `lib/web-client.ts` and account response validation from `lib/account-data.ts`.
-Branding owns the real social image and its dimensions; the export check verifies the image exists.
-
-The export audit checks the availability pages and referenced assets. Capture screenshots separately
-when reviewing a visual change.
+To use an existing Microsoft Edge installation, set `PLAYWRIGHT_CHANNEL=msedge` in the shell that
+runs the tests and skip the Chromium installation. The two suites use ports 3107 and 3113.
+`.next/`, `out/` and `.generated/` are generated locally. See the [release checks](deployment.md#release-checks)
+for verification with Caddy and a connected API.

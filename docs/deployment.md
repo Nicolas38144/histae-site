@@ -1,73 +1,63 @@
-# Deployment and operations
+# Deployment
 
-[Documentation](../README.md#documentation) · [SEO](seo-indexation.md)
+`pnpm build` creates the Next.js static export in `out/`. The postbuild checks the export and
+writes `.generated/security-headers.caddy`. The Dockerfile builds with Node.js 24 and serves the
+result from `/srv` using its pinned Caddy image. The container runs as UID/GID 1000 on HTTP port 80.
+Terminate public HTTPS at the edge.
 
-## Build and runtime
-
-```bash
-pnpm install --frozen-lockfile
-pnpm build
+```sh
+docker build -t histae-site .
+docker run --rm --entrypoint caddy histae-site validate --config /etc/caddy/Caddyfile --adapter caddyfile
+docker run --rm -p 127.0.0.1:8081:80 histae-site
 ```
 
-Publish the generated `out/` directory together with `.generated/security-headers.caddy`.
-For a non-Docker deployment, place the generated map beside the Caddyfile as
-`security-headers.caddy`. The Dockerfile copies both artifacts automatically. Production does not run a Next.js server.
-The Dockerfile builds with Node.js 24 and serves the export with the digest-pinned Caddy image.
-Keep `Dockerfile`, `Caddyfile` and `caddy-common.caddy` together; the runtime also requires the
-generated `security-headers.caddy` from that exact build. Missing or stale hashes must not be
-replaced with an unsafe-inline fallback. See [Security](security.md#static-content-security-policy).
-
-Caddy listens on internal HTTP port 80; the public proxy provides HTTPS. The runtime uses UID/GID
-1000 and disables the Caddy administration endpoint, automatic HTTPS and configuration persistence.
-Container filesystem and capability restrictions belong to the deployment stack, not the static export.
+For a native Caddy deployment, use the same `Caddyfile` and `caddy-common.caddy`. Serve the export
+from `/srv`, or adapt the root to the installation. Copy the generated map beside the Caddyfile
+as `security-headers.caddy`. Deploy or roll back the export and the map together.
 
 ## API routing
 
-The outer reverse proxy must forward `/api/web/account/*` and `/api/web/privacy/*` to the Histae API on the website origin,
-not to the static Caddy service. Preserve methods, request bodies, Origin, cookies and response headers.
-Bypass CDN caching for these endpoints and retain API `no-store` responses and Set-Cookie headers.
-The site's Caddyfile does not provide this proxy route.
+On `https://www.histae.com`, route `/api/web/account/*` and `/api/web/privacy/*` to the account API
+before routing the rest of the host to the static container. Preserve HTTP methods, paths, request
+bodies, `Origin` and cookies, as well as the upstream status, `Set-Cookie` and cache headers.
+Bypass CDN caching for both API prefixes. The expected API setting is
+`WEB_ACCOUNT_ORIGIN=https://www.histae.com`. It matches the origin used by the browser.
+The [account integration contract](account.md) covers requests and responses.
 
-Set `WEB_ACCOUNT_ORIGIN` in the API to the public website origin, `https://www.histae.com`.
-Keep session secrets on the API side.
+## Routing and caching
 
-## Routes, headers and cache
+Caddy redirects `histae.com` to `www.histae.com` with HTTP 308 and preserves the path and query.
+On the canonical host, the root sends a 302 to the first supported language in `Accept-Language`
+with nonzero weight. French is the fallback. The response preserves the query and sends
+`Vary: Accept-Language` and `Cache-Control: private, no-store`. Existing localized `index.html`
+URLs redirect to their directory URLs.
+Unknown paths serve the language fallback page with HTTP 404.
 
-The canonical origin is `https://www.histae.com`. The non-www host redirects there with the path and
-query intact. Caddy selects a supported language for `/` and serves static directories with trailing
-slashes. `config/site.json` defines the localized site and legal routes.
+At the origin, `/_next/static/` files have an immutable one-year cache lifetime and other assets
+matched in `Caddyfile` have a one-day lifetime. The account page uses `no-store`, `no-referrer`
+and `X-Robots-Tag: noindex, follow`. Caddy adds `no-transform` to HTML responses. At the edge,
+preserve the HTML, its CSP and the original contact links.
 
-The Caddyfile defines CSP, anti-framing, MIME sniffing protection, cross-origin policies and browser
-permissions. Account pages additionally use `Referrer-Policy: no-referrer`, `Cache-Control: no-store`
-and `X-Robots-Tag: noindex, follow`. Public assets at stable URLs have a one-day cache lifetime.
-Versioned `/_next/static/` files have an immutable one-year cache lifetime. Missing pages must
-retain a 404 status, and private paths and source maps must not be served.
+## Security headers and logs
 
-Verify the actual public responses: the static build cannot prove proxy or CDN behavior. Configure
-HTTPS, certificate renewal and any additional edge policies in the hosting stack.
+`scripts/security-headers.mjs` hashes inline scripts in the final HTML and maps the resulting
+Content Security Policy to each page and its path variants. Unknown paths use the 404 policy.
+The script policy permits same-origin scripts and the generated hashes. Inline event handlers
+are disabled. Rebuild before changing the deployed HTML or its scripts.
 
-## Logging
+Caddy also sets anti-framing, MIME sniffing and browser permission headers, and blocks dotfiles
+and source maps. `caddy-common.caddy` drops full requests and response headers from access logs.
+Review proxy and CDN logs separately for sensitive paths, query strings and cookies. Keep
+secrets out of the export and the container build context.
 
-`caddy-common.caddy` removes the request object, response headers and sensitive error fields from
-JSON access logs. It keeps status, duration, numeric metrics, normalized method, route category and
-a validated API request UUID. Do not reintroduce full URLs, query strings, IP addresses or cookies
-through another log sink. The public proxy and CDN need their own corresponding review.
+## Release checks
 
-See the [reverse proxy documentation](../../histae-reverse-proxy/README.md) for shared infrastructure
-and the [API deployment guide](../../histae-api-rust/docs/deployment/container-deployment.md) for
-the upstream service.
-
-## Release verification
-
-Before release, run the [development checks](development.md#checks), review all four locales and
-compare credit quotas and benefit descriptions with the API and store offers for the release.
-Premium cards are static and link to app availability; they must make no catalogue or session requests.
-The mobile store shows prices and terms before purchase. Confirm launch links,
-fictional screenshots and legal content with their owners.
-
-After deployment, check representative pages and an unknown URL, canonical and language redirects,
-account API routing, cookies, cache bypass and security headers. Exercise SMS sign-in, partial deletion,
-confirmed account erasure and sign-out in the intended test environment.
-
-Keep an identifiable previous artifact and verify the rollback procedure. Use the shared Histae
-monitoring setup for availability and certificates. The [roadmap](../roadmap.md) tracks pending release work.
+1. Run the [development checks](development.md#checks). After changing dependencies, run
+   `pnpm audit --prod` for production npm dependencies and `pnpm audit` for the full tree.
+2. Run `pnpm seo:crawl http://127.0.0.1:8081` against the local Caddy container to check HTTP
+   behavior. Keep the previous image or the matching export and CSP map for rollback.
+3. After deployment, run the [public SEO checks](seo-indexation.md#contrôler-un-déploiement).
+   Verify that the edge preserves the security and cache headers. Check HTTPS, the support links,
+   the public policies and the child-safety page without a session.
+4. In a test environment, check SMS sign-in, session expiry, partial deletion, an account erasure
+   request and sign-out. Verify cookie attributes and cache bypass through the actual proxy.
