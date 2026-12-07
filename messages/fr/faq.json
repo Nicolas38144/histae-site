@@ -1,12 +1,12 @@
 {
   "faq": {
     "eyebrow": "Questions fréquentes",
-    "title": "Vous vous posez peut-être la question.",
-    "intro": "Les photos, les premières 24 heures, les crédits : voici les réponses, avec un lien pour aller plus loin si besoin.",
+    "title": "Vos questions sur Histae",
+    "intro": "L’accès, les photos, les matchs et les crédits. Retrouvez ici les réponses et les détails utiles.",
     "items": {
       "availability": {
         "question": "Quand et où Histae sera-t-elle disponible ?",
-        "answer": "Histae est en cours de test sur Android, uniquement avec des personnes invitées. Le lancement auprès du grand public n’a pas encore de date annoncée. Ouvrez la fiche avec le compte Google associé à votre invitation. Le lien seul ne donne pas accès au test. Aucun essai iOS ni lien App Store n’est annoncé pour le moment. Cette page sera mise à jour quand un accès sera ouvert.",
+        "answer": "Sur Android, le test se fait sur invitation avec le compte Google invité. La version iPhone est en préparation. La date de lancement public reste à annoncer.",
         "linkLabel": "Suivre la disponibilité"
       },
       "account": {
@@ -25,13 +25,13 @@
         "linkLabel": "Comprendre le parcours"
       },
       "photos": {
-        "question": "Faut-il ajouter une photo ? Qui peut la voir ?",
-        "answer": "Une photo est obligatoire pour accéder au feed, mais reste cachée dans les propositions. Elle peut être prise avec l’appareil photo ou choisie dans la galerie. Dans un match, les photos sont révélées après deux accords, indépendamment de la continuation. Chacun peut retirer son accord et masquer à nouveau les deux photos. Remplacer sa photo la met aussi à jour dans les matchs où le partage est autorisé.",
-        "linkLabel": "Voir le fonctionnement des photos"
+        "question": "Quand peut-on voir les photos ?",
+        "answer": "La photo de profil est obligatoire pour accéder aux propositions et y reste cachée. Dès le match, chacun peut donner son accord pour partager sa photo. Si les deux photos sont prêtes et que vous êtes d’accord tous les deux, elles s’affichent sans attendre la fin des 24 heures. Chacun peut retirer son accord pour masquer de nouveau les deux photos.",
+        "linkLabel": "Le partage des photos"
       },
       "pricing": {
         "question": "Quelle différence entre Free et Premium ?",
-        "answer": "Vous pouvez créer un profil, faire un match et commencer à discuter gratuitement. Free inclut {freeCredits} crédits par semaine pour continuer vos conversations, avec un maximum de {weeklyMaximum} prolongations. Une vidéo facultative rapporte un crédit, avec jusqu’à {advertisingStock} crédits publicitaires en réserve jusqu’au lundi à 00:00 UTC. Premium enlève le quota et la publicité. Ses tarifs à jour sont sur la page Tarifs et sont confirmés avant le paiement. Après 10 jours sans nouveau message, une conversation confirmée est archivée. Un avertissement est envoyé après 23 jours ; le match et les messages sont supprimés après 30 jours. Un nouveau message relance le délai, sans nouveau crédit.",
+        "answer": "Créer un profil, faire un match et commencer à discuter est gratuit. Free inclut {freeCredits} crédits par semaine et jusqu’à {weeklyMaximum} continuations. Chaque personne Free utilise un crédit seulement après deux accords. Une vidéo peut rapporter un crédit si elle est disponible, dans la limite de {advertisingStock} en stock. Premium enlève le quota et la publicité.",
         "linkLabel": "Comparer les tarifs"
       },
       "location": {
@@ -98,6 +98,16 @@
         "question": "Où trouver de l’aide ou contacter Histae ?",
         "answer": "Dans Profil, ouvrez Aide et contact. Vous pouvez y revoir le guide du feed, consulter les explications sur les photos, les crédits et les achats, ou contacter le support. L’adresse de contact est également présente en bas de chaque page du site.",
         "linkLabel": "Voir la disponibilité"
+      },
+      "writing": {
+        "question": "Faut-il beaucoup écrire pour faire un profil ?",
+        "answer": "Quelques phrases concrètes peuvent donner envie de vous répondre. Vous pouvez aussi vous appuyer sur les questions du profil pour parler d’une habitude, d’une passion ou d’un rendez-vous qui vous plairait.",
+        "linkLabel": "Voir des exemples de présentation"
+      },
+      "inactivity": {
+        "question": "Que devient une conversation inactive ?",
+        "answer": "Une conversation reprise après deux accords est archivée après 10 jours sans nouveau message. Un avertissement est prévu à 23 jours, puis l’accès se ferme à 30 jours et le match est supprimé. Seul un nouveau message relance le délai, sans crédit supplémentaire. La règle vaut aussi avec Premium.",
+        "linkLabel": "Voir les règles de reprise"
       }
     }
   }

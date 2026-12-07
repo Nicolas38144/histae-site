@@ -1,12 +1,12 @@
 {
   "faq": {
     "eyebrow": "Preguntas frecuentes",
-    "title": "Quizá te lo estés preguntando.",
-    "intro": "Las fotos, las primeras 24 horas, los créditos: aquí tienes las respuestas, con enlaces si quieres más detalles.",
+    "title": "Tus preguntas sobre Histae",
+    "intro": "Acceso, fotos, matches y créditos. Aquí tienes las respuestas y los enlaces para saber más.",
     "items": {
       "availability": {
         "question": "¿Cuándo y dónde estará disponible Histae?",
-        "answer": "Histae está en pruebas en Android, solo con personas invitadas. Todavía no hay una fecha anunciada para el lanzamiento al público. Abre la ficha con la cuenta de Google asociada a tu invitación. El enlace por sí solo no da acceso a la prueba. Todavía no se ha anunciado una prueba en iOS ni un enlace a la App Store. Esta página se actualizará cuando se abra el acceso.",
+        "answer": "Las pruebas de Android son por invitación y requieren la cuenta de Google invitada. La versión para iPhone está en preparación. La fecha del lanzamiento público está por anunciar.",
         "linkLabel": "Seguir la disponibilidad"
       },
       "account": {
@@ -25,13 +25,13 @@
         "linkLabel": "Entender el recorrido"
       },
       "photos": {
-        "question": "¿Debo añadir una foto? ¿Quién puede verla?",
-        "answer": "Necesitas una foto para acceder al feed, pero queda oculta en los perfiles propuestos. Puedes tomarla con la cámara o elegirla en la galería. Ambos debéis aceptar para compartir fotos en un match, independientemente de continuar. Cualquiera puede retirar el consentimiento y ocultar ambas fotos. Cambiar tu foto la actualiza también en los matchs con permiso de compartir.",
-        "linkLabel": "Ver cómo funciona la revelación"
+        "question": "¿Cuándo puedo ver las fotos?",
+        "answer": "Necesitas una foto de perfil para ver propuestas, donde sigue oculta. Después de hacer match, cada persona puede dar permiso para compartir su foto. Si las dos fotos están listas y ambos dais permiso, se muestran incluso durante las primeras 24 horas. Cualquiera de los dos puede retirar su permiso y volver a ocultar ambas fotos.",
+        "linkLabel": "Cómo se comparten las fotos"
       },
       "pricing": {
         "question": "¿Qué diferencia hay entre Free y Premium?",
-        "answer": "Puedes crear un perfil, hacer un match y empezar a hablar gratis. Free incluye {freeCredits} créditos semanales para continuar conversaciones, hasta {weeklyMaximum} prolongaciones. Un vídeo opcional aporta un crédito, con hasta {advertisingStock} créditos publicitarios en reserva hasta el lunes a las 00:00 UTC. Premium elimina el límite y la publicidad. Los precios actuales están en Tarifas y se confirman antes del pago. Tras 10 días sin un nuevo mensaje, la conversación confirmada se archiva. Se avisa a los 23 días; el match y los mensajes se eliminan a los 30 días. Un nuevo mensaje reinicia el plazo sin gastar otro crédito.",
+        "answer": "Crear un perfil, hacer match y empezar a hablar es gratis. Free incluye {freeCredits} créditos semanales y hasta {weeklyMaximum} continuaciones. Cada persona con Free usa un crédito solo tras los dos síes. Un vídeo disponible puede dar un crédito, con un máximo de {advertisingStock} en reserva. Premium elimina el límite y la publicidad.",
         "linkLabel": "Comparar precios"
       },
       "location": {
@@ -98,6 +98,16 @@
         "question": "¿Dónde encuentro ayuda o contacto con Histae?",
         "answer": "Abre Ayuda y contacto en Perfil para volver a ver la guía del feed, consultar explicaciones sobre fotos, créditos y compras, o contactar con soporte. La dirección también aparece al pie de todas las páginas del sitio.",
         "linkLabel": "Consultar disponibilidad"
+      },
+      "writing": {
+        "question": "¿Hay que escribir mucho para crear un perfil?",
+        "answer": "Unas pocas frases concretas bastan para dar pie a una respuesta. Puedes usar las preguntas del perfil para contar una costumbre, una afición o un plan que te apetezca.",
+        "linkLabel": "Ver ejemplos de presentación"
+      },
+      "inactivity": {
+        "question": "¿Qué pasa con un chat inactivo?",
+        "answer": "Un chat reabierto por acuerdo mutuo se archiva tras 10 días sin mensajes nuevos. A los 23 días está previsto un aviso. A los 30 días se cierra el acceso y se elimina el match. Solo un mensaje nuevo reinicia el plazo, sin usar otro crédito. La regla también se aplica a Premium.",
+        "linkLabel": "Ver las reglas para continuar"
       }
     }
   }

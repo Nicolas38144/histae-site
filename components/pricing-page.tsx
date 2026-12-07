@@ -9,7 +9,7 @@ import { PricingCards } from "./pricing-cards";
 
 export async function PricingPage({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
-  const { pricing } = getMessagesForLocale(locale);
+  const { home, pricing, discovery } = getMessagesForLocale(locale);
   const values = getCommercialValues();
 
   return (
@@ -74,10 +74,10 @@ export async function PricingPage({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
-      <SubscriptionHelp copy={getMessagesForLocale(locale).discovery} />
+      <SubscriptionHelp copy={discovery} />
       <section className="shell pricing-closing">
         <div className="pricing-help-links">
-          <Link className="text-link" href={localizedHref(locale, "download")}>{t("pricing.launchCta")}<span aria-hidden="true"> →</span></Link>
+          <Link className="text-link" href={localizedHref(locale, "download")}>{home.primary}<span aria-hidden="true"> →</span></Link>
           <Link className="text-link" href={localizedHref(locale, "faq")}>{t("pricing.faqCta")}<span aria-hidden="true"> →</span></Link>
         </div>
       </section>

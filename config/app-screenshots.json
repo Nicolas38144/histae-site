@@ -2,7 +2,8 @@
   "fr": {
     "feed": {
       "original": "26736c419290",
-      "small": "4ca4248f7e55"
+      "small": "4ca4248f7e55",
+      "medium": "2bc9752b27bb"
     },
     "profile": {
       "original": "91e0e023092b",
@@ -24,7 +25,8 @@
   "en": {
     "feed": {
       "original": "55b95c968cb8",
-      "small": "226453322a9a"
+      "small": "226453322a9a",
+      "medium": "791b243f2847"
     },
     "profile": {
       "original": "a091f7f8a86f",
@@ -46,7 +48,8 @@
   "es": {
     "feed": {
       "original": "52f0fa0da854",
-      "small": "8c148bdb9b79"
+      "small": "8c148bdb9b79",
+      "medium": "fdb62cecf4ec"
     },
     "profile": {
       "original": "093e19495e89",
@@ -68,7 +71,8 @@
   "it": {
     "feed": {
       "original": "a07a4409fb61",
-      "small": "334636430d60"
+      "small": "334636430d60",
+      "medium": "d68d8848d4bb"
     },
     "profile": {
       "original": "cd8fc572a72b",

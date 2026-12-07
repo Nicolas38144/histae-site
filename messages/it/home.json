@@ -1,25 +1,77 @@
 {
   "home": {
-    "eyebrow": "Un’app di incontri con profili da leggere",
-    "title": "Cominciate da quello che avete da dirvi.",
-    "intro": "Su Histae scopri prima una bio, alcune risposte e un modo di vedere le cose. Se l’interesse è reciproco, potete scrivervi. Le foto arriveranno quando deciderete entrambi di condividerle.",
-    "primary": "Verifica la disponibilità",
-    "readingTitle": "Quel dettaglio su cui vorresti fare una domanda.",
-    "readingText": "Il libro che presta a tutti. La sua opinione sulle domeniche di pioggia. Il progetto di cui parla di continuo. Un profilo può offrire spunti per una prima conversazione, se ha abbastanza spazio.",
-    "readingAfterthought": "Per questo le biografie hanno spazio su Histae. Il pulsante Aa nel feed permette anche di regolare la dimensione del testo e l’interlinea.",
-    "conversationTitle": "Vi siete scelti. Ora potete conoscervi.",
-    "conversationText": "L’interesse reciproco apre la conversazione per 24 ore. Fai una domanda sul profilo, riprendi una risposta o saluta e basta. Le foto restano nascoste finché non accettate entrambi di mostrarle.",
-    "pauseTitle": "E dopo le prime 24 ore?",
-    "pauseText": "I messaggi si fermano. Avete altre 24 ore a testa per decidere se continuare. Due sì riaprono la conversazione. Un no, o la scadenza senza due sì, chiude il match. Non devi giustificare la tua scelta.",
-    "conversationLink": "I dettagli di un match",
-    "profileTitle": "Racconta quello che una foto non dice.",
-    "profileText": "Puoi scrivere più di tre righe. Quello che ti impegna adesso, ciò che ami condividere, quello che cerchi: c’è spazio per entrare nei dettagli.",
-    "profilePrompt": "Una domanda per iniziare: di cosa potresti parlare per ore?",
-    "safetyTitle": "Puoi anche cambiare idea.",
-    "safetyText": "Puoi bloccare qualcuno, segnalare uno scambio o ritirare il consenso alla posizione dall’app. Continuare una conversazione non ti obbliga mai a mostrare le foto.",
-    "safetyLink": "Le tue scelte e i tuoi dati",
-    "closingTitle": "I primi test sono iniziati.",
-    "closingText": "Le persone invitate stanno provando Histae su Android. La versione iPhone è ancora in preparazione. Qui trovi le condizioni di accesso e gli aggiornamenti sul lancio.",
+    "eyebrow": "Histae, l’app di incontri",
+    "title": "E se la scintilla scattasse prima della foto?",
+    "intro": "Leggi un profilo, scrivi se l’interesse è reciproco e condividi le foto quando ne avete voglia entrambi.",
+    "primary": "Scopri come accedere",
+    "status": "Android su invito · iPhone in preparazione",
+    "scene": {
+      "title": "È cominciato tutto con un concerto.",
+      "intro": "Camille racconta di essere finita in prima fila all’ultimo concerto. Dopo il match sai già cosa chiederle.",
+      "caption": "Esempio di conversazione inventata"
+    },
+    "journey": {
+      "title": "Come funziona?",
+      "steps": {
+        "profile": {
+          "title": "Qualcuno ti incuriosisce",
+          "text": "Scopri il suo nome, l’età e quello che ha scelto di raccontare. Per ora la foto rimane nascosta."
+        },
+        "chat": {
+          "title": "Avete voglia di scrivervi",
+          "text": "Due like reciproci aprono una chat di 24 ore. Puoi cominciare dal dettaglio che ti ha fatto sorridere."
+        },
+        "photos": {
+          "title": "Vuoi vedere che aspetto ha?",
+          "text": "Dal match, ciascuno può scegliere di condividere la propria foto. Quando date il consenso entrambi, le due foto compaiono anche nelle prime 24 ore."
+        }
+      },
+      "link": "Scopri come funziona Histae"
+    },
+    "profiles": {
+      "title": "Bastano poche parole per iniziare.",
+      "intro": "Una strana abitudine o quello che ti va di fare sabato. Scrivi come parli.",
+      "link": "Idee per scrivere il tuo profilo",
+      "examplesLabel": "Esempi di profili inventati",
+      "examples": {
+        "sam": {
+          "name": "Sam, 22 anni",
+          "line": "Online sono imbattibile. A bowling miro al canale."
+        },
+        "nina": {
+          "name": "Nina, 27 anni",
+          "line": "Io voto per un mercato, due caffè e qualcosa che nessuno dei due sappia cucinare."
+        },
+        "alex": {
+          "name": "Alex, 32 anni",
+          "line": "Il mio cane sceglie la strada. Io scelgo dove fermarci a bere qualcosa dopo."
+        }
+      }
+    },
+    "answers": {
+      "title": "Prima di provare",
+      "timing": {
+        "title": "Cosa succede dopo le prime 24 ore?",
+        "text": "L’invio dei messaggi si ferma e la chat resta leggibile. Avete altre 24 ore per decidere. Con due sì, la chat riparte. Un no o la scadenza senza due sì chiude il match. Dopo la riapertura, la chat viene archiviata dopo 10 giorni senza nuovi messaggi e si chiude dopo 30.",
+        "link": "Le regole della conversazione"
+      },
+      "price": {
+        "title": "È gratis?",
+        "text": "Creare un profilo, fare match e iniziare a scriversi è gratis. Free include {freeCredits} crediti a settimana. Chi usa Free spende un credito solo se decidete entrambi di continuare. Premium elimina il limite e la pubblicità.",
+        "link": "Confronta Free e Premium"
+      },
+      "nearby": {
+        "title": "Ci sono persone vicino a me?",
+        "text": "Histae propone per vicinanza i profili che rispettano le preferenze di entrambi. Il numero di profili disponibili varia in base alla zona e alle preferenze."
+      },
+      "privacy": {
+        "title": "E se cambio idea sulle foto?",
+        "text": "Le foto di entrambi restano nascoste finché non date tutti e due il consenso. Puoi ritirarlo anche in seguito. Nell’app puoi anche bloccare o segnalare qualcuno.",
+        "link": "Le tue scelte e i tuoi dati"
+      }
+    },
+    "closingTitle": "Ti va di vedere come comincia?",
+    "closingText": "Histae è in prova su Android su invito. Qui puoi provare la demo anche senza invito.",
     "screens": {
       "caption": "Schermate dell’app · profili e conversazioni di fantasia.",
       "feed": "Il feed di Histae mostra Léa, 27 anni, e una lunga presentazione personale, senza foto.",

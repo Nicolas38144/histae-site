@@ -3,11 +3,10 @@ import type { PricingCardModel } from "../lib/pricing";
 
 type PricingCardProps = {
   plan: PricingCardModel;
-  compact?: boolean;
   action?: { href: string; label: string };
 };
 
-export function PricingCard({ plan, compact = false, action }: PricingCardProps) {
+export function PricingCard({ plan, action }: PricingCardProps) {
   return (
     <article className="pricing-card" data-featured={plan.featured} aria-labelledby={`plan-${plan.id}`}>
       <div className="pricing-card-heading">
@@ -20,11 +19,9 @@ export function PricingCard({ plan, compact = false, action }: PricingCardProps)
       </p>
       <p className="plan-billing">{plan.billing}</p>
       <p className="plan-description">{plan.description}</p>
-      {!compact && (
-        <ul>
-          {plan.features.map((feature) => <li key={feature.id}>{feature.label}</li>)}
-        </ul>
-      )}
+      <ul>
+        {plan.features.map((feature) => <li key={feature.id}>{feature.label}</li>)}
+      </ul>
       {action && (
         <div className="pricing-card-action">
           <Link className="button button-primary" href={action.href}>

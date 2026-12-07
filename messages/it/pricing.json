@@ -1,12 +1,12 @@
 {
   "pricing": {
-    "eyebrow": "Free e Premium",
-    "title": "Puoi cominciare gratis.",
-    "intro": "Creare un profilo, fare un match e scambiare i primi messaggi non richiede un abbonamento. Premium permette di continuare le conversazioni senza limiti di crediti e senza pubblicità.",
-    "comparisonTitle": "Cosa cambia con Premium?",
-    "comparisonIntro": "Mensile e annuale offrono gli stessi vantaggi. Scegli il periodo di pagamento che preferisci.",
+    "eyebrow": "Histae Free e Premium",
+    "title": "Inizia gratis",
+    "intro": "Crea un profilo, fai match e manda i primi messaggi con Free. Premium elimina il limite per riprendere le conversazioni e la pubblicità.",
+    "comparisonTitle": "Confronta i piani",
+    "comparisonIntro": "Premium mensile e annuale offrono gli stessi vantaggi.",
     "notice": "Premium è a pagamento dall’inizio dell’abbonamento. Importo e data del pagamento sono mostrati prima della conferma.",
-    "cta": "Vedi tutti i prezzi",
+    "cta": "Confronta Free e Premium",
     "plans": {
       "free": {
         "name": "Free",
@@ -26,7 +26,7 @@
       "photoReveal": "Rivelazione reciproca delle foto",
       "limitedContinuations": "{count} crediti gratuiti ogni settimana",
       "unlimitedContinuations": "Conversazioni da proseguire senza quote",
-      "rewardedCredits": "1 credito per video facoltativo · fino a {stock} conservati",
+      "rewardedCredits": "1 credito per video disponibile, fino a {stock} nel saldo",
       "weeklyLimit": "Fino a {count} conversazioni prolungate a settimana",
       "noAds": "Senza pubblicità né addebito di crediti"
     },
@@ -68,7 +68,7 @@
         },
         "video": {
           "title": "Crediti extra, se lo desideri",
-          "text": "Un video facoltativo dà 1 credito, fino a {advertisingStock} crediti pubblicitari disponibili. Scadono ogni lunedì alle 00:00 UTC, anche se prenotati. L’app avvisa se non ci sono video disponibili. I video non permettono di superare il limite settimanale di continuazioni."
+          "text": "Un video facoltativo può dare 1 credito quando è disponibile, con al massimo {advertisingStock} crediti video in riserva. Scadono il lunedì alle 00:00 UTC, compresi quelli prenotati. Questi crediti contano per il limite settimanale."
         },
         "limit": {
           "title": "Fino a {weeklyMaximum} conversazioni prolungate a settimana",
@@ -80,7 +80,7 @@
         },
         "inactivity": {
           "title": "Cosa succede alle conversazioni inattive?",
-          "text": "Dopo 10 giorni senza nuovi messaggi, una conversazione confermata viene archiviata. Un avviso viene inviato dopo 23 giorni; il match e i messaggi vengono eliminati dopo 30 giorni. Un nuovo messaggio rinnova il termine senza spendere altri crediti. La stessa regola vale per Free e Premium. Leggere o aprire l’app non rinnova il termine."
+          "text": "La chat confermata viene archiviata dopo 10 giorni senza nuovi messaggi. A 23 giorni è previsto un avviso. A 30 giorni si chiude l’accesso e vengono eliminati il match e i suoi messaggi. Solo un nuovo messaggio fa ripartire il tempo, senza spendere un altro credito. La stessa regola vale per Free e Premium."
         }
       },
       "mutualNote": "Premium non dà mai accesso a una conversazione o alle foto senza il consenso dell’altra persona."
@@ -104,9 +104,7 @@
         "text": "Dovete comunque accettare entrambi di continuare. La persona Premium non consuma crediti; quella Free usa il proprio e mantiene il limite di {weeklyMaximum} conversazioni prolungate a settimana."
       }
     },
-    "launchCta": "Verifica la disponibilità dell’app",
     "faqCta": "Tutte le domande frequenti",
-    "appCta": "Trova Histae nell’app",
     "storePrices": "Prezzi di riferimento in euro. L’abbonamento si acquista nell’app; App Store o Google Play conferma il prezzo e le condizioni prima dell’acquisto."
   }
 }

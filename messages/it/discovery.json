@@ -1,47 +1,47 @@
 {
   "discovery": {
-    "title": "Prendetevi il tempo di conoscervi.",
-    "intro": "Prova un breve percorso Histae, al tuo ritmo.",
-    "fiction": "Dimostrazione immaginaria: nessun account o messaggio reale.",
+    "title": "Fai il primo passo",
+    "intro": "Leggi il profilo di Camille e scopri come iniziano la chat e la condivisione delle foto.",
+    "fiction": "Demo inventata, senza account Histae.",
     "steps": [
       "Il profilo",
       "La conversazione",
       "Le foto"
     ],
     "name": "Camille, 29 anni",
-    "bio": "Colleziono quaderni riempiti a metà, indirizzi di piccoli cinema e ricette che prometto di rifare. La domenica esco spesso a camminare senza un programma preciso. A volte torno con il pane, un libro usato e nessuna delle cose che volevo comprare. Mi piacciono le persone che raccontano i dettagli: qualcosa notato in metropolitana, il ricordo risvegliato da una canzone, la loro ultima idea un po’ improbabile.\n\nAll’inizio parlo piano, poi faccio tante domande. Vorrei conoscere qualcuno con cui cucinare, scoprire un quartiere e continuare a parlare molto dopo il dolce. Non dobbiamo amare tutte le stesse cose. Mi interessa poter dire ciò che conta per noi e ridere dei nostri piccoli momenti di imbarazzo. Quale posto ti fa venire voglia di rallentare?",
-    "chatIntro": "In questo esempio, entrambe le persone hanno apprezzato il profilo dell’altra e iniziano a parlare.",
+    "bio": "Vado ai concerti senza conoscere il gruppo. Venerdì sono finita in prima fila. Sabato non avevo più voce per spiegare perché ne era valsa la pena.",
+    "chatIntro": "Vi siete piaciuti. Il concerto ti dà lo spunto per la prima domanda.",
     "chat": [
-      "Mi riconosco nella tua domenica. Che libro hai trovato?",
-      "Un diario di viaggio con appunti a matita. Ora vorrei visitare i luoghi che racconta.",
-      "Potremmo iniziare con un caffè e confrontare le nostre scoperte."
+      "Allora, valeva la pena perdere la voce?",
+      "Sì. Ma per il prossimo concerto mi serve un secondo parere.",
+      "Ci sto se mi prometti la seconda fila."
     ],
-    "photoIntro": "Continuare la conversazione e mostrare le foto sono scelte separate. Prova entrambi i consensi qui sotto.",
+    "photoIntro": "Dopo il match potete condividere le foto appena siete d’accordo entrambi. Prova a selezionare le due opzioni.",
     "mine": "Voglio condividere le mie foto",
     "theirs": "Anche Camille acconsente (simulazione)",
     "waiting": "Le foto restano private finché entrambe le persone non acconsentono.",
     "revealed": "Entrambe le persone hanno acconsentito: le foto possono essere mostrate.",
     "portrait": "Ritratto illustrato per la dimostrazione",
-    "next": "Continua a scoprire",
+    "next": "Passaggio successivo",
     "restart": "Ricomincia",
-    "try": "Prova il percorso",
-    "guideTitle": "Che cosa puoi raccontare di te?",
-    "guideIntro": "Una bio può prendersi spazio. Racconta una scena, un’abitudine o un desiderio: darai all’altra persona un vero punto da cui partire.",
+    "try": "Prova la demo",
+    "guideTitle": "Idee per il tuo profilo",
+    "guideIntro": "Bastano poche parole che ti somigliano per dare a qualcuno la voglia di rispondere.",
     "tips": [
       {
-        "title": "Un dettaglio quotidiano",
-        "text": "Invece di «mi piace viaggiare», racconta un luogo in cui torni, come prepari una partenza o un incontro che ricordi ancora."
+        "title": "Un dettaglio che fa sorridere",
+        "text": "«Mi invitano per il mio tiramisù. Quasi mai lo faccio io.»"
       },
       {
-        "title": "Qualcosa da condividere",
-        "text": "Una cena in settimana, una lunga passeggiata, una serata ad ascoltare dischi: racconta con parole tue che cosa ti piacerebbe fare insieme."
+        "title": "Un appuntamento che ti piacerebbe",
+        "text": "«Una partita allo stadio e patatine al ritorno. Anche se la nostra squadra perde.»"
       },
       {
-        "title": "Una domanda che ti interessa",
-        "text": "Concludi con qualcosa di cui vorresti davvero parlare. Per esempio: «Quale piccola tradizione ti piacerebbe inventare insieme?»"
+        "title": "Una domanda per rompere il ghiaccio",
+        "text": "«Quale film riguarderesti stasera senza pensarci due volte?»"
       }
     ],
-    "guideEnd": "Leggi il testo ad alta voce. Tieni ciò che ti somiglia, comprese le frasi semplici. Il tuo profilo non deve essere una prova da superare.",
+    "guideEnd": "Usa l’anteprima del profilo per rileggere la tua presentazione.",
     "search": "Cerca una risposta",
     "category": "Argomento",
     "categories": {
@@ -69,6 +69,10 @@
         "text": "Nelle Impostazioni dell’iPhone, apri il tuo account Apple → Abbonamenti → Histae per gestire il rinnovo. Dopo una reinstallazione, usa Ripristina acquisti in Histae con gli stessi account Apple e Histae.",
         "action": "Apri gli abbonamenti Apple"
       }
-    }
+    },
+    "chatSpeakers": [
+      "Tu",
+      "Camille"
+    ]
   }
 }

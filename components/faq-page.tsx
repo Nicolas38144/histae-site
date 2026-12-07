@@ -26,7 +26,7 @@ export async function FaqPage({ locale }: { locale: Locale }) {
           id, category,
           ...messages.faq.items[id],
           answer: id === "pricing" ? t("faq.items.pricing.answer",commercialValues) : messages.faq.items[id].answer,
-          href: localizedHref(locale,route),
+          href: localizedHref(locale, route) + (id === "writing" ? "#writing-guide" : id === "inactivity" ? "#credits-title" : ""),
         }))} />
         <AppScreenshot locale={locale} screen="chat" />
       </section>

@@ -20,9 +20,9 @@ export async function DownloadPage({ locale }: { locale: Locale }) {
           <p className="eyebrow">{page.android.label}</p>
           <h2 id="android-title">{page.android.status}</h2>
           <p>{page.android.text}</p>
-          <p className="availability-access">{page.android.access}</p>
-          <a className="text-link" href={mobilePlatforms.android.testUrl}>
-            {page.android.action}<span aria-hidden="true"> →</span>
+          <p className="availability-access" id="android-access">{page.android.access}</p>
+          <a className="button button-primary" href={mobilePlatforms.android.testUrl} aria-describedby="android-access">
+            {page.android.action}
           </a>
         </article>
         <article className="availability-platform" aria-labelledby="ios-title">

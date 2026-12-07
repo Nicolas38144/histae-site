@@ -1,63 +1,99 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getCommercialValues } from "../lib/plans";
 import { localizedHref, type Locale } from "../lib/site-config";
-import { PricingCards } from "./pricing-cards";
+import { getMessagesForLocale } from "../messages";
 import { StructuredData } from "./structured-data";
 import { AppScreenshot } from "./app-screenshot";
+import { ConversationMessages } from "./product-demo/demo-panels";
 
 export async function HomePage({ locale }: { locale: Locale }) {
-  const t = await getTranslations({ locale });
+  const t = await getTranslations({ locale, namespace: "home" });
+  const { home, discovery } = getMessagesForLocale(locale);
+  const availability = localizedHref(locale, "download");
+  const features = localizedHref(locale, "feature");
+  const demo = `${features}#demo`;
+  const pricing = localizedHref(locale, "pricing");
+  const security = localizedHref(locale, "security");
+
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" className="home-page" tabIndex={-1}>
       <StructuredData locale={locale} />
       <section className="hero shell screenshot-hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">{t("home.eyebrow")}</p>
-          <h1 id="hero-title">{t("home.title")}</h1>
-          <p className="hero-intro">{t("home.intro")}</p>
+          <p className="eyebrow">{home.eyebrow}</p>
+          <h1 id="hero-title">{home.title}</h1>
+          <p className="hero-intro">{home.intro}</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href={localizedHref(locale, "download")}>{t("home.primary")}</Link>
-            <Link className="text-link" href={`${localizedHref(locale, "feature")}#demo`}>{t("discovery.try")}<span aria-hidden="true"> →</span></Link>
+            <Link className="button button-primary" href={availability}>{home.primary}</Link>
+            <Link className="text-link" href={demo}>{discovery.try}<span aria-hidden="true"> →</span></Link>
           </div>
+          <p className="hero-status">{home.status}</p>
         </div>
         <AppScreenshot locale={locale} screen="feed" priority />
       </section>
-      <section className="shell reading-note" aria-labelledby="reading-title">
-        <h2 id="reading-title">{t("home.readingTitle")}</h2>
-        <div><p>{t("home.readingText")}</p><p>{t("home.readingAfterthought")}</p></div>
-      </section>
-      <section className="shell conversation-story" aria-labelledby="conversation-title">
-        <AppScreenshot locale={locale} screen="chat" />
-        <div className="story-copy">
-          <h2 id="conversation-title">{t("home.conversationTitle")}</h2>
-          <p className="story-lead">{t("home.conversationText")}</p>
-          <aside className="conversation-aside"><h3>{t("home.pauseTitle")}</h3><p>{t("home.pauseText")}</p></aside>
-          <Link className="text-link" href={localizedHref(locale, "feature")}>{t("home.conversationLink")}<span aria-hidden="true"> →</span></Link>
+      <section className="shell home-scene" aria-labelledby="scene-title">
+        <div className="section-heading">
+          <h2 id="scene-title">{home.scene.title}</h2>
+          <p>{home.scene.intro}</p>
         </div>
+        <figure>
+          <ConversationMessages copy={discovery} />
+          <figcaption>{home.scene.caption}</figcaption>
+        </figure>
       </section>
-      <section className="shell app-story profile-story" aria-labelledby="profile-title">
-        <div className="story-copy">
-          <h2 id="profile-title">{t("home.profileTitle")}</h2>
-          <p className="story-lead">{t("home.profileText")}</p>
-          <p className="story-lead">{t("home.profilePrompt")}</p>
+      <section className="shell home-journey" aria-labelledby="journey-title">
+        <div className="section-heading"><h2 id="journey-title">{home.journey.title}</h2></div>
+        <ol>
+          {Object.values(home.journey.steps).map(step => (
+            <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>
+          ))}
+        </ol>
+        <Link className="text-link" href={features}>{home.journey.link}<span aria-hidden="true"> →</span></Link>
+      </section>
+      <section className="shell home-profiles" aria-labelledby="profiles-title">
+        <div className="section-heading">
+          <h2 id="profiles-title">{home.profiles.title}</h2>
+          <p>{home.profiles.intro}</p>
+          <Link className="text-link" href={`${features}#writing-guide`}>{home.profiles.link}<span aria-hidden="true"> →</span></Link>
         </div>
-        <AppScreenshot locale={locale} screen="profile" />
+        <ul aria-label={home.profiles.examplesLabel}>
+          {Object.values(home.profiles.examples).map(example => <li key={example.name}>
+            <p className="profile-name">{example.name}</p>
+            <blockquote>{example.line}</blockquote>
+          </li>)}
+        </ul>
       </section>
-      <section className="shell privacy-note" aria-labelledby="safety-title">
-        <h2 id="safety-title">{t("home.safetyTitle")}</h2>
-        <p>{t("home.safetyText")}</p>
-        <Link className="text-link" href={`${localizedHref(locale, "security")}#privacy`}>{t("home.safetyLink")}<span aria-hidden="true"> →</span></Link>
-      </section>
-      <section className="pricing-section" aria-labelledby="pricing-title">
-        <div className="shell">
-          <div className="section-heading"><h2 id="pricing-title">{t("pricing.title")}</h2><p>{t("pricing.intro")}</p></div>
-          <PricingCards locale={locale} compact />
-          <div className="pricing-footer"><p>{t("pricing.notice")}</p><Link className="text-link" href={localizedHref(locale, "pricing")}>{t("pricing.cta")}<span aria-hidden="true"> →</span></Link></div>
+      <section className="shell home-answers" aria-labelledby="answers-title">
+        <div className="section-heading"><h2 id="answers-title">{home.answers.title}</h2></div>
+        <div className="story-details">
+          <details>
+            <summary>{home.answers.timing.title}<span aria-hidden="true">+</span></summary>
+            <p>{home.answers.timing.text}</p>
+            <p><Link className="text-link" href={`${features}#story-conversationWindow`}>{home.answers.timing.link}<span aria-hidden="true"> →</span></Link></p>
+          </details>
+          <details>
+            <summary>{home.answers.price.title}<span aria-hidden="true">+</span></summary>
+            <p>{t("answers.price.text", getCommercialValues())}</p>
+            <p><Link className="text-link" href={pricing}>{home.answers.price.link}<span aria-hidden="true"> →</span></Link></p>
+          </details>
+          <details>
+            <summary>{home.answers.nearby.title}<span aria-hidden="true">+</span></summary>
+            <p>{home.answers.nearby.text}</p>
+          </details>
+          <details>
+            <summary>{home.answers.privacy.title}<span aria-hidden="true">+</span></summary>
+            <p>{home.answers.privacy.text}</p>
+            <p><Link className="text-link" href={`${security}#privacy`}>{home.answers.privacy.link}<span aria-hidden="true"> →</span></Link></p>
+          </details>
         </div>
       </section>
       <section className="shell closing-section" aria-labelledby="closing-title">
-        <h2 id="closing-title">{t("home.closingTitle")}</h2><p>{t("home.closingText")}</p>
-        <Link className="button button-primary" href={localizedHref(locale, "download")}>{t("home.primary")}</Link>
+        <h2 id="closing-title">{home.closingTitle}</h2><p>{home.closingText}</p>
+        <div className="hero-actions">
+          <Link className="button button-primary" href={availability}>{home.primary}</Link>
+          <Link className="text-link" href={demo}>{discovery.try}<span aria-hidden="true"> →</span></Link>
+        </div>
       </section>
     </main>
   );

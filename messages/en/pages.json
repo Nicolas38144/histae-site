@@ -1,13 +1,13 @@
 {
   "pages": {
     "feature": {
-      "eyebrow": "Inside the app",
-      "title": "From reading a profile to sending a message.",
-      "intro": "Here’s what you’ll see when you open Histae, and what happens when you both want to talk.",
+      "eyebrow": "Explore Histae",
+      "title": "From the first detail to the first message",
+      "intro": "See how a Histae match works, from what’s in a profile to your first chat and when you can share photos.",
       "blocks": {
         "profile": {
-          "title": "Something to start a conversation with",
-          "text": "Read their bio, answers and personality traits. You’ll see their name and age. Their photo stays hidden until you both want to share it. Before discovering others, a preview also lets you read your own profile as it will be presented."
+          "title": "What you see first",
+          "text": "See their first name, age, bio and profile answers. Their photo stays hidden. Use the preview to see how your own profile looks."
         },
         "preferences": {
           "title": "Your preferences both matter",
@@ -30,16 +30,16 @@
           "text": "A single like doesn’t send a notification. You only match when the other person has chosen you too."
         },
         "conversationWindow": {
-          "title": "A match, then a first hello",
-          "text": "You’ve each shown interest in the other’s profile. Messaging opens for 24 hours, with photos still hidden. Where you start is up to you."
+          "title": "The first 24 hours",
+          "text": "Two likes open the chat for 24 hours. Ask something you’re actually curious about, or just say hello."
         },
         "continuationWindow": {
-          "title": "Another 24 hours to choose what comes next",
-          "text": "Sending pauses while history remains readable during the 24-hour decision window. The chat’s send action becomes the choice to continue, showing any applicable cost. A notification can tell you the other person would like to continue. Only both agreements reopen the conversation."
+          "title": "The next 24 hours",
+          "text": "Sending pauses and you can still read the chat. Each person has 24 hours to decide. If you both agree before the deadline, the chat reopens. A no or missing mutual agreement ends the match."
         },
         "photoReveal": {
-          "title": "Decide about photos together",
-          "text": "A photo is required to access the feed, but never appears there. Sharing within a match needs two agreements and is separate from continuation. Either person can withdraw consent, hiding both photos again. Replacing your photo updates it for matches where sharing is allowed."
+          "title": "See photos when you both agree",
+          "text": "You need a photo to browse profiles, where it stays hidden. Once you match, either of you can choose to share it. Both photos appear when you both agree, separately from the decision to keep chatting. Withdrawing consent hides both photos again. Matches with sharing enabled see any replacement photo."
         },
         "messaging": {
           "title": "Writing back",
@@ -54,8 +54,8 @@
           "text": "Turn on pause mode in your profile to stop appearing in new suggestions and stop discovering new profiles. Your existing matches and conversations remain available. You can resume discovery whenever you feel ready."
         },
         "reading": {
-          "title": "A profile you can take time to read",
-          "text": "A thin bar fills during the first three seconds of reading. Then double-tap to show interest, or swipe up at the end of the profile to move on. The Aa button adjusts text size and line spacing. A short guide introduces these gestures when you first reach the feed."
+          "title": "Reading profiles",
+          "text": "Use Aa to change the text size and line spacing. After three seconds of reading, you can double-tap to like or swipe up at the end of the bio to pass. The discovery guide also explains the gestures and buttons."
         },
         "dailyUse": {
           "title": "Find a conversation and pick it up again",
@@ -74,11 +74,11 @@
     "security": {
       "eyebrow": "Your choices and data",
       "title": "Security",
-      "intro": "Histae makes room for what you have to say. It also gives you practical choices about what you share, who can contact you and how you manage your data.",
+      "intro": "You choose when to share photos and which permissions to give in the app. You can also block or report someone.",
       "blocks": {
         "promise": {
-          "title": "Give the conversation a chance",
-          "text": "A photo doesn’t tell you what makes someone laugh, what fascinates them or how they listen. A bio and a few messages can tell you a little more."
+          "title": "You have a say at each step",
+          "text": "In a match, either person can agree to share their photo or withdraw consent. Keeping a chat going and sharing photos are separate decisions."
         },
         "passwordless": {
           "title": "Passwordless access",
@@ -99,23 +99,23 @@
       }
     },
     "download": {
-      "eyebrow": "Availability",
-      "title": "Android testing has started.",
-      "intro": "Histae is being tested on Android by invited testers only. There is no announced date for a public launch yet.",
+      "eyebrow": "App access",
+      "title": "Histae is in Android testing",
+      "intro": "Testing is by invitation. A public launch date is still to be announced.",
       "platformsTitle": "Access on your phone",
       "android": {
         "label": "Android",
         "status": "Invitation-only testing",
-        "text": "The app is currently being tested through Google Play. Access remains limited to invited testers, including through the link below.",
-        "access": "Open the listing with the Google account associated with your invitation. The link alone does not grant access to the test.",
-        "action": "Open Google Play · invited testers"
+        "text": "Open Google Play using the Google account linked to your invitation.",
+        "access": "The link alone won’t give you access to the test.",
+        "action": "Open Google Play"
       },
       "ios": {
         "label": "iPhone",
         "status": "In preparation",
-        "text": "No iOS test or App Store link has been announced yet. This page will be updated when access opens."
+        "text": "The iPhone version is in development. An iOS test and App Store link are still to be announced."
       },
-      "previewTitle": "A look inside the app",
+      "previewTitle": "Take a look inside Histae",
       "footerNote": "Histae is for people aged 18 and over. Registration currently supports French +33 phone numbers."
     }
   }

@@ -6,13 +6,16 @@ export function DemoProfile({ copy }: { copy: Pick<Copy, 'name' | 'bio'> }) {
   return <article><p className="demo-name">{copy.name}</p>{copy.bio.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph}</p>)}</article>;
 }
 
-export function DemoConversation({ copy }: { copy: Pick<Copy, 'chatIntro' | 'chat'> }) {
-  return <>
-    <p>{copy.chatIntro}</p>
-    <div className="demo-chat">
-      {copy.chat.map((message, index) => <p key={message} className={index % 2 ? 'reply' : ''}>{message}</p>)}
-    </div>
-  </>;
+export function ConversationMessages({ copy }: { copy: Pick<Copy, 'chat' | 'chatSpeakers'> }) {
+  return <ol className="demo-chat">
+    {copy.chat.map((message, index) => <li key={message} className={index % 2 ? 'reply' : ''}>
+      <strong>{copy.chatSpeakers[index % 2]}</strong><p>{message}</p>
+    </li>)}
+  </ol>;
+}
+
+export function DemoConversation({ copy }: { copy: Pick<Copy, 'chatIntro' | 'chat' | 'chatSpeakers'> }) {
+  return <><p>{copy.chatIntro}</p><ConversationMessages copy={copy} /></>;
 }
 
 type PhotoProps = {

@@ -20,13 +20,13 @@ export async function FeaturePage({ locale }: { locale: Locale }) {
   return (
     <InformationPage locale={locale} page={page}>
       <ProductDemo copy={messages.discovery} />
-      <ProfileWritingGuide copy={messages.discovery} />
       <AppStory locale={locale} screen="feed" id="profile" main={blocks.profile}
         supporting={{ reading: blocks.reading, preferences: blocks.preferences }}
         more={{ discovery: blocks.discovery, location: blocks.location, stableDecisions: blocks.stableDecisions, pause: blocks.pause }} />
       <AppStory locale={locale} screen="chat" id="conversationWindow" main={blocks.conversationWindow}
         supporting={{ reciprocity: blocks.reciprocity, photoReveal: blocks.photoReveal }}
         more={{ continuationWindow: blocks.continuationWindow, messaging: blocks.messaging, notifications: blocks.notifications }} reverse />
+      <ProfileWritingGuide copy={messages.discovery} />
       <section className="shell editorial-pair">
         <StoryPassage block={blocks.dailyUse} />
         <StoryPassage block={blocks.drafts} />

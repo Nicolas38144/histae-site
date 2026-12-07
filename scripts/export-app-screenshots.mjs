@@ -31,7 +31,13 @@ for (const locale of ['fr', 'en', 'es', 'it']) {
       original: createHash('sha256').update(original).digest('hex').slice(0, 12),
       small: createHash('sha256').update(small).digest('hex').slice(0, 12),
     };
+    if (screen === 'feed') {
+      const medium = await source.clone().resize({ width: 480 }).webp({ quality: 88, effort: 6 }).toBuffer();
+      await writeFile(resolve(output, 'feed-480.webp'), medium);
+      versions[locale][screen].medium = createHash('sha256').update(medium).digest('hex').slice(0, 12);
+      bytes += medium.length;
+    }
   }
 }
 await writeFile(resolve(root, 'config/app-screenshots.json'), JSON.stringify(versions, null, 2) + '\n');
-console.log(`Exported 40 localized app screenshot files (${Math.round(bytes / 1024)} KiB).`);
+console.log(`Exported 44 localized app screenshot files (${Math.round(bytes / 1024)} KiB).`);

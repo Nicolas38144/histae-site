@@ -48,8 +48,9 @@ each at 780 × 1688 px. Pass its path explicitly. The source PNGs can be supplie
 node scripts/export-app-screenshots.mjs /path/to/website-screenshots
 ```
 
-The converter writes 320 and 780 px WebP variants in `public/images/app/` and updates their cache
-versions in `config/app-screenshots.json`. Keep both outputs in the change. Review the localized
+The converter writes 320 and 780 px WebP variants in `public/images/app/`, plus a 480 px feed
+variant for the home page. It updates their cache versions in `config/app-screenshots.json`.
+Keep both outputs in the change. Review the localized
 alternatives in `messages/{locale}/home.json` if a screen changes. `AppScreenshot` loads the home
 hero eagerly and the other captures lazily. Use empty alternatives for decorative images, including
 the logos inside already named links.

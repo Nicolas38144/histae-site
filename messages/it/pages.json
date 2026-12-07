@@ -1,13 +1,13 @@
 {
   "pages": {
     "feature": {
-      "eyebrow": "Dentro l’app",
-      "title": "Dal primo profilo al prossimo messaggio.",
-      "intro": "Ecco cosa vedrai aprendo Histae e cosa succede quando entrambi avete voglia di parlare.",
+      "eyebrow": "Scopri Histae",
+      "title": "Dal primo dettaglio al primo messaggio",
+      "intro": "Ecco come funziona un match su Histae, da quello che vedi nel profilo a quando puoi scrivere e condividere le foto.",
       "blocks": {
         "profile": {
-          "title": "Uno spunto per iniziare a parlare",
-          "text": "Leggi la presentazione, le risposte e i tratti della personalità. Vedi il nome e l’età. La foto resta nascosta finché entrambi non volete condividerla. Prima di scoprire gli altri, un’anteprima permette anche di rileggere il tuo profilo così come sarà presentato."
+          "title": "Cosa vedi all’inizio",
+          "text": "Scopri il suo nome, l’età, la presentazione e le risposte. La foto resta nascosta. Nell’anteprima puoi anche vedere come appare il tuo profilo."
         },
         "preferences": {
           "title": "Contano le preferenze di entrambi",
@@ -30,16 +30,16 @@
           "text": "Un singolo like non manda notifiche. Il match nasce solo quando anche l’altra persona ti ha scelto."
         },
         "conversationWindow": {
-          "title": "Un match e un primo saluto",
-          "text": "Vi siete interessati al profilo dell’altro. La chat si apre per 24 ore, con le foto ancora nascoste. Da dove cominciare lo scegliete voi."
+          "title": "Le prime 24 ore",
+          "text": "Due like reciproci aprono una chat di 24 ore. Chiedi qualcosa che ti incuriosisce davvero o comincia con un ciao."
         },
         "continuationWindow": {
-          "title": "Altre 24 ore per scegliere il seguito",
-          "text": "L’invio si interrompe e la cronologia resta leggibile durante le 24 ore per decidere. L’azione di invio in chat lascia il posto alla scelta di continuare, mostrando il costo applicabile. Una notifica può segnalare che l’altra persona vuole continuare. Solo i due consensi riaprono la conversazione."
+          "title": "Le 24 ore successive",
+          "text": "L’invio si ferma e la chat resta leggibile. Ognuno ha 24 ore per decidere. Con due sì entro il termine la chat si riapre. Un no o la mancanza di due sì chiude il match."
         },
         "photoReveal": {
-          "title": "Le foto si decidono insieme",
-          "text": "Una foto è necessaria per accedere al feed, ma non viene mai mostrata lì. Condividerla in un match richiede due consensi ed è distinto dal continuare. Chiunque può ritirare il consenso, nascondendo di nuovo entrambe le foto. Sostituire la foto la aggiorna nei match in cui la condivisione è consentita."
+          "title": "Le foto, quando lo volete entrambi",
+          "text": "Serve una foto per scoprire altri profili, ma nelle proposte resta nascosta. Dopo il match potete scegliere di condividerla. Le due foto appaiono con due sì, a prescindere dalla scelta di continuare. Se uno ritira il consenso, si nascondono entrambe. I match autorizzati vedono la nuova foto se la cambi."
         },
         "messaging": {
           "title": "Scrivere e rispondere",
@@ -54,8 +54,8 @@
           "text": "Attiva la modalità pausa dal tuo profilo per non apparire nelle nuove proposte e non scoprire nuovi profili. I match e le conversazioni esistenti restano disponibili. Puoi riprendere la scoperta quando vuoi."
         },
         "reading": {
-          "title": "Un profilo da leggere con calma",
-          "text": "Una barra sottile si riempie durante i primi tre secondi di lettura. Poi tocca due volte per mostrare interesse o scorri verso l’alto alla fine del profilo per passare oltre. Aa regola dimensione del testo e interlinea. Una breve guida presenta questi gesti al primo feed."
+          "title": "Leggere i profili",
+          "text": "Il tasto Aa regola le dimensioni del testo e l’interlinea. Dopo tre secondi di lettura, puoi mettere like con un doppio tocco o passare oltre scorrendo verso l’alto alla fine del testo. La guida alla scoperta spiega anche i gesti e i pulsanti."
         },
         "dailyUse": {
           "title": "Ritrova una conversazione e riprendi il filo",
@@ -74,11 +74,11 @@
     "security": {
       "eyebrow": "Le tue scelte e i tuoi dati",
       "title": "Sicurezza",
-      "intro": "Histae lascia spazio a ciò che hai da raccontare. Ti offre anche scelte concrete su cosa condividi, chi può contattarti e come gestire i tuoi dati.",
+      "intro": "Scegli quando condividere le foto e quali permessi concedere nell’app. Puoi anche bloccare o segnalare qualcuno.",
       "blocks": {
         "promise": {
-          "title": "Dare una possibilità alla conversazione",
-          "text": "Una foto non racconta cosa ti fa ridere, cosa ti appassiona o come ascolti. Una presentazione e qualche messaggio possono dire qualcosa in più."
+          "title": "Il tuo consenso conta a ogni passo",
+          "text": "In un match, ognuno può acconsentire a condividere la foto oppure ritirare il consenso. Continuare una chat e condividere le foto sono due decisioni separate."
         },
         "passwordless": {
           "title": "Proteggere l’accesso",
@@ -99,23 +99,23 @@
       }
     },
     "download": {
-      "eyebrow": "Disponibilità",
-      "title": "Sono iniziati i test su Android.",
-      "intro": "Histae è in fase di test su Android, solo con persone invitate. Non è ancora stata annunciata una data per il lancio al pubblico.",
+      "eyebrow": "Accesso all’app",
+      "title": "Histae è in prova su Android",
+      "intro": "La prova è su invito. La data di lancio pubblico è da annunciare.",
       "platformsTitle": "L’accesso in base al tuo telefono",
       "android": {
         "label": "Android",
         "status": "Test su invito",
-        "text": "L’app viene attualmente testata tramite Google Play. L’accesso resta riservato alle persone invitate, anche dal link qui sotto.",
-        "access": "Apri la scheda con l’account Google associato al tuo invito. Il solo link non dà accesso al test.",
-        "action": "Apri Google Play · persone invitate"
+        "text": "Apri Google Play con l’account Google associato al tuo invito.",
+        "access": "Il link da solo non dà accesso alla prova.",
+        "action": "Apri Google Play"
       },
       "ios": {
         "label": "iPhone",
         "status": "In preparazione",
-        "text": "Non sono ancora stati annunciati test iOS o un link App Store. Questa pagina verrà aggiornata quando sarà aperto l’accesso."
+        "text": "La versione iPhone è in preparazione. La prova iOS e il link dell’App Store sono da annunciare."
       },
-      "previewTitle": "Uno sguardo all’app",
+      "previewTitle": "Uno sguardo dentro Histae",
       "footerNote": "Histae è riservato alle persone dai 18 anni in su. La registrazione supporta attualmente i numeri francesi con prefisso +33."
     }
   }

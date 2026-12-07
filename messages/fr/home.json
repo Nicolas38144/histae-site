@@ -1,25 +1,77 @@
 {
   "home": {
-    "eyebrow": "L’application de rencontre où l’on se lit",
-    "title": "Commencez par ce que vous avez à vous dire.",
-    "intro": "Sur Histae, vous découvrez d’abord une bio, des réponses, une façon de voir les choses. Si l’intérêt est partagé, vous pouvez vous écrire. Les photos viendront quand vous le déciderez tous les deux.",
-    "primary": "Voir la disponibilité",
-    "readingTitle": "Ce petit détail qui donne envie d’écrire.",
-    "readingText": "Le livre qu’on prête à tout le monde. Une opinion sur les dimanches pluvieux. Un projet dont on parle un peu trop. Un profil peut déjà donner matière à une première conversation, si on lui laisse assez de place.",
-    "readingAfterthought": "C’est pour ça que les bios ont de la place sur Histae. Dans le feed, le bouton Aa permet aussi d’ajuster la taille du texte et l’interligne.",
-    "conversationTitle": "Vous vous êtes choisis. À vous de faire connaissance.",
-    "conversationText": "Un intérêt réciproque ouvre la conversation pendant 24 heures. Vous pouvez poser une question sur son profil, rebondir sur une réponse ou simplement dire bonjour. Les photos restent cachées tant que vous n’avez pas tous les deux choisi de les montrer.",
-    "pauseTitle": "Et après les premières 24 heures ?",
-    "pauseText": "Les messages font une pause. Vous avez chacun 24 heures pour décider si vous souhaitez continuer. Deux oui rouvrent la conversation. Un non, ou le délai écoulé sans deux oui, termine la rencontre. Personne n’a à justifier son choix.",
-    "conversationLink": "Les détails d’une rencontre",
-    "profileTitle": "Racontez ce qu’on ne devine pas sur une photo.",
-    "profileText": "Vous avez le droit d’écrire plus que trois lignes. Ce qui vous occupe en ce moment, ce que vous aimez partager, ce que vous cherchez : votre présentation peut aller dans le détail.",
-    "profilePrompt": "Une question pour commencer : de quoi pourriez-vous parler pendant des heures ?",
-    "safetyTitle": "Vous pouvez aussi changer d’avis.",
-    "safetyText": "Bloquer quelqu’un, signaler un échange ou retirer votre accord à la localisation se fait depuis l’app. Poursuivre une conversation ne vous oblige jamais à montrer vos photos.",
-    "safetyLink": "Vos choix et vos données",
-    "closingTitle": "Les premiers essais ont commencé.",
-    "closingText": "Histae est en test sur Android avec des personnes invitées. La version iPhone reste en préparation. Retrouvez ici les conditions d’accès et la suite du lancement.",
+    "eyebrow": "L’application de rencontre Histae",
+    "title": "Et si le courant passait avant la photo ?",
+    "intro": "Lisez un profil, discutez si l’intérêt est partagé et montrez vos photos quand vous en avez tous les deux envie.",
+    "primary": "Voir les conditions d’accès",
+    "status": "Android sur invitation · iPhone en préparation",
+    "scene": {
+      "title": "Tout est parti d’un concert.",
+      "intro": "Camille parle du dernier concert où elle a fini au premier rang. Après le match, vous avez déjà une question à lui poser.",
+      "caption": "Exemple de conversation fictive"
+    },
+    "journey": {
+      "title": "Comment ça se passe ?",
+      "steps": {
+        "profile": {
+          "title": "Quelqu’un vous intrigue",
+          "text": "Découvrez son prénom, son âge et ce qu’il ou elle a choisi de raconter. La photo reste cachée à ce stade."
+        },
+        "chat": {
+          "title": "Vous avez envie de vous parler",
+          "text": "Deux likes ouvrent 24 heures de conversation. Vous pouvez commencer par le détail qui vous a fait sourire."
+        },
+        "photos": {
+          "title": "Envie de mettre un visage sur ces mots ?",
+          "text": "Dès le match, chacun peut choisir de montrer sa photo. Elles se dévoilent quand vous êtes tous les deux d’accord, sans attendre la fin des 24 heures."
+        }
+      },
+      "link": "Découvrir le fonctionnement"
+    },
+    "profiles": {
+      "title": "Quelques mots suffisent pour commencer.",
+      "intro": "Une habitude bizarre ou ce que vous aimeriez faire samedi. Écrivez comme vous parlez.",
+      "link": "Des idées pour écrire votre profil",
+      "examplesLabel": "Exemples de profils fictifs",
+      "examples": {
+        "sam": {
+          "name": "Sam, 22 ans",
+          "line": "En ligne, je suis imbattable. Au bowling, je vise les rigoles."
+        },
+        "nina": {
+          "name": "Nina, 27 ans",
+          "line": "Je vote pour un marché, deux cafés et quelque chose qu’on ne sait pas cuisiner."
+        },
+        "alex": {
+          "name": "Alex, 32 ans",
+          "line": "Mon chien choisit le trajet. Je choisis où on prend l’apéro après."
+        }
+      }
+    },
+    "answers": {
+      "title": "Avant d’essayer",
+      "timing": {
+        "title": "Et après les 24 premières heures ?",
+        "text": "L’envoi est mis en pause et l’historique reste lisible. Vous avez encore 24 heures pour décider. La discussion reprend avec deux accords. Un refus ou le délai écoulé sans deux accords termine le match. Après reprise, la conversation est archivée après 10 jours sans nouveau message et se ferme après 30 jours.",
+        "link": "Les règles de la conversation"
+      },
+      "price": {
+        "title": "Est-ce gratuit ?",
+        "text": "Créer un profil, faire un match et commencer à discuter est gratuit. Free inclut {freeCredits} crédits par semaine. Un crédit par personne Free est utilisé seulement si vous acceptez tous les deux de continuer. Premium retire le quota et la publicité.",
+        "link": "Comparer Free et Premium"
+      },
+      "nearby": {
+        "title": "Y a-t-il des profils près de chez moi ?",
+        "text": "Les profils compatibles sont proposés par proximité selon vos préférences mutuelles. Le nombre de profils disponibles varie selon le lieu et les préférences."
+      },
+      "privacy": {
+        "title": "Et si je change d’avis pour les photos ?",
+        "text": "Si vous ne donnez pas votre accord, les deux photos restent masquées. Vous pouvez retirer votre accord ensuite. Vous pouvez aussi bloquer ou signaler une personne dans l’app.",
+        "link": "Vos choix et vos données"
+      }
+    },
+    "closingTitle": "Envie de voir comment ça commence ?",
+    "closingText": "Histae est en test sur Android pour les personnes invitées. Vous pouvez essayer la démo ici, même sans invitation.",
     "screens": {
       "caption": "Captures de l’application · profils et échanges fictifs.",
       "feed": "Le feed Histae affiche Léa, 27 ans, et une longue présentation personnelle, sans photo.",

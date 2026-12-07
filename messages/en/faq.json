@@ -1,12 +1,12 @@
 {
   "faq": {
     "eyebrow": "Frequently asked questions",
-    "title": "You might be wondering.",
-    "intro": "Photos, the first 24 hours, credits: here are the answers, with links if you’d like more detail.",
+    "title": "Your questions about Histae",
+    "intro": "Access, photos, matches and credits. Find answers and links to the details here.",
     "items": {
       "availability": {
         "question": "When and where will Histae be available?",
-        "answer": "Histae is being tested on Android by invited testers only. There is no announced date for a public launch yet. Open the listing with the Google account associated with your invitation. The link alone does not grant access to the test. No iOS test or App Store link has been announced yet. This page will be updated when access opens.",
+        "answer": "The Android test is by invitation and requires the invited Google account. The iPhone version is in development. A public launch date is still to be announced.",
         "linkLabel": "Follow availability"
       },
       "account": {
@@ -25,13 +25,13 @@
         "linkLabel": "Understand the journey"
       },
       "photos": {
-        "question": "Do I need to add a photo, and who can see it?",
-        "answer": "A photo is required for the feed but stays hidden from suggested profiles. Take one with the camera or choose from your gallery. Both people must agree before sharing in a match, separately from continuation. Either person can withdraw consent and hide both photos again. Replacing a photo also updates it in matches where sharing is allowed.",
-        "linkLabel": "See how photo reveal works"
+        "question": "When can I see the photos?",
+        "answer": "You need a profile photo to browse, where it stays hidden. Once you match, each person can agree to share their photo. If both photos are ready and you both agree, they appear during the first 24 hours too. Either person can withdraw consent and hide both photos again.",
+        "linkLabel": "How photo sharing works"
       },
       "pricing": {
         "question": "What is the difference between Free and Premium?",
-        "answer": "You can create a profile, match and start chatting for free. Free includes {freeCredits} weekly credits to continue conversations, up to {weeklyMaximum} extensions. An optional video earns one credit, with up to {advertisingStock} ad credits in reserve until Monday at 00:00 UTC. Premium removes the quota and advertising. Current prices are on the Pricing page and confirmed before payment. After 10 days without a new message, a confirmed conversation is archived. A warning is sent after 23 days; the match and messages are deleted after 30 days. A new message resets the deadline without spending another credit.",
+        "answer": "It’s free to create a profile, match and start chatting. Free includes {freeCredits} credits a week and up to {weeklyMaximum} continuations. Each person on Free uses a credit only after both people agree. A video can earn a credit when available, with up to {advertisingStock} held at once. Premium removes the quota and ads.",
         "linkLabel": "Compare pricing"
       },
       "location": {
@@ -98,6 +98,16 @@
         "question": "Where can I get help or contact Histae?",
         "answer": "Open Help and contact in Profile to revisit the feed guide, read explanations about photos, credits and purchases, or contact support. The contact address also appears in every website footer.",
         "linkLabel": "Check availability"
+      },
+      "writing": {
+        "question": "Do I need to write a lot for my profile?",
+        "answer": "A few specific lines can give someone a reason to reply. Use the profile questions to talk about a habit, an interest or a date you’d actually enjoy.",
+        "linkLabel": "See profile examples"
+      },
+      "inactivity": {
+        "question": "What happens to an inactive chat?",
+        "answer": "A chat that reopened by mutual agreement is archived after 10 days without a new message. A warning is scheduled after 23 days. Access ends after 30 days and the match is deleted. Only a new message resets the clock, with no extra credit. The rule also applies to Premium.",
+        "linkLabel": "See the rules for continuing"
       }
     }
   }

@@ -1,47 +1,47 @@
 {
   "discovery": {
-    "title": "Tomaos un momento para conoceros.",
-    "intro": "Prueba un pequeño recorrido por Histae, a tu ritmo.",
-    "fiction": "Demostración ficticia: no hay cuentas ni mensajes reales.",
+    "title": "Da el primer paso",
+    "intro": "Lee el perfil de Camille y descubre cómo podéis empezar a hablar y compartir fotos.",
+    "fiction": "Demo ficticia, sin cuenta de Histae.",
     "steps": [
       "El perfil",
       "La conversación",
       "Las fotos"
     ],
     "name": "Camille, 29 años",
-    "bio": "Colecciono cuadernos a medio llenar, direcciones de pequeños cines y recetas que prometo repetir. Los domingos suelo salir a caminar sin un plan concreto. A veces vuelvo con pan, un libro de segunda mano y ninguna de las cosas que pensaba comprar. Me gusta la gente que cuenta los detalles: algo que vio en el metro, el recuerdo que despertó una canción, su última idea un poco disparatada.\n\nAl principio hablo bajito; después hago muchas preguntas. Me gustaría conocer a alguien con quien cocinar, descubrir un barrio y seguir hablando mucho después del postre. No hace falta que nos guste todo lo mismo. Me importa poder decir lo que nos preocupa y reírnos de nuestras pequeñas torpezas. ¿Qué lugar te invita a bajar el ritmo?",
-    "chatIntro": "En este ejemplo, ambas personas han indicado que les gusta el perfil de la otra y empiezan a conversar.",
+    "bio": "Voy a conciertos sin conocer al grupo. El viernes acabé en primera fila. El sábado no tenía voz para contar por qué valió la pena.",
+    "chatIntro": "Os habéis gustado. El concierto te da pie a hacerle la primera pregunta.",
     "chat": [
-      "Me suena tu historia del domingo. ¿Qué libro encontraste?",
-      "Un diario de viaje con notas a lápiz. Ahora quiero visitar los lugares que menciona.",
-      "Podríamos empezar por un café y compartir nuestros descubrimientos."
+      "Entonces, ¿valió la pena quedarse sin voz?",
+      "Sí. Pero para el próximo concierto necesito una segunda opinión.",
+      "Me apunto si me prometes la segunda fila."
     ],
-    "photoIntro": "Continuar la conversación y mostrar las fotos son decisiones distintas. Prueba los dos permisos de abajo.",
+    "photoIntro": "Tras hacer match, las fotos se pueden compartir en cuanto ambos dais vuestro permiso. Prueba las dos opciones.",
     "mine": "Quiero compartir mis fotos",
     "theirs": "Camille también acepta (simulación)",
     "waiting": "Las fotos siguen siendo privadas hasta que ambas personas acepten.",
     "revealed": "Ambas personas han aceptado: las fotos pueden mostrarse.",
     "portrait": "Retrato ilustrado para la demostración",
-    "next": "Seguir descubriendo",
+    "next": "Siguiente paso",
     "restart": "Volver a empezar",
-    "try": "Probar el recorrido",
-    "guideTitle": "¿Qué puedes contar de ti?",
-    "guideIntro": "Una bio puede ocupar espacio. Cuenta una escena, una costumbre o un deseo: así das a la otra persona un punto de partida.",
+    "try": "Prueba la demo",
+    "guideTitle": "Ideas para tu perfil",
+    "guideIntro": "Unas pocas palabras que suenen a ti pueden dar ganas de responderte.",
     "tips": [
       {
-        "title": "Un detalle cotidiano",
-        "text": "En vez de «me gusta viajar», describe un lugar al que siempre vuelves, cómo preparas un viaje o alguien que recuerdas haber conocido."
+        "title": "Un detalle que haga sonreír",
+        "text": "«Me invitan por mi tiramisú. Casi nunca lo hago yo.»"
       },
       {
-        "title": "Algo que te gustaría compartir",
-        "text": "Una cena entre semana, una caminata larga, una tarde escuchando discos: cuenta con tus palabras lo que disfrutarías haciendo en pareja."
+        "title": "Un plan que sí te apetezca",
+        "text": "«Un partido en el estadio y patatas fritas al volver. Aunque pierda nuestro equipo.»"
       },
       {
-        "title": "Una pregunta que te interese",
-        "text": "Termina con algo de lo que realmente quieras hablar. Por ejemplo: «¿Qué pequeña tradición te gustaría inventar en pareja?»"
+        "title": "Una pregunta para romper el hielo",
+        "text": "«¿Qué película volverías a ver esta noche sin dudarlo?»"
       }
     ],
-    "guideEnd": "Lee tu texto en voz alta. Conserva lo que suena a ti, incluidas las frases sencillas. Tu perfil no tiene que ser una actuación.",
+    "guideEnd": "Usa la vista previa para ver cómo quedará tu presentación.",
     "search": "Buscar una respuesta",
     "category": "Tema",
     "categories": {
@@ -69,6 +69,10 @@
         "text": "En Ajustes del iPhone, abre tu cuenta de Apple → Suscripciones → Histae para gestionar la renovación. Tras reinstalar, usa Restaurar compras en Histae con las mismas cuentas de Apple y Histae.",
         "action": "Abrir suscripciones de Apple"
       }
-    }
+    },
+    "chatSpeakers": [
+      "Tú",
+      "Camille"
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "pages": {
     "feature": {
-      "eyebrow": "Dans l’app",
-      "title": "Du premier profil au prochain message.",
-      "intro": "Voici ce que vous verrez en ouvrant Histae, et ce qui se passe quand l’envie de se parler est partagée.",
+      "eyebrow": "Découvrez Histae",
+      "title": "Du premier détail au premier message",
+      "intro": "Voici le parcours d’un match, avec ce que vous voyez au départ, quand vous pouvez vous écrire et comment vous partagez vos photos.",
       "blocks": {
         "profile": {
-          "title": "Il y a de quoi commencer une conversation",
-          "text": "Vous lisez sa présentation, ses réponses et ses traits de caractère. Vous connaissez son prénom et son âge. Sa photo reste cachée : pour la découvrir, vous devrez tous les deux le souhaiter. Avant de découvrir les autres, un aperçu vous permet aussi de relire votre propre profil tel qu’il sera présenté."
+          "title": "Ce que vous découvrez d’abord",
+          "text": "Vous voyez son prénom, son âge, sa présentation et ses réponses. La photo reste cachée. L’aperçu permet aussi de vérifier comment votre propre profil apparaît."
         },
         "preferences": {
           "title": "Les préférences comptent pour vous deux",
@@ -30,16 +30,16 @@
           "text": "Personne n’est averti d’un like isolé. La rencontre ne commence que lorsque l’autre personne vous a aussi choisi."
         },
         "conversationWindow": {
-          "title": "Un match, puis un premier bonjour",
-          "text": "Vous vous êtes tous les deux intéressés au profil de l’autre. La messagerie s’ouvre pour 24 heures, avec les photos encore cachées. À vous de trouver par où commencer."
+          "title": "Les 24 premières heures",
+          "text": "Deux likes ouvrent la messagerie pour 24 heures. Essayez une question qui vous intéresse vraiment, ou dites simplement bonjour."
         },
         "continuationWindow": {
-          "title": "24 heures supplémentaires pour choisir la suite",
-          "text": "L’envoi est suspendu et l’historique reste lisible pendant les 24 heures de décision. Depuis la conversation, l’action d’envoi laisse place au choix de continuer, avec le coût applicable. Si l’autre personne souhaite continuer, une notification peut vous le signaler. La discussion reprend seulement après vos deux accords."
+          "title": "Les 24 heures suivantes",
+          "text": "L’envoi est mis en pause et l’historique reste lisible. Chacun a 24 heures pour décider. La conversation reprend avec deux accords avant la fin du délai. Un refus ou l’absence de deux accords termine le match."
         },
         "photoReveal": {
-          "title": "Pour les photos, prenez votre décision à deux",
-          "text": "Une photo est nécessaire pour accéder au feed, mais elle n’y est jamais affichée. Dans un match, le partage demande deux accords et reste distinct de la continuation. Chacun peut ensuite retirer son accord : les deux photos redeviennent cachées. Si vous remplacez votre photo, les matchs autorisés voient la nouvelle."
+          "title": "Voir les photos, quand vous êtes d’accord",
+          "text": "Votre photo est nécessaire pour accéder aux profils et reste masquée dans la découverte. Dès le match, vous pouvez chacun choisir de la partager. Les deux photos apparaissent après deux accords, indépendamment de la décision de continuer. Si l’un retire son accord, elles sont masquées de nouveau. Une nouvelle photo remplace l’ancienne dans les matchs où le partage est autorisé."
         },
         "messaging": {
           "title": "Écrire et se répondre",
@@ -54,8 +54,8 @@
           "text": "Activez le mode pause depuis votre profil pour ne plus apparaître dans les nouvelles propositions ni découvrir de nouveaux profils. Vos matchs et vos conversations restent accessibles. Vous pouvez reprendre la découverte quand vous le souhaitez."
         },
         "reading": {
-          "title": "Un profil à lire, à votre rythme",
-          "text": "Une fine barre accompagne les trois premières secondes de lecture. Ensuite, un double appui montre votre intérêt ; en bas de la présentation, un geste vers le haut passe au profil suivant. Le bouton Aa ajuste la taille du texte et l’interligne. Un mini-guide présente ces gestes au premier feed."
+          "title": "Lire les profils",
+          "text": "Le bouton Aa règle la taille du texte et l’interligne. Après trois secondes de lecture, vous pouvez aimer d’un double appui ou passer d’un geste vers le haut en bas du texte. Le guide de découverte explique aussi les gestes et les boutons."
         },
         "dailyUse": {
           "title": "Retrouver quelqu’un, reprendre le fil",
@@ -74,11 +74,11 @@
     "security": {
       "eyebrow": "Vos choix et vos données",
       "title": "Sécurité",
-      "intro": "Histae laisse de la place à ce que vous avez à raconter. Son fonctionnement repose aussi sur des choix concrets : ce que vous partagez, qui peut vous contacter et comment gérer vos données.",
+      "intro": "Vous choisissez quand partager vos photos et quelles données vous autorisez dans l’app. Vous pouvez aussi bloquer ou signaler une personne.",
       "blocks": {
         "promise": {
-          "title": "Laisser une chance à la conversation",
-          "text": "Une photo ne raconte pas ce qui vous fait rire, ce qui vous passionne ou la façon dont vous écoutez. Une présentation et quelques messages peuvent déjà en dire un peu plus."
+          "title": "Votre accord compte à chaque étape",
+          "text": "Dans un match, chacun peut choisir de partager sa photo ou de retirer son accord. Continuer à se parler et partager ses photos sont deux décisions séparées."
         },
         "passwordless": {
           "title": "Un accès sans mot de passe",
@@ -99,23 +99,23 @@
       }
     },
     "download": {
-      "eyebrow": "Disponibilité",
-      "title": "Les essais ont commencé sur Android.",
-      "intro": "Histae est en cours de test sur Android, uniquement avec des personnes invitées. Le lancement auprès du grand public n’a pas encore de date annoncée.",
+      "eyebrow": "Accès à l’application",
+      "title": "Histae est en test sur Android",
+      "intro": "Le test est sur invitation. La date de lancement public reste à annoncer.",
       "platformsTitle": "L’accès selon votre téléphone",
       "android": {
         "label": "Android",
         "status": "Essai sur invitation",
-        "text": "L’application est actuellement testée via Google Play. L’accès reste réservé aux personnes invitées, même depuis le lien ci-dessous.",
-        "access": "Ouvrez la fiche avec le compte Google associé à votre invitation. Le lien seul ne donne pas accès au test.",
-        "action": "Ouvrir Google Play · testeurs invités"
+        "text": "Ouvrez Google Play avec le compte Google lié à votre invitation.",
+        "access": "Le lien seul ne donne pas accès au test.",
+        "action": "Ouvrir Google Play"
       },
       "ios": {
         "label": "iPhone",
         "status": "En préparation",
-        "text": "Aucun essai iOS ni lien App Store n’est annoncé pour le moment. Cette page sera mise à jour quand un accès sera ouvert."
+        "text": "La version iPhone est en préparation. Le test iOS et le lien App Store restent à annoncer."
       },
-      "previewTitle": "Un aperçu avant de commencer",
+      "previewTitle": "Explorez les écrans de Histae",
       "footerNote": "Histae est réservé aux personnes de 18 ans et plus. L’inscription prend actuellement en charge les numéros français en +33."
     }
   }
