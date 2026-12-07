@@ -30,12 +30,12 @@
           "text": "A single like doesn’t send a notification. You only match when the other person has chosen you too."
         },
         "conversationWindow": {
-          "title": "The first 24 hours",
-          "text": "Two likes open the chat for 24 hours. Ask something you’re actually curious about, or just say hello."
+          "title": "The first 24 hours start when you match",
+          "text": "You can send messages for free for 24 hours from the moment you match. Those first messages give you a chance to see if you both want to keep talking."
         },
         "continuationWindow": {
-          "title": "The next 24 hours",
-          "text": "Sending pauses and you can still read the chat. Each person has 24 hours to decide. If you both agree before the deadline, the chat reopens. A no or missing mutual agreement ends the match."
+          "title": "Then 24 hours to decide",
+          "text": "Sending pauses and you can still read earlier messages. In the chat, each of you chooses whether to continue or end the match. The chat reopens as soon as both agree and anyone on Free has a credit and room in their weekly limit. A no, or reaching 48 hours after matching without two valid choices, ends the match."
         },
         "photoReveal": {
           "title": "See photos when you both agree",
@@ -46,8 +46,8 @@
           "text": "Messages can contain up to 500 characters. A discreet receipt marks your latest sent message and latest read message. Tap a message to see its date. You can keep writing while a message is being sent."
         },
         "continuationCredits": {
-          "title": "A clear choice and credit cost",
-          "text": "Each Free member receives {freeCredits} credits per week and can continue up to {weeklyMaximum} conversations. A credit is only spent after both people agree. An optional video can add a credit, up to a stock of {advertisingStock} advertising credits. Your credits shows balances and the next renewal; Premium continues without spending credits."
+          "title": "Keep chatting on Free or Premium",
+          "text": "Free includes {freeCredits} free credits a week. Each person on Free uses their own credits and can reopen up to {weeklyMaximum} chats a week. A credit is held when you agree and used when your chat reopens. Premium removes the limit and credit use for the subscriber."
         },
         "pause": {
           "title": "Take a break and keep your conversations",

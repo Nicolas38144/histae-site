@@ -19,7 +19,7 @@
         },
         "chat": {
           "title": "Os apetece hablar",
-          "text": "Dos me gusta abren un chat de 24 horas. Puedes empezar por el detalle que te hizo sonreír."
+          "text": "Si os dais me gusta, tenéis 24 horas para escribiros gratis. Después, cada persona decide si quiere retomar el chat."
         },
         "photos": {
           "title": "¿Te apetece ponerle cara?",
@@ -51,13 +51,13 @@
     "answers": {
       "title": "Antes de probar",
       "timing": {
-        "title": "¿Qué pasa después de las primeras 24 horas?",
-        "text": "Se pausa el envío de mensajes y podéis seguir leyendo el chat. Tenéis otras 24 horas para decidir. Si los dos queréis seguir, el chat se reabre. Un no o el fin del plazo sin dos síes termina el match. Una vez reabierto, se archiva tras 10 días sin mensajes nuevos y se cierra a los 30.",
+        "title": "La decisión después de las primeras 24 horas",
+        "text": "Se pausa el envío de mensajes y podéis seguir leyendo el chat. Tenéis otras 24 horas para decidir. Si los dos estáis de acuerdo, el chat se reabre. Un no o el fin del plazo sin acuerdo termina el match.",
         "link": "Reglas de la conversación"
       },
       "price": {
-        "title": "¿Es gratis?",
-        "text": "Crear un perfil, hacer match y empezar a hablar es gratis. Free incluye {freeCredits} créditos semanales. Cada persona con Free usa un crédito solo si los dos decidís seguir. Premium elimina el límite y la publicidad.",
+        "title": "¿Puedo seguir hablando gratis?",
+        "text": "Sí. Free incluye {freeCredits} créditos a la semana. Si los dos decidís retomar el chat, cada persona con Free usa uno de sus propios créditos, dentro de su límite semanal.",
         "link": "Compara Free y Premium"
       },
       "nearby": {

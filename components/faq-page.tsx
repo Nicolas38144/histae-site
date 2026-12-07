@@ -22,12 +22,16 @@ export async function FaqPage({ locale }: { locale: Locale }) {
       </section>
 
       <section className="shell faq-illustrated" aria-label={messages.faq.title}>
-        <FaqExplorer copy={messages.discovery} entries={faqTopics.map(({ id, category, route }) => ({
-          id, category,
-          ...messages.faq.items[id],
-          answer: id === "pricing" ? t("faq.items.pricing.answer",commercialValues) : messages.faq.items[id].answer,
-          href: localizedHref(locale, route) + (id === "writing" ? "#writing-guide" : id === "inactivity" ? "#credits-title" : ""),
-        }))} />
+        <FaqExplorer copy={messages.discovery} entries={faqTopics.map(topic => {
+          const { id, category, route } = topic;
+          const fragment = "anchor" in topic ? `#${topic.anchor}` : "";
+          return {
+            id, category,
+            ...messages.faq.items[id],
+            answer: t(`faq.items.${id}.answer`, commercialValues),
+            href: `${localizedHref(locale, route)}${fragment}`,
+          };
+        })} />
         <AppScreenshot locale={locale} screen="chat" />
       </section>
 

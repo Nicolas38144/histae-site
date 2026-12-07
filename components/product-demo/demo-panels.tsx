@@ -14,8 +14,15 @@ export function ConversationMessages({ copy }: { copy: Pick<Copy, 'chat' | 'chat
   </ol>;
 }
 
-export function DemoConversation({ copy }: { copy: Pick<Copy, 'chatIntro' | 'chat' | 'chatSpeakers'> }) {
-  return <><p>{copy.chatIntro}</p><ConversationMessages copy={copy} /></>;
+export function DemoConversation({ copy }: { copy: Pick<Copy, 'chatIntro' | 'chat' | 'chatSpeakers' | 'continuationExample'> }) {
+  const { title, agree, decline } = copy.continuationExample;
+  return <>
+    <p>{copy.chatIntro}</p>
+    <ConversationMessages copy={copy} />
+    <h4>{title}</h4>
+    <p>{agree}</p>
+    <p>{decline}</p>
+  </>;
 }
 
 type PhotoProps = {

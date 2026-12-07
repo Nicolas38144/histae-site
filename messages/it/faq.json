@@ -20,18 +20,18 @@
         "linkLabel": "Scopri le funzioni"
       },
       "match": {
-        "question": "Come funziona un match?",
-        "answer": "Dopo due like reciproci potete parlare per 24 ore. L’invio si interrompe poi per altre 24 ore, con la cronologia ancora leggibile. Il pulsante della chat permette di scegliere se continuare e confermare l’eventuale costo. Una notifica può segnalare che l’altra persona vuole continuare; solo i due consensi riaprono la chat. Un rifiuto o la scadenza senza entrambi i consensi termina il match.",
+        "question": "A cosa servono le prime 24 ore?",
+        "answer": "Vi danno il tempo di capire se volete continuare dopo i primi messaggi. Il conto alla rovescia parte al match. Dopo 24 ore l’invio si ferma e la chat resta leggibile. Avete altre 24 ore per scegliere dalla conversazione. Due accordi validi la riaprono. Un no o la scadenza senza quei due accordi chiude il match.",
         "linkLabel": "Comprendi il percorso"
       },
       "photos": {
-        "question": "Quando posso vedere le foto?",
-        "answer": "Serve una foto di profilo per vedere le proposte, dove resta nascosta. Dopo il match ognuno può dare il consenso a condividerla. Se entrambe le foto sono pronte e date il consenso entrambi, si vedono anche nelle prime 24 ore. Chi ritira il consenso nasconde di nuovo entrambe le foto.",
+        "question": "Devo aspettare 24 ore per vedere le foto?",
+        "answer": "Dal match ognuno può scegliere di condividere la propria foto. Se entrambe le foto sono pronte e date tutti e due il consenso, si vedono subito. Condividerle non usa crediti e rimane una scelta distinta dal riprendere la chat. Potete ritirare il consenso per nasconderle di nuovo.",
         "linkLabel": "Come si condividono le foto"
       },
       "pricing": {
-        "question": "Qual è la differenza tra Free e Premium?",
-        "answer": "Creare un profilo, fare match e iniziare a scriversi è gratis. Free include {freeCredits} crediti a settimana e fino a {weeklyMaximum} riprese di conversazioni. Chi usa Free spende un credito solo dopo due sì. Un video disponibile può dare un credito, fino a {advertisingStock} in riserva. Premium elimina il limite e la pubblicità.",
+        "question": "Posso riprendere la chat senza pagare?",
+        "answer": "Sì. Creare un profilo, fare match e inviare i primi messaggi è gratis. Free include {freeCredits} crediti settimanali e consente di riprendere fino a {weeklyMaximum} chat. Se accettate entrambi entro il termine e chi usa Free ha un proprio credito e spazio nel limite settimanale, la chat riparte senza abbonamento.",
         "linkLabel": "Confronta i prezzi"
       },
       "location": {
@@ -90,8 +90,8 @@
         "linkLabel": "Capire le notifiche"
       },
       "renewal": {
-        "question": "Quando tornano i crediti e cosa succede se finiscono?",
-        "answer": "I saldi settimanali ripartono lunedì alle 00:00 UTC. I tuoi crediti mostra la prossima scadenza nell’ora locale. Senza crediti gratuiti, un video può darne uno se i limiti lo consentono. Raggiunto il massimo settimanale, l’app propone gli abbonamenti anziché un video. Se non c’è una pubblicità, lo segnala e non aggiunge crediti.",
+        "question": "E se uno di noi finisce i crediti?",
+        "answer": "Se usi Free e hai finito i crediti o hai raggiunto il limite settimanale, non puoi confermare la scelta. L’altra persona non può coprire la sua parte. Se il limite lo consente, un video disponibile può dare un credito. I crediti gratis si rinnovano il lunedì alle 00:00 UTC. Se si libera un posto nel limite e hai un credito, devi comunque accettare entro il termine del match.",
         "linkLabel": "Capire i crediti"
       },
       "help": {
@@ -108,6 +108,16 @@
         "question": "Cosa succede a una chat inattiva?",
         "answer": "Una chat riaperta con due sì viene archiviata dopo 10 giorni senza nuovi messaggi. A 23 giorni è previsto un avviso. A 30 giorni si chiude l’accesso e il match viene eliminato. Solo un nuovo messaggio fa ripartire il tempo, senza spendere un altro credito. Vale anche per Premium.",
         "linkLabel": "Vedi come riprendere la chat"
+      },
+      "busy": {
+        "question": "E se non ho tempo di rispondere?",
+        "answer": "Se fate match lunedì alle 20, potete scrivervi fino a martedì alle 20. Avete poi fino a mercoledì alle 20 per decidere in chat se volete continuare. Il tempo parte dal match, anche se apri l’app più tardi. La scadenza resta la stessa.",
+        "linkLabel": "Vedi le due fasi"
+      },
+      "creditUse": {
+        "question": "Quando viene usato il mio credito?",
+        "answer": "Con Free, un credito viene riservato quando accetti di continuare. Si usa solo se la chat riparte. Se l’altra persona rifiuta o se il tempo scade senza un accordo reciproco, il credito si sblocca. A chat riaperta, i messaggi successivi non consumano crediti.",
+        "linkLabel": "Come funziona la riserva"
       }
     }
   }

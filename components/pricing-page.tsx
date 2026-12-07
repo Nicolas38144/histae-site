@@ -17,7 +17,7 @@ export async function PricingPage({ locale }: { locale: Locale }) {
       <section className="shell page-intro" aria-labelledby="page-title">
         <p className="eyebrow">{t("pricing.eyebrow")}</p>
         <h1 id="page-title">{t("pricing.title")}</h1>
-        <p>{t("pricing.intro")}</p>
+        <p>{t("pricing.intro", values)}</p>
       </section>
       <section className="shell pricing-page-content" aria-labelledby="plans-title">
         <div className="section-heading pricing-comparison-heading">

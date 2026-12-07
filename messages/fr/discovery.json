@@ -16,6 +16,11 @@
       "Oui. Mais j’ai besoin d’un avis extérieur pour le prochain concert.",
       "Je viens si vous me promettez le deuxième rang."
     ],
+    "continuationExample": {
+      "title": "La suite du match, dans cet exemple",
+      "agree": "Après 24 heures, l’envoi s’arrête. Pendant les 24 heures de décision, vous choisissez de poursuivre et votre crédit est réservé. Camille accepte aussi. Vous êtes tous les deux sur Free, la conversation reprend et chacun utilise un crédit.",
+      "decline": "Si Camille refuse ou si le délai expire sans son accord, le match se termine et votre crédit est libéré."
+    },
     "photoIntro": "Dans un match, vous pouvez partager vos photos dès que vous le souhaitez tous les deux. Essayez avec ces deux accords.",
     "mine": "Je souhaite montrer mes photos",
     "theirs": "Camille donne aussi son accord (simulation)",

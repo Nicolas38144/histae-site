@@ -13,10 +13,13 @@ export type FaqEntry = {
 
 export const faqTopics = [
   { id: 'availability', category: 'start', route: 'download' },
-  { id: 'writing', category: 'start', route: 'feature' },
-  { id: 'photos', category: 'meeting', route: 'feature' },
-  { id: 'match', category: 'meeting', route: 'feature' },
-  { id: 'pricing', category: 'billing', route: 'pricing' },
+  { id: 'writing', category: 'start', route: 'feature', anchor: 'writing-guide' },
+  { id: 'photos', category: 'meeting', route: 'feature', anchor: 'story-conversationWindow' },
+  { id: 'match', category: 'meeting', route: 'feature', anchor: 'story-conversationWindow' },
+  { id: 'busy', category: 'meeting', route: 'feature', anchor: 'story-conversationWindow' },
+  { id: 'pricing', category: 'billing', route: 'pricing', anchor: 'plans-title' },
+  { id: 'creditUse', category: 'billing', route: 'pricing', anchor: 'credits-title' },
+  { id: 'renewal', category: 'billing', route: 'pricing', anchor: 'credits-title' },
   { id: 'account', category: 'start', route: 'security' },
   { id: 'help', category: 'start', route: 'download' },
   { id: 'discovery', category: 'meeting', route: 'feature' },
@@ -24,11 +27,10 @@ export const faqTopics = [
   { id: 'emptyFeed', category: 'meeting', route: 'feature' },
   { id: 'ranking', category: 'meeting', route: 'feature' },
   { id: 'pause', category: 'meeting', route: 'feature' },
-  { id: 'inactivity', category: 'meeting', route: 'pricing' },
+  { id: 'inactivity', category: 'meeting', route: 'pricing', anchor: 'credits-title' },
   { id: 'drafts', category: 'meeting', route: 'feature' },
   { id: 'conversations', category: 'meeting', route: 'feature' },
   { id: 'notifications', category: 'privacy', route: 'feature' },
-  { id: 'renewal', category: 'billing', route: 'pricing' },
   { id: 'sourceCode', category: 'privacy', route: 'security' },
   { id: 'location', category: 'privacy', route: 'security' },
   { id: 'moderation', category: 'privacy', route: 'security' },
@@ -37,6 +39,7 @@ export const faqTopics = [
   id: keyof AppMessages['faq']['items'];
   category: FaqEntry['category'];
   route: SiteRouteId;
+  anchor?: string;
 }[];
 
 function normalize(value: string) {

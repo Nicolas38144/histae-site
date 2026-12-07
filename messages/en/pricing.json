@@ -2,7 +2,7 @@
   "pricing": {
     "eyebrow": "Histae Free and Premium",
     "title": "Get started for free",
-    "intro": "Create a profile, match and send your first messages with Free. Premium removes the continuation quota and ads.",
+    "intro": "Make a profile, match and send your first messages for free. Free includes {freeCredits} credits a week to reopen chats. Premium is a subscription that removes the limit on reopening chats and removes ads.",
     "comparisonTitle": "Compare plans",
     "comparisonIntro": "Monthly and annual Premium include the same benefits.",
     "notice": "Premium is paid from the start of your subscription. The payment amount and date are shown before confirmation.",
@@ -40,27 +40,27 @@
     },
     "howItWorks": {
       "eyebrow": "The same approach on every plan",
-      "title": "What does extending a conversation mean?",
-      "intro": "A credit lets you continue a match beyond the first 24 hours. You do not need one to make a match or start chatting.",
+      "title": "When do credits come into play?",
+      "intro": "On Free, one credit lets you reopen a chat. Later messages in that chat are included.",
       "steps": {
         "meet": {
-          "title": "Match, then chat for 24 hours",
-          "text": "After two mutual likes, the conversation opens for 24 hours. You can get to know each other on Free or Premium."
+          "title": "Chat and share photos without credits",
+          "text": "The first 24 hours of messaging start when you match. You can also share photos as soon as you match if you both agree."
         },
         "choose": {
-          "title": "24 hours to choose together",
-          "text": "Sending pauses, but history remains readable. Each person chooses whether to continue; a notification can let you know the other person wants to. A decline or no mutual agreement by the deadline ends the match."
+          "title": "Hold a credit",
+          "text": "During the 24-hour decision window, one credit is held when you confirm your choice on Free."
         },
         "continue": {
-          "title": "Two agreements to keep going",
-          "text": "The conversation reopens when you both agree. Each Free participant then uses one credit; a Premium participant uses none. Revealing photos remains a separate mutual decision."
+          "title": "Use it when the chat reopens",
+          "text": "Two valid choices reopen the chat. Each person on Free then uses one credit. If the match ends before the chat reopens, the credit is released."
         }
       }
     },
     "credits": {
       "eyebrow": "Understanding Free",
       "title": "What’s a credit for?",
-      "intro": "One credit extends one conversation. Each person uses their own balance: one person’s subscription does not replace the other’s credit.",
+      "intro": "Each person on Free uses their own credit. You can use the included credits to reopen chats without subscribing.",
       "items": {
         "weekly": {
           "title": "{freeCredits} free credits each week",
@@ -76,14 +76,14 @@
         },
         "reservation": {
           "title": "A credit spent only when you both continue",
-          "text": "Your credit is reserved when you choose to continue. It is only spent after both people agree. If the other person declines or the time runs out, the reservation is released. A free-credit reservation may remain linked to the week you agreed, even if the conversation is confirmed after Monday."
+          "text": "A credit you’ve already used stays spent if you end the chat after it reopens. A free credit held before Monday still counts against its original week. If the chat reopens after Monday, it counts towards the new week’s limit."
         },
         "inactivity": {
           "title": "What happens to inactive conversations?",
           "text": "A confirmed chat is archived after 10 days without a new message. A warning is scheduled after 23 days. Access ends after 30 days and the match and its messages are deleted. Only a new message resets the clock, with no extra credit. The same rule applies to Free and Premium."
         }
       },
-      "mutualNote": "Premium never grants access to a conversation or photos without the other person’s agreement."
+      "mutualNote": "You can reopen a chat without a subscription if each person on Free has a credit and room in their weekly limit."
     },
     "questionsTitle": "Before choosing Premium",
     "questions": {
@@ -102,6 +102,10 @@
       "mixed": {
         "title": "What if only one person has Premium?",
         "text": "You must still both agree to continue. The Premium participant uses no credits; the Free participant uses their own and remains limited to {weeklyMaximum} extended conversations each week."
+      },
+      "expiry": {
+        "title": "What happens when Premium access ends?",
+        "text": "Chats you’ve already reopened stay accessible under the usual inactivity rules. Any new continuations follow the Free rules. If a choice you made without a credit is still pending, you’ll need to confirm again with a credit, room in your weekly limit and time left on the match."
       }
     },
     "faqCta": "All frequently asked questions",

@@ -30,12 +30,12 @@
           "text": "Personne n’est averti d’un like isolé. La rencontre ne commence que lorsque l’autre personne vous a aussi choisi."
         },
         "conversationWindow": {
-          "title": "Les 24 premières heures",
-          "text": "Deux likes ouvrent la messagerie pour 24 heures. Essayez une question qui vous intéresse vraiment, ou dites simplement bonjour."
+          "title": "Les 24 premières heures commencent au match",
+          "text": "Dès le match, vous avez 24 heures pour vous écrire gratuitement. Cette première discussion peut vous aider à décider si vous avez tous les deux envie de poursuivre."
         },
         "continuationWindow": {
-          "title": "Les 24 heures suivantes",
-          "text": "L’envoi est mis en pause et l’historique reste lisible. Chacun a 24 heures pour décider. La conversation reprend avec deux accords avant la fin du délai. Un refus ou l’absence de deux accords termine le match."
+          "title": "Puis 24 heures pour choisir la suite",
+          "text": "L’envoi est suspendu et les messages déjà échangés restent lisibles. Dans la conversation, chacun choisit de poursuivre ou de mettre fin au match. La discussion reprend dès que vous avez tous les deux accepté et que chaque personne sur Free dispose de son crédit et de la place dans son quota. Un refus ou l’absence de deux accords valides à 48 heures du match termine la rencontre."
         },
         "photoReveal": {
           "title": "Voir les photos, quand vous êtes d’accord",
@@ -46,8 +46,8 @@
           "text": "Les messages peuvent contenir jusqu’à 500 caractères. Un repère discret indique le dernier message envoyé et le dernier message lu. Touchez un message pour voir sa date. Vous pouvez continuer à écrire pendant qu’un envoi est en cours."
         },
         "continuationCredits": {
-          "title": "Continuer avec un choix et un coût explicites",
-          "text": "Chaque personne Free reçoit {freeCredits} crédits par semaine et peut prolonger au plus {weeklyMaximum} conversations. Un crédit n’est consommé qu’après les deux accords. Une vidéo facultative peut ajouter un crédit, dans la limite de {advertisingStock} crédits publicitaires en stock. L’écran Vos crédits affiche les soldes et le prochain renouvellement ; Premium permet de continuer sans débit de crédit."
+          "title": "Poursuivre avec Free ou Premium",
+          "text": "Free inclut {freeCredits} crédits gratuits par semaine. Chaque personne sur Free utilise ses propres crédits et peut reprendre jusqu’à {weeklyMaximum} conversations par semaine. Le crédit est réservé à votre accord et utilisé à la reprise. Premium retire le quota et le crédit pour la personne abonnée."
         },
         "pause": {
           "title": "Faire une pause, garder ses échanges",

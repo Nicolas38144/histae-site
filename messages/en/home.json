@@ -19,7 +19,7 @@
         },
         "chat": {
           "title": "You both want to chat",
-          "text": "If you both like each other, you have 24 hours to chat. Start with the detail that made you smile."
+          "text": "A mutual like opens 24 hours of free messaging. Then you each choose whether to pick up the chat."
         },
         "photos": {
           "title": "Curious what they look like?",
@@ -51,13 +51,13 @@
     "answers": {
       "title": "Before you try it",
       "timing": {
-        "title": "What happens after the first 24 hours?",
-        "text": "Sending messages pauses, and you can still read the chat. You get another 24 hours to decide. If you both agree, the chat reopens. A no, or running out of time without two yeses, ends the match. Once reopened, the chat is archived after 10 days without a new message and closes after 30.",
+        "title": "Deciding what happens after 24 hours",
+        "text": "Sending pauses and you can still read the chat. You get another 24 hours to decide. If you both agree, the chat reopens. A no, or reaching the deadline without mutual agreement, ends the match.",
         "link": "Conversation rules"
       },
       "price": {
-        "title": "Is it free?",
-        "text": "It’s free to make a profile, match and start chatting. Free includes {freeCredits} credits a week. Each person on Free uses one credit only if you both agree to keep chatting. Premium removes the quota and ads.",
+        "title": "Can I keep chatting for free?",
+        "text": "Yes. Free includes {freeCredits} credits a week. If you both agree to reopen the chat, each person on Free uses one of their own credits, within their weekly limit.",
         "link": "Compare Free and Premium"
       },
       "nearby": {

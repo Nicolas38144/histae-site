@@ -16,6 +16,11 @@
       "Definitely. But I need a second opinion for the next gig.",
       "I’m in if you promise me the second row."
     ],
+    "continuationExample": {
+      "title": "What happens next in this example",
+      "agree": "After 24 hours, sending pauses. In the 24-hour decision window, you choose to continue and one of your credits is held. Camille agrees too. You’re both on Free, so the chat reopens and you use one credit each.",
+      "decline": "If Camille says no or the deadline passes without her agreement, the match ends and your credit is released."
+    },
     "photoIntro": "Once you match, photos can be shared as soon as both people agree. Try selecting both choices below.",
     "mine": "I want to share my photos",
     "theirs": "Camille also agrees (simulation)",

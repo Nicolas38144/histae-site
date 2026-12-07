@@ -16,6 +16,11 @@
       "Sí. Pero para el próximo concierto necesito una segunda opinión.",
       "Me apunto si me prometes la segunda fila."
     ],
+    "continuationExample": {
+      "title": "Así sigue este match de ejemplo",
+      "agree": "Después de 24 horas, se pausa el envío. Durante las 24 horas de decisión, eliges seguir y se reserva uno de tus créditos. Camille también acepta. Los dos usáis Free, así que se reabre el chat y cada uno usa un crédito.",
+      "decline": "Si Camille dice que no o el plazo termina sin su acuerdo, el match termina y se libera tu crédito."
+    },
     "photoIntro": "Tras hacer match, las fotos se pueden compartir en cuanto ambos dais vuestro permiso. Prueba las dos opciones.",
     "mine": "Quiero compartir mis fotos",
     "theirs": "Camille también acepta (simulación)",

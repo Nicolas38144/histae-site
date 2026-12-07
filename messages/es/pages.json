@@ -30,12 +30,12 @@
           "text": "Un like aislado no envía una notificación. Solo hay match cuando la otra persona también te ha elegido."
         },
         "conversationWindow": {
-          "title": "Las primeras 24 horas",
-          "text": "Dos me gusta abren un chat de 24 horas. Pregunta por algo que de verdad te dé curiosidad o di hola."
+          "title": "Las primeras 24 horas empiezan con el match",
+          "text": "Desde el match tenéis 24 horas para escribiros gratis. Esos primeros mensajes os dan la oportunidad de ver si a los dos os apetece seguir hablando."
         },
         "continuationWindow": {
-          "title": "Las 24 horas siguientes",
-          "text": "Se pausa el envío de mensajes y podéis seguir leyendo el chat. Cada persona tiene 24 horas para decidir. Con dos síes antes del plazo, el chat se reabre. Un no o la falta de acuerdo termina el match."
+          "title": "Después, 24 horas para decidir",
+          "text": "Se pausa el envío y los mensajes anteriores siguen disponibles. En el chat, cada persona elige seguir o terminar el match. El chat se reabre en cuanto los dos aceptáis y cada persona con Free cuenta con un crédito y margen en su límite semanal. Un no o llegar a las 48 horas del match sin dos acuerdos válidos termina el match."
         },
         "photoReveal": {
           "title": "Las fotos, cuando ambos queráis",
@@ -46,8 +46,8 @@
           "text": "Los mensajes pueden tener hasta 500 caracteres. Un indicador discreto marca el último mensaje enviado y el último leído. Toca un mensaje para ver su fecha. Puedes seguir escribiendo mientras se envía otro mensaje."
         },
         "continuationCredits": {
-          "title": "Una decisión y un coste claros",
-          "text": "Cada persona Free recibe {freeCredits} créditos por semana y puede prolongar hasta {weeklyMaximum} conversaciones. El crédito solo se consume tras los dos acuerdos. Un vídeo opcional puede añadir un crédito, hasta {advertisingStock} créditos publicitarios en reserva. Tus créditos muestra los saldos y la próxima renovación; Premium permite continuar sin consumir créditos."
+          "title": "Seguir hablando con Free o Premium",
+          "text": "Free incluye {freeCredits} créditos gratis a la semana. Cada persona con Free usa su propio saldo y puede retomar hasta {weeklyMaximum} chats a la semana. El crédito se reserva al aceptar y se usa cuando se reabre el chat. Premium elimina el límite y el uso de créditos para quien se suscribe."
         },
         "pause": {
           "title": "Tómate un descanso y conserva tus conversaciones",

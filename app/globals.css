@@ -486,7 +486,7 @@ h1, h2, h3 { text-wrap: balance; }
 .home-page .closing-section { padding-block: clamp(2.25rem, 5vw, 4rem) clamp(4rem, 8vw, 7rem); }
 .home-page .closing-section .hero-actions { flex-direction: row; justify-content: center; gap: .55rem 1.35rem; }
 .home-page .closing-section .text-link { min-height: 44px; }
-#story-conversationWindow, #credits-title { scroll-margin-top: calc(var(--site-header-height) + 1.5rem); }
+#story-conversationWindow, #credits-title, #plans-title { scroll-margin-top: calc(var(--site-header-height) + 1.5rem); }
 .pricing-source { min-height: 3em; max-width: 50rem; margin-top: 1.5rem; color: var(--muted); font-size: .9rem; }
 .plan-price { min-height: 4.5rem; }
 .plan-price strong { overflow-wrap: anywhere; }
@@ -511,11 +511,13 @@ h1, h2, h3 { text-wrap: balance; }
 .product-demo { max-width:56rem; }
 .demo-notice { color:var(--muted); font-size:.9rem; margin-block:1rem; }
 .choice-row { display:flex; flex-wrap:wrap; gap:.65rem; margin-block:1.5rem; }
+.product-demo .choice-row { scroll-margin-block-start: calc(var(--site-header-height) + .75rem); }
 .choice-row button { cursor:pointer; font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:99px; padding:.75rem 1.2rem; min-height:44px; }
 .choice-row button[aria-pressed="true"] { background:linear-gradient(100deg,#f2a48c,#d8b3f7); color:#0d1421; border-color:transparent; }
 .demo-panel,.provider-help { border:1px solid var(--line); border-radius:24px; padding:clamp(1.25rem,4vw,2.5rem); background:linear-gradient(135deg,#24243d,#171f30); }
 .demo-panel h3,.subscription-help h2,.writing-guide h2 { font-family:Georgia,serif; font-size:clamp(1.7rem,3vw,2.6rem); font-weight:400; }
 .demo-panel h3 { scroll-margin-top: calc(var(--site-header-height) + 1.5rem); }
+.demo-panel h4 { margin: 1.4rem 0 0; font-size: 1.05rem; }
 .demo-panel p,.writing-guide p,.subscription-help p { line-height:1.8; max-width:65ch; margin-block:1rem; }
 .demo-name { font-weight:700; color:var(--lavender); }
 .demo-chat { display:grid; gap:.75rem; margin-block:1.5rem; padding:0; list-style:none; }

@@ -20,18 +20,18 @@
         "linkLabel": "Explore the features"
       },
       "match": {
-        "question": "How does a match work?",
-        "answer": "After mutual likes, you can talk for 24 hours. Sending then pauses for another 24 hours, while history remains readable. The chat button lets you choose to continue and confirm any cost. A notification can tell you the other person would like to continue; only both agreements reopen the conversation. A decline or the deadline passing without both agreements ends the match.",
+        "question": "What are the first 24 hours for?",
+        "answer": "They give you a chance to see if you both want to keep talking after your first messages. The clock starts when you match. After 24 hours of messaging, sending pauses and you can still read the chat. You have 24 more hours to make your choice in the chat. Two valid choices reopen it. A no or the deadline passing without both choices ends the match.",
         "linkLabel": "Understand the journey"
       },
       "photos": {
-        "question": "When can I see the photos?",
-        "answer": "You need a profile photo to browse, where it stays hidden. Once you match, each person can agree to share their photo. If both photos are ready and you both agree, they appear during the first 24 hours too. Either person can withdraw consent and hide both photos again.",
+        "question": "Do I have to wait 24 hours to see photos?",
+        "answer": "You can each choose to share your photo as soon as you match. If both photos are ready and you both agree, they appear straight away. Sharing uses no credit and is separate from reopening a chat. Either of you can withdraw consent to hide both photos again.",
         "linkLabel": "How photo sharing works"
       },
       "pricing": {
-        "question": "What is the difference between Free and Premium?",
-        "answer": "It’s free to create a profile, match and start chatting. Free includes {freeCredits} credits a week and up to {weeklyMaximum} continuations. Each person on Free uses a credit only after both people agree. A video can earn a credit when available, with up to {advertisingStock} held at once. Premium removes the quota and ads.",
+        "question": "Can I reopen a chat without paying?",
+        "answer": "Yes. Making a profile, matching and sending the first messages are free. Free includes {freeCredits} credits a week and allows up to {weeklyMaximum} chats to be reopened. If you both agree in time and each person on Free has their own credit and room in their weekly limit, the chat reopens without a subscription.",
         "linkLabel": "Compare pricing"
       },
       "location": {
@@ -90,8 +90,8 @@
         "linkLabel": "Learn about alerts"
       },
       "renewal": {
-        "question": "When do credits renew, and what if I run out?",
-        "answer": "Weekly balances reset on Monday at 00:00 UTC. Your credits shows the next deadline in local time. Without free credits, a video can add one when limits allow. After the weekly continuation cap is reached, the app suggests subscriptions instead of a video. If no ad is available, it tells you; no credit is added.",
+        "question": "What if one of us runs out of credits?",
+        "answer": "Someone on Free who has no credits or has reached the weekly limit can’t confirm their choice. The other person can’t cover their share. If there’s room in the weekly limit, an available video can earn a credit. Free credits renew on Mondays at 00:00 UTC. If a credit and room become available, you still need to agree before the match deadline.",
         "linkLabel": "Understand credits"
       },
       "help": {
@@ -108,6 +108,16 @@
         "question": "What happens to an inactive chat?",
         "answer": "A chat that reopened by mutual agreement is archived after 10 days without a new message. A warning is scheduled after 23 days. Access ends after 30 days and the match is deleted. Only a new message resets the clock, with no extra credit. The rule also applies to Premium.",
         "linkLabel": "See the rules for continuing"
+      },
+      "busy": {
+        "question": "What if I’m too busy to reply?",
+        "answer": "If you match on Monday at 8 pm, you can message until Tuesday at 8 pm. You then have until Wednesday at 8 pm to choose to continue in the chat. The clock starts at the match, even if you open the app later. The deadline can’t be moved.",
+        "linkLabel": "See both stages"
+      },
+      "creditUse": {
+        "question": "When is my credit used?",
+        "answer": "If you’re on Free, a credit is held when you agree to continue. It’s used only if the chat reopens. If the other person says no or the deadline passes without mutual agreement, the credit is released. Once the chat has reopened, later messages use no credits.",
+        "linkLabel": "How credits are held"
       }
     }
   }

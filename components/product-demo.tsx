@@ -6,23 +6,25 @@ import { DemoProfile, DemoConversation, DemoPhotos } from './product-demo/demo-p
 import { demoSteps, useProductDemo } from './product-demo/use-product-demo';
 
 type Copy = Pick<AppMessages['discovery'],
-  'title' | 'intro' | 'fiction' | 'steps' | 'name' | 'bio' | 'chatIntro' | 'chat' | 'chatSpeakers' |
+  'title' | 'intro' | 'fiction' | 'steps' | 'name' | 'bio' | 'chatIntro' | 'chat' | 'chatSpeakers' | 'continuationExample' |
   'photoIntro' | 'mine' | 'theirs' | 'revealed' | 'waiting' | 'portrait' | 'next' | 'restart'>;
 
 export function ProductDemo({ copy }: { copy: Copy }) {
   const journey = useProductDemo();
   const heading = useRef<HTMLHeadingElement>(null);
+  const choices = useRef<HTMLDivElement>(null);
   const focusOnAdvance = useRef(false);
   useEffect(() => {
     if (!focusOnAdvance.current) return;
     focusOnAdvance.current = false;
-    heading.current?.focus();
+    heading.current?.focus({ preventScroll: true });
+    choices.current?.scrollIntoView({ block: 'start' });
   }, [journey.step]);
   return (
     <section className="shell product-demo" id="demo" aria-labelledby="demo-title">
       <div className="section-heading"><h2 id="demo-title">{copy.title}</h2><p>{copy.intro}</p></div>
       <p className="demo-notice">{copy.fiction}</p>
-      <div className="choice-row" role="group" aria-label={copy.title}>
+      <div ref={choices} className="choice-row" role="group" aria-label={copy.title}>
         {demoSteps.map((step, index) => (
           <button key={step} type="button" aria-pressed={journey.step === step} aria-controls="demo-panel" onClick={() => journey.setStep(step)}>
             {copy.steps[index]}

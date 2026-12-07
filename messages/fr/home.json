@@ -19,7 +19,7 @@
         },
         "chat": {
           "title": "Vous avez envie de vous parler",
-          "text": "Deux likes ouvrent 24 heures de conversation. Vous pouvez commencer par le détail qui vous a fait sourire."
+          "text": "Deux likes réciproques ouvrent 24 heures pour s’écrire gratuitement. Ensuite, chacun choisit s’il souhaite reprendre."
         },
         "photos": {
           "title": "Envie de mettre un visage sur ces mots ?",
@@ -51,13 +51,13 @@
     "answers": {
       "title": "Avant d’essayer",
       "timing": {
-        "title": "Et après les 24 premières heures ?",
-        "text": "L’envoi est mis en pause et l’historique reste lisible. Vous avez encore 24 heures pour décider. La discussion reprend avec deux accords. Un refus ou le délai écoulé sans deux accords termine le match. Après reprise, la conversation est archivée après 10 jours sans nouveau message et se ferme après 30 jours.",
+        "title": "La décision après les premières 24 heures",
+        "text": "L’envoi est mis en pause et l’historique reste lisible. Vous avez 24 heures de plus pour décider. La discussion reprend avec vos deux accords. Un refus ou l’échéance sans accord mutuel termine le match.",
         "link": "Les règles de la conversation"
       },
       "price": {
-        "title": "Est-ce gratuit ?",
-        "text": "Créer un profil, faire un match et commencer à discuter est gratuit. Free inclut {freeCredits} crédits par semaine. Un crédit par personne Free est utilisé seulement si vous acceptez tous les deux de continuer. Premium retire le quota et la publicité.",
+        "title": "Puis-je continuer gratuitement ?",
+        "text": "Oui. Free inclut {freeCredits} crédits par semaine. Si chacun souhaite reprendre, chaque personne sur Free utilise un crédit de son propre solde, dans la limite de son quota hebdomadaire.",
         "link": "Comparer Free et Premium"
       },
       "nearby": {

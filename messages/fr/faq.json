@@ -20,18 +20,18 @@
         "linkLabel": "Découvrir les fonctionnalités"
       },
       "match": {
-        "question": "Comment fonctionne un match ?",
-        "answer": "Après deux likes réciproques, vous échangez pendant 24 heures. L’envoi est ensuite suspendu pendant 24 heures, avec un historique toujours lisible. Le bouton de la conversation permet alors de choisir la suite et de confirmer le coût éventuel. Une notification peut signaler que l’autre personne souhaite continuer ; seuls vos deux accords rouvrent la discussion. Un refus ou le délai écoulé sans deux accords termine le match.",
+        "question": "À quoi servent les premières 24 heures ?",
+        "answer": "À voir si vous avez envie de poursuivre après vos premiers échanges. Le délai démarre au match. Après 24 heures de messages, l’envoi est suspendu et l’historique reste lisible. Vous avez encore 24 heures pour choisir dans la conversation. Deux accords valides la rouvrent. Un refus ou l’échéance sans ces deux accords termine le match.",
         "linkLabel": "Comprendre le parcours"
       },
       "photos": {
-        "question": "Quand peut-on voir les photos ?",
-        "answer": "La photo de profil est obligatoire pour accéder aux propositions et y reste cachée. Dès le match, chacun peut donner son accord pour partager sa photo. Si les deux photos sont prêtes et que vous êtes d’accord tous les deux, elles s’affichent sans attendre la fin des 24 heures. Chacun peut retirer son accord pour masquer de nouveau les deux photos.",
+        "question": "Dois-je attendre 24 heures pour voir les photos ?",
+        "answer": "Dès le match, chacun peut choisir de partager sa photo. Si les deux photos sont prêtes et si vous êtes tous les deux d’accord, elles s’affichent sans attendre. Le partage ne prend aucun crédit et reste indépendant de la décision de reprendre. Vous pouvez retirer votre accord pour masquer de nouveau les deux photos.",
         "linkLabel": "Le partage des photos"
       },
       "pricing": {
-        "question": "Quelle différence entre Free et Premium ?",
-        "answer": "Créer un profil, faire un match et commencer à discuter est gratuit. Free inclut {freeCredits} crédits par semaine et jusqu’à {weeklyMaximum} continuations. Chaque personne Free utilise un crédit seulement après deux accords. Une vidéo peut rapporter un crédit si elle est disponible, dans la limite de {advertisingStock} en stock. Premium enlève le quota et la publicité.",
+        "question": "Puis-je reprendre une conversation sans payer ?",
+        "answer": "Oui. Créer un profil, matcher et envoyer les premiers messages est gratuit. Free inclut {freeCredits} crédits par semaine et permet jusqu’à {weeklyMaximum} reprises. Si chacun accepte dans le délai et que chaque personne sur Free a son propre crédit disponible et de la place dans son quota, la discussion reprend sans abonnement.",
         "linkLabel": "Comparer les tarifs"
       },
       "location": {
@@ -90,8 +90,8 @@
         "linkLabel": "Comprendre les alertes"
       },
       "renewal": {
-        "question": "Quand mes crédits reviennent-ils ? Et si je n’en ai plus ?",
-        "answer": "Les soldes hebdomadaires repartent le lundi à 00:00 UTC ; Vos crédits indique la prochaine échéance dans votre heure locale. Sans crédit gratuit, une vidéo peut fournir un crédit si les limites le permettent. Quand le quota hebdomadaire est atteint, l’app propose les abonnements plutôt qu’une vidéo. Une absence de publicité est signalée ; elle n’ajoute aucun crédit.",
+        "question": "Que faire si l’un de nous n’a plus de crédits ?",
+        "answer": "Une personne sur Free sans crédit ou dont le quota est atteint ne peut pas valider son accord. L’autre ne peut pas couvrir sa part. Si le quota le permet, une vidéo disponible peut donner un crédit. Les crédits gratuits sont renouvelés le lundi à 00:00 UTC. Si la situation est débloquée, il faut encore accepter dans le délai du match.",
         "linkLabel": "Comprendre les crédits"
       },
       "help": {
@@ -108,6 +108,16 @@
         "question": "Que devient une conversation inactive ?",
         "answer": "Une conversation reprise après deux accords est archivée après 10 jours sans nouveau message. Un avertissement est prévu à 23 jours, puis l’accès se ferme à 30 jours et le match est supprimé. Seul un nouveau message relance le délai, sans crédit supplémentaire. La règle vaut aussi avec Premium.",
         "linkLabel": "Voir les règles de reprise"
+      },
+      "busy": {
+        "question": "Et si je n’ai pas le temps de répondre ?",
+        "answer": "Si vous matchez un lundi à 20 h, vous pouvez envoyer des messages jusqu’au mardi à 20 h. Vous avez ensuite jusqu’au mercredi à 20 h pour choisir de poursuivre depuis la conversation. Le délai part du match, même si vous ouvrez l’app plus tard. Il n’est pas reportable.",
+        "linkLabel": "Voir les deux étapes"
+      },
+      "creditUse": {
+        "question": "Quand mon crédit est-il utilisé ?",
+        "answer": "Si vous êtes sur Free, il est réservé quand vous acceptez de poursuivre, puis utilisé uniquement si la discussion reprend. Si l’autre personne refuse ou si le délai expire sans accord mutuel, le crédit est libéré. Une fois la discussion rouverte, les messages suivants ne consomment pas de crédit.",
+        "linkLabel": "Comprendre la réservation"
       }
     }
   }

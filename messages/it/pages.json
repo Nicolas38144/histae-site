@@ -30,12 +30,12 @@
           "text": "Un singolo like non manda notifiche. Il match nasce solo quando anche l’altra persona ti ha scelto."
         },
         "conversationWindow": {
-          "title": "Le prime 24 ore",
-          "text": "Due like reciproci aprono una chat di 24 ore. Chiedi qualcosa che ti incuriosisce davvero o comincia con un ciao."
+          "title": "Le prime 24 ore partono dal match",
+          "text": "Dal momento del match avete 24 ore per scrivervi gratis. I primi messaggi vi aiutano a capire se avete voglia di continuare entrambi."
         },
         "continuationWindow": {
-          "title": "Le 24 ore successive",
-          "text": "L’invio si ferma e la chat resta leggibile. Ognuno ha 24 ore per decidere. Con due sì entro il termine la chat si riapre. Un no o la mancanza di due sì chiude il match."
+          "title": "Poi 24 ore per decidere",
+          "text": "L’invio si ferma e potete ancora leggere i messaggi precedenti. Nella chat, ognuno sceglie se continuare o chiudere il match. La chat riparte appena accettate entrambi e chi usa Free ha un credito e può riprendere un’altra chat entro il limite settimanale. Un no o la scadenza a 48 ore dal match senza due accordi validi chiude il match."
         },
         "photoReveal": {
           "title": "Le foto, quando lo volete entrambi",
@@ -46,8 +46,8 @@
           "text": "I messaggi possono contenere fino a 500 caratteri. Un indicatore discreto segnala l’ultimo messaggio inviato e l’ultimo letto. Tocca un messaggio per vederne la data. Puoi continuare a scrivere mentre un messaggio viene inviato."
         },
         "continuationCredits": {
-          "title": "Una scelta e un costo espliciti",
-          "text": "Ogni persona Free riceve {freeCredits} crediti a settimana e può prolungare fino a {weeklyMaximum} conversazioni. Il credito viene consumato solo dopo i due consensi. Un video facoltativo può aggiungere un credito, fino a {advertisingStock} crediti pubblicitari disponibili. I tuoi crediti mostra i saldi e il prossimo rinnovo; Premium continua senza consumare crediti."
+          "title": "Riprendere una chat con Free o Premium",
+          "text": "Free include {freeCredits} crediti gratuiti a settimana. Chi usa Free spende i propri crediti e può riprendere fino a {weeklyMaximum} chat a settimana. Un credito viene riservato al tuo sì e usato quando la chat riparte. Premium toglie il limite e l’uso dei crediti a chi si abbona."
         },
         "pause": {
           "title": "Prenditi una pausa e conserva le conversazioni",

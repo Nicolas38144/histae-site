@@ -24,8 +24,8 @@ export async function FeaturePage({ locale }: { locale: Locale }) {
         supporting={{ reading: blocks.reading, preferences: blocks.preferences }}
         more={{ discovery: blocks.discovery, location: blocks.location, stableDecisions: blocks.stableDecisions, pause: blocks.pause }} />
       <AppStory locale={locale} screen="chat" id="conversationWindow" main={blocks.conversationWindow}
-        supporting={{ reciprocity: blocks.reciprocity, photoReveal: blocks.photoReveal }}
-        more={{ continuationWindow: blocks.continuationWindow, messaging: blocks.messaging, notifications: blocks.notifications }} reverse />
+        supporting={{ continuationWindow: blocks.continuationWindow, photoReveal: blocks.photoReveal }}
+        more={{ reciprocity: blocks.reciprocity, messaging: blocks.messaging, notifications: blocks.notifications }} reverse />
       <ProfileWritingGuide copy={messages.discovery} />
       <section className="shell editorial-pair">
         <StoryPassage block={blocks.dailyUse} />

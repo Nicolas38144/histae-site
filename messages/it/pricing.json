@@ -2,7 +2,7 @@
   "pricing": {
     "eyebrow": "Histae Free e Premium",
     "title": "Inizia gratis",
-    "intro": "Crea un profilo, fai match e manda i primi messaggi con Free. Premium elimina il limite per riprendere le conversazioni e la pubblicità.",
+    "intro": "Crea un profilo, fai match e manda i primi messaggi gratis. Free include {freeCredits} crediti a settimana per riprendere le chat. Premium è un abbonamento che toglie il limite alle riprese e la pubblicità.",
     "comparisonTitle": "Confronta i piani",
     "comparisonIntro": "Premium mensile e annuale offrono gli stessi vantaggi.",
     "notice": "Premium è a pagamento dall’inizio dell’abbonamento. Importo e data del pagamento sono mostrati prima della conferma.",
@@ -40,27 +40,27 @@
     },
     "howItWorks": {
       "eyebrow": "Lo stesso principio per tutti i piani",
-      "title": "Cosa significa prolungare una conversazione?",
-      "intro": "Un credito permette di continuare un match oltre le prime 24 ore. Non serve per creare un match o iniziare a parlare.",
+      "title": "Quando si usa un credito?",
+      "intro": "Con Free, un credito serve per riaprire una chat. I messaggi successivi di quella chat sono inclusi.",
       "steps": {
         "meet": {
-          "title": "Un match, poi 24 ore per parlare",
-          "text": "Dopo due like reciproci, la conversazione si apre per 24 ore. Potete conoscervi sia con Free sia con Premium."
+          "title": "Scrivetevi e condividete foto senza crediti",
+          "text": "Le prime 24 ore per scrivervi partono dal match. Potete anche condividere le foto dal match, se volete entrambi."
         },
         "choose": {
-          "title": "24 ore per scegliere insieme",
-          "text": "L’invio si interrompe, ma la cronologia resta leggibile. Ognuno sceglie se continuare; una notifica può segnalare il desiderio dell’altra persona. Un rifiuto o la mancanza di due consensi entro il termine conclude il match."
+          "title": "Riserva il credito",
+          "text": "Nelle 24 ore di decisione, quando confermi la scelta con Free viene riservato un credito."
         },
         "continue": {
-          "title": "Due consensi per riprendere",
-          "text": "La conversazione riprende quando entrambi accettate. Ogni persona Free usa allora un credito; una persona Premium non ne consuma. Rivelare le foto resta una decisione reciproca separata."
+          "title": "Usalo quando la chat riparte",
+          "text": "Due accordi validi riaprono la chat. A quel punto chi usa Free spende un credito. Se il match finisce prima della riapertura, il credito riservato si sblocca."
         }
       }
     },
     "credits": {
       "eyebrow": "Capire Free",
       "title": "A cosa serve un credito?",
-      "intro": "Un credito prolunga una conversazione. Ogni persona usa il proprio saldo: l’abbonamento di una non sostituisce il credito dell’altra.",
+      "intro": "Chi usa Free spende il proprio credito. Con i crediti inclusi puoi riprendere le chat senza abbonarti.",
       "items": {
         "weekly": {
           "title": "{freeCredits} crediti gratuiti ogni settimana",
@@ -76,14 +76,14 @@
         },
         "reservation": {
           "title": "Un credito usato solo se continuate entrambi",
-          "text": "Il credito viene riservato quando scegli di continuare. Si consuma solo dopo i due consensi. Se l’altra persona rifiuta o il tempo scade, la riserva viene liberata. Una prenotazione gratuita può restare legata alla settimana del consenso, anche se la conversazione viene confermata dopo il lunedì."
+          "text": "Un credito già usato non torna disponibile se chiudi la chat dopo averla riaperta. Un credito gratuito riservato prima di lunedì resta legato alla settimana della scelta. Se la chat riparte dopo lunedì, conta per il limite della nuova settimana."
         },
         "inactivity": {
           "title": "Cosa succede alle conversazioni inattive?",
           "text": "La chat confermata viene archiviata dopo 10 giorni senza nuovi messaggi. A 23 giorni è previsto un avviso. A 30 giorni si chiude l’accesso e vengono eliminati il match e i suoi messaggi. Solo un nuovo messaggio fa ripartire il tempo, senza spendere un altro credito. La stessa regola vale per Free e Premium."
         }
       },
-      "mutualNote": "Premium non dà mai accesso a una conversazione o alle foto senza il consenso dell’altra persona."
+      "mutualNote": "Potete riprendere una chat senza abbonamento se chi usa Free ha un credito disponibile e spazio nel limite settimanale."
     },
     "questionsTitle": "Prima di scegliere Premium",
     "questions": {
@@ -102,6 +102,10 @@
       "mixed": {
         "title": "E se solo una persona ha Premium?",
         "text": "Dovete comunque accettare entrambi di continuare. La persona Premium non consuma crediti; quella Free usa il proprio e mantiene il limite di {weeklyMaximum} conversazioni prolungate a settimana."
+      },
+      "expiry": {
+        "title": "Cosa succede quando termina l’accesso a Premium?",
+        "text": "Le chat già riaperte restano accessibili secondo le regole di inattività. Alle prossime riprese si applicano le regole di Free. Se hai dato un accordo senza credito che è ancora in attesa, devi confermarlo di nuovo con un credito disponibile, spazio nel limite settimanale ed entro il termine del match."
       }
     },
     "faqCta": "Tutte le domande frequenti",

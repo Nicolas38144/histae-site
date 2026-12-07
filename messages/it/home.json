@@ -19,7 +19,7 @@
         },
         "chat": {
           "title": "Avete voglia di scrivervi",
-          "text": "Due like reciproci aprono una chat di 24 ore. Puoi cominciare dal dettaglio che ti ha fatto sorridere."
+          "text": "Due like reciproci aprono 24 ore di messaggi gratis. Poi ognuno sceglie se riprendere la chat."
         },
         "photos": {
           "title": "Vuoi vedere che aspetto ha?",
@@ -51,13 +51,13 @@
     "answers": {
       "title": "Prima di provare",
       "timing": {
-        "title": "Cosa succede dopo le prime 24 ore?",
-        "text": "L’invio dei messaggi si ferma e la chat resta leggibile. Avete altre 24 ore per decidere. Con due sì, la chat riparte. Un no o la scadenza senza due sì chiude il match. Dopo la riapertura, la chat viene archiviata dopo 10 giorni senza nuovi messaggi e si chiude dopo 30.",
+        "title": "La scelta dopo le prime 24 ore",
+        "text": "L’invio si ferma e potete ancora leggere la chat. Avete altre 24 ore per decidere. Con due sì la chat riparte. Un no o la scadenza senza un accordo reciproco chiude il match.",
         "link": "Le regole della conversazione"
       },
       "price": {
-        "title": "È gratis?",
-        "text": "Creare un profilo, fare match e iniziare a scriversi è gratis. Free include {freeCredits} crediti a settimana. Chi usa Free spende un credito solo se decidete entrambi di continuare. Premium elimina il limite e la pubblicità.",
+        "title": "Posso continuare a scrivere gratis?",
+        "text": "Sì. Free include {freeCredits} crediti a settimana. Se volete riprendere entrambi, chi usa Free spende un credito del proprio saldo, entro il limite settimanale.",
         "link": "Confronta Free e Premium"
       },
       "nearby": {
