@@ -18,7 +18,7 @@ export function AppScreenshot({ locale, screen, priority = false }: {
     ? `${small} 320w, ${base}-480.webp?v=${screenshotVersions[locale].feed.medium} 480w, ${original} 780w`
     : `${small} 320w, ${original} 780w`;
   const sizes = priority
-    ? "(max-width: 287px) calc(100vw - 50px), (max-width: 850px) 237px, 272px"
+    ? "(max-width: 255px) calc(100vw - 50px), (max-width: 640px) 206px, (max-width: 850px) 214px, 242px"
     : "(max-width: 362px) calc(100vw - 50px), 312px";
   return (
     <figure className={`app-screenshot app-screenshot-${screen}`}>
