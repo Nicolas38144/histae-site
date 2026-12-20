@@ -32,7 +32,7 @@ language.
 App availability, reference EUR prices and credit limits are maintained in `config/site.json`.
 The pricing cards read that configuration at build time and link to app availability. The mobile
 store supplies the actual purchase price. Recheck availability copy and store links when publishing
-a change to the launch status. The [legal content guide](legal/README.md) covers Markdown pages.
+a change to the launch status. The [legal content guide](legal/README.md) explains how the site reads publications from the API.
 
 ## Images and accessibility
 

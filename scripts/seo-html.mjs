@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { parse } from "parse5";
 import { SaxesParser } from "saxes";
 import site from "../config/site.json" with { type: "json" };
-import editions from "../docs/legal/editions/manifest.json" with { type: "json" };
 import { getSeoRoutes, languageAlternates, localePath } from "../lib/seo-routes.ts";
 
 export { site, localePath };
@@ -16,12 +15,7 @@ export const retired = ["about", "billing/subscribe", "billing/success", "billin
   "guides/ecrire-une-bio-de-rencontre", "guides/premier-message-apres-un-match"];
 
 export function expectedPages() {
-  const archived = editions.map(edition => ({
-    paths: Object.fromEntries(edition.translations.map(({ language }) =>
-      [language, 'legal/' + edition.slug + '/' + edition.version])),
-    indexable: false,
-  }));
-  return [...getSeoRoutes(site), ...archived].flatMap(route => {
+  return getSeoRoutes(site).flatMap(route => {
     const alternates = route.indexable ? languageAlternates(site, route.paths) : {};
     return Object.entries(route.paths).map(([locale, routePath]) => ({
       locale, routePath, path: localePath(locale, routePath), paths: route.paths,

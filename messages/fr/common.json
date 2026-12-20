@@ -2,7 +2,7 @@
   "legalReader": {
     "loading": "Chargement du document…",
     "unavailable": "Cette édition est indisponible. Réessayez plus tard.",
-    "fallback": "La version en ligne est indisponible. Cette copie de secours peut être antérieure."
+    "retry": "Réessayer"
   },
   "nav": {
     "home": "Accueil",

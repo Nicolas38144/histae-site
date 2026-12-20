@@ -2,7 +2,7 @@
   "legalReader": {
     "loading": "Cargando el documento…",
     "unavailable": "Esta edición no está disponible. Inténtalo más tarde.",
-    "fallback": "La versión en línea no está disponible. Esta copia puede estar desactualizada."
+    "retry": "Volver a intentarlo"
   },
   "nav": {
     "home": "Inicio",

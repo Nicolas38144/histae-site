@@ -57,6 +57,12 @@ export function SiteHeader({ copy, locale }: { copy: SiteHeaderCopy; locale: Loc
   }, [isLanguageOpen]);
 
   const normalizedPath = pathname.replace(/\/$/, "") || `/${locale}`;
+  // Hydrate with the exported reader path. Only the browser knows the edition.
+  const isLegalPage = normalizedPath.includes("/legal/");
+  const languagePath = isLegalPage && !isLanguageOpen
+    ? normalizedPath.replace(/\/ed-[a-f0-9]{40}$/, "")
+    : normalizedPath;
+  const LanguageLink = isLegalPage ? "a" : Link;
   const navigation = [
     ...navigationRouteIds.map((routeId) => ({
       routeId,
@@ -122,17 +128,17 @@ export function SiteHeader({ copy, locale }: { copy: SiteHeaderCopy; locale: Loc
           </div>
           <div className="language-list">
             {locales.map((targetLocale) => (
-              <Link
+              <LanguageLink
                 key={targetLocale}
-                href={switchPathLocale(normalizedPath, targetLocale)}
-                prefetch={false}
+                href={switchPathLocale(languagePath, targetLocale) + (isLegalPage ? "/" : "")}
+                {...(LanguageLink === Link ? { prefetch: false } : {})}
                 lang={targetLocale}
                 aria-current={targetLocale === locale ? "true" : undefined}
                 onClick={() => dialogRef.current?.close()}
               >
                 <span>{localeConfig[targetLocale].label}</span>
                 <span aria-hidden="true">{targetLocale.toUpperCase()}</span>
-              </Link>
+              </LanguageLink>
             ))}
           </div>
         </div>

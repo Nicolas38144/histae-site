@@ -13,17 +13,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-      - name: Archived legal baseline
-        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000')
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
-          path: .legal-base
-          persist-credentials: false
-          sparse-checkout: docs/legal/editions/manifest.json
-          sparse-checkout-cone-mode: false
       - run: |
-          node scripts/legal-archive.mjs --against .legal-base/docs/legal/editions/manifest.json
           npm install --global "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")"
           pnpm install --frozen-lockfile
           pnpm exec playwright install --with-deps chromium

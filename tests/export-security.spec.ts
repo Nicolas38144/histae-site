@@ -46,7 +46,7 @@ test("the footer opens data management without breaking the document security po
   expect(await page.evaluate(() => (window as unknown as AuditWindow).blocked)).toEqual([]);
 });
 
-test("verified publications replace the backup without loading arbitrary images or HTML", async ({ page }) => {
+test("verified publications render without loading arbitrary images or HTML", async ({ page }) => {
   const version = "ed-" + "c".repeat(40);
   const markdown = "# Nouvelle publication\n\n![test](https://example.invalid/a.jpg)\n\n<img src='/unexpected' />";
   const sha256 = createHash("sha256").update(markdown).digest("hex");
@@ -79,11 +79,37 @@ test("a pinned URL never substitutes another publication", async ({ page }) => {
   await expect(page.locator(".legal-document")).toHaveCount(0);
 });
 
-test("a digest mismatch on the general URL displays the labelled archive", async ({ page }) => {
+test("a digest mismatch on the general URL never displays legal text", async ({ page }) => {
   await page.route("**/api/public/legal?*", route => route.fulfill({ json: {
     slug: "terms-of-use", language: "fr", version: "ed-" + "f".repeat(40), markdown: "# Texte incorrect", sha256: "0".repeat(64),
   } }));
   await page.goto("/fr/legal/terms-of-use/");
-  await expect(page.locator(".legal-content [role=alert]")).toBeVisible();
-  await expect(page.locator(".legal-document h1")).toContainText("Conditions générales");
+  await expect(page.locator("article [role=status]")).toContainText(/indisponible/i);
+  await expect(page.locator(".legal-document")).toHaveCount(0);
+});
+
+test("retry after an outage preserves the requested edition and language", async ({ page }) => {
+  const path = "/fr/legal/terms-of-use/";
+  const version = "ed-" + "a".repeat(40);
+  const markdown = "# Texte restauré";
+  const sha256 = createHash("sha256").update(markdown).digest("hex");
+  await page.route("**" + path + version + "/", async route => {
+    const response = await route.fetch({ url: new URL(path, route.request().url()).href });
+    return route.fulfill({ response });
+  });
+  let attempts = 0;
+  await page.route("**/api/public/legal?*", route => {
+    const params = new URL(route.request().url()).searchParams;
+    expect(Object.fromEntries(params)).toEqual({ slug: "terms-of-use", language: "fr", version });
+    if (++attempts === 1) return route.fulfill({ status: 503 });
+    return route.fulfill({ json: { slug: "terms-of-use", language: "fr", version, markdown, sha256 } });
+  });
+  await page.goto(path + version + "/");
+  await expect(page.locator("article [role=status]")).toContainText(/indisponible/i);
+  await expect(page.locator(".legal-document")).toHaveCount(0);
+  await page.getByRole("button", { name: "Réessayer" }).click();
+  await expect(page.locator("article h1")).toHaveText("Texte restauré");
+  expect(attempts).toBe(2);
+  await page.locator(".language-trigger").click();
+  await expect(page.locator(".language-list a[lang=en]")).toHaveAttribute("href", "/en/legal/terms-of-use/" + version + "/");
 });
