@@ -261,7 +261,8 @@ main.page-intro { max-width: 54rem; padding-block: clamp(5rem, 11vw, 10rem) clam
 .faq-closing { padding-top: 0; }
 
 .legal-content { max-width: 960px; padding-block: clamp(3rem, 7vw, 6rem); }
-.legal-document { margin-top: 1.5rem; overflow-wrap: anywhere; }
+.legal-document { overflow-wrap: anywhere; }
+.eyebrow + .legal-document { margin-top: 1.5rem; }
 .legal-document h1 { max-width: 52rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.04em; }
 .legal-document h2 { margin: 2.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; }
 .legal-document p { margin-top: 1rem; color: var(--muted); }

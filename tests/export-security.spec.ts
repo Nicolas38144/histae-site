@@ -58,7 +58,11 @@ test("verified publications render without loading arbitrary images or HTML", as
   await page.goto("/fr/legal/terms-of-use/");
   await expect(page.locator("article h1")).toHaveText("Nouvelle publication");
   await expect(page.locator("article img")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: version })).toHaveAttribute("href", "/fr/legal/terms-of-use/" + version + "/");
+  const content = page.locator(".legal-content");
+  await expect(content.locator(".eyebrow")).toHaveCount(0);
+  await expect(content).not.toContainText(version);
+  await expect(content).not.toContainText("SHA-256");
+  await expect(content).not.toContainText(sha256);
 });
 
 test("a pinned URL never substitutes another publication", async ({ page }) => {

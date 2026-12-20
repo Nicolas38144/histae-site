@@ -5,12 +5,11 @@ import dynamic from "next/dynamic";
 
 const LegalMarkdown = dynamic(() => import("./legal-markdown"));
 
-type Content = { markdown: string; version: string; sha256: string };
 type Labels = { loading: string; unavailable: string; retry: string };
 type Props = { slug: string; language: string; title: string; labels: Labels };
 const edition = /^ed-[0-9a-f]{40}$/;
 
-async function readContent(slug: string, language: string, version: string | null, signal: AbortSignal) {
+async function readVerifiedMarkdown(slug: string, language: string, version: string | null, signal: AbortSignal): Promise<string> {
   if (version !== null && !edition.test(version)) throw new Error();
   const params = new URLSearchParams({ slug, language });
   if (version) params.set("version", version);
@@ -28,11 +27,11 @@ async function readContent(slug: string, language: string, version: string | nul
   if (bytes.length > 65536) throw new Error();
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   if (Array.from(digest, byte => byte.toString(16).padStart(2, "0")).join("") !== data.sha256) throw new Error();
-  return data as Content;
+  return data.markdown;
 }
 
 export function LegalReader({ slug, language, title, labels }: Props) {
-  const [content, setContent] = useState<Content | null>(null);
+  const [markdown, setMarkdown] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -47,8 +46,8 @@ export function LegalReader({ slug, language, title, labels }: Props) {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
     let active = true;
-    readContent(slug, language, requested, controller.signal).then(result => {
-      if (active) setContent(result);
+    readVerifiedMarkdown(slug, language, requested, controller.signal).then(result => {
+      if (active) setMarkdown(result);
     }).catch(() => {
       if (active) setFailed(true);
     }).finally(() => window.clearTimeout(timeout));
@@ -59,20 +58,16 @@ export function LegalReader({ slug, language, title, labels }: Props) {
     };
   }, [slug, language, attempt]);
 
-  if (!content) return (
+  if (!markdown) return (
     <article lang={language} data-legal-reader={slug}>
       <h1>{title}</h1>
       <p role="status">{failed ? labels.unavailable : labels.loading}</p>
       {failed && <button type="button" className="text-link" onClick={retry}>{labels.retry}</button>}
     </article>
   );
-  return <>
-    <p style={{ overflowWrap: "anywhere" }}>
-      <a href={`/${language}/legal/${slug}/${content.version}/`}>{content.version}</a>
-      {" · SHA-256 "}{content.sha256}
-    </p>
+  return (
     <article className="legal-document" lang={language}>
-      <LegalMarkdown title={title} markdown={content.markdown} />
+      <LegalMarkdown title={title} markdown={markdown} />
     </article>
-  </>;
+  );
 }
