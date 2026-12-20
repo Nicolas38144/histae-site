@@ -6,7 +6,7 @@ import { LegalReader } from "../../../../components/legal-reader";
 import {
   isLegalDocumentId,
   legalDocumentIds,
-  readLegalBackup,
+  readLegalArchive,
 } from "../../../../lib/legal-documents";
 import { createPathMetadata } from "../../../../lib/metadata";
 import { isLocale, localizedHref } from "../../../../lib/site-config";
@@ -34,9 +34,10 @@ export default async function LegalPage({ params }: LegalPageProps) {
   if (!isLocale(lang) || !isLegalDocumentId(document)) notFound();
   setRequestLocale(lang);
   const [source, t] = await Promise.all([
-    readLegalBackup(document, lang),
+    readLegalArchive(document, lang),
     getTranslations({ locale: lang }),
   ]);
+  if (!source) throw new Error("Missing legal backup");
 
   return (
     <main id="main-content" tabIndex={-1} className="information-page legal-page">

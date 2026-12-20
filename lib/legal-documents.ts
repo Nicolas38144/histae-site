@@ -17,11 +17,12 @@ export function legalDocumentHref(locale: Locale, document: LegalDocumentId): st
   return `/${locale}/legal/${document}/`;
 }
 
-// The static export carries a read-only rescue copy, never a draft.
-export async function readLegalBackup(document: LegalDocumentId, locale: Locale) {
-  const snapshot = editions.find(item => item.slug === document);
+// A versioned URL must never fall back to another edition.
+export async function readLegalArchive(document: LegalDocumentId, locale: Locale, version?: string) {
+  const snapshot = editions.find(item =>
+    item.slug === document && (version === undefined || item.version === version));
   const translation = snapshot?.translations.find(item => item.language === locale);
-  if (!snapshot || !translation) throw new Error("Missing legal backup");
-  const markdown = await readFile(`docs/legal/editions/${snapshot.version}/${locale}.md`, "utf8");
+  if (!snapshot || !translation) return null;
+  const markdown = await readFile("docs/legal/editions/" + snapshot.version + "/" + locale + ".md", "utf8");
   return { version: snapshot.version, sha256: translation.sha256, markdown };
 }
