@@ -27,3 +27,29 @@ the browser sends and the [deployment guide](../deployment.md#security-headers-a
 headers and logging. Confirm the corresponding production behavior before changing a public claim.
 In particular, review the privacy policy’s wording about access, rectification and portability
 against the self-service deletion controls described in the account contract.
+
+
+## Immutable editions
+
+Each archived version has four permanent paths of the form
+`/{locale}/legal/{document}/{version}/`. The general legal links keep their existing routes.
+The version archive lives in `docs/legal/editions` and is checked before the static build.
+The content is the exact Markdown of each translation, decoded as strict UTF-8 (a possible
+initial UTF-8 BOM is removed), with CRLF and CR replaced by LF. The SHA-256 digest covers
+the resulting UTF-8 byte sequence including whitespace and final newline. Navigation and
+generated HTML are excluded.
+
+The version identifier is `ed-` plus the first 40 hexadecimal digits of SHA-256 of
+the compact UTF-8 JSON array `[slug, ["fr","en","es","it"], [four translation digests]]`.
+The full 64-character digest is retained independently for each translation.
+
+After legal review of changed source files, run `node scripts/legal-archive.mjs --append`
+and then `pnpm build`. Keep all existing archive files and manifest entries.
+Synchronize the four consent documents with the API registry via an additive migration.
+Publish the site and verify all four version-specific URLs before the superadministrator
+selects a new edition in the dashboard. The archive is evidence of content identity,
+not evidence of acceptance or review. Historical documents without verified source
+must be identified separately from the new archive.
+
+The initial archive preserves pending-review text verbatim. Legal approval is required
+before publishing it as the effective consent catalogue.

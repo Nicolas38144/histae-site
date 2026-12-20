@@ -1,0 +1,20 @@
+# Consentimiento para el tratamiento de datos sensibles
+
+**Versión publicada:** En proceso de validación.\
+**Fecha del documento:** 4 de noviembre de 2026.\
+**Responsable del tratamiento:** Histae.\
+**Identidad jurídica y dirección del responsable del tratamiento:** En proceso de validación.
+
+## Qué acepta
+
+Histae le propone indicar su sexo declarado y las personas que desea conocer. En el contexto de una aplicación de citas, esta información puede revelar aspectos de su vida o de su orientación sexual. Su tratamiento para esta finalidad se basa en un **consentimiento explícito e independiente**.
+
+Si acepta, Histae utiliza esta información para aplicar sus criterios de descubrimiento y los de las demás personas en ambos sentidos. El sexo declarado puede ser visible en su perfil sugerido; las preferencias de búsqueda se utilizan para el filtrado. Los contenidos del perfil que elija publicar también pueden revelar información íntima: evite incluir datos que no desee compartir con otros usuarios.
+
+Puede negarse. Su cuenta puede permanecer abierta, pero el descubrimiento y las funciones que exigen estos criterios no estarán disponibles mientras no se disponga de la información y del consentimiento requeridos. No se deduce ningún consentimiento relativo a los datos sensibles de la aceptación de las Condiciones de uso ni de la simple lectura de la Política de privacidad.
+
+## Retirada y conservación
+
+Puede retirar este consentimiento en los ajustes de consentimiento de la aplicación. La API elimina entonces el sexo y las preferencias correspondientes y deja de utilizarlos para nuevos descubrimientos. La retirada no vuelve invisibles retroactivamente los datos ya recibidos, copiados o capturados por otros usuarios. La prueba de las decisiones y retiradas puede conservarse durante el plazo indicado en la Política de privacidad.
+
+Para los destinatarios, los plazos y el ejercicio de sus derechos, consulte la Política de privacidad. Preguntas: [support.histae@gmail.com](mailto:support.histae@gmail.com).

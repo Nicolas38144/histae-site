@@ -40,3 +40,20 @@ test("retired addresses return 404 without redirecting", async ({ request }) => 
     expect(response.status(), path).toBe(404);
   }
 });
+
+
+test("archived translations are reachable without redirect and unknown versions return 404", async ({ request }) => {
+  const editions = JSON.parse(await readFile("docs/legal/editions/manifest.json", "utf8"));
+  for (const edition of editions) {
+    for (const item of edition.translations) {
+      const pathname = new URL(item.url).pathname;
+      const response = await request.get(pathname, { maxRedirects: 0 });
+      expect(response.status(), pathname).toBe(200);
+      const html = await response.text();
+      expect(html).toContain(item.sha256);
+      expect(html).toContain(edition.version);
+      const unknown = pathname.replace(edition.version, "ed-0000000000000000000000000000000000000000");
+      expect((await request.get(unknown, { maxRedirects: 0 })).status()).toBe(404);
+    }
+  }
+});

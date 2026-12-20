@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import {
   expectedPages, parsePage, sitemapUrl, validateImageAlternatives, validatePage, validateRobots, validateSitemap, verifyInternalLinks, verifyPageCsp,
@@ -81,4 +86,43 @@ Disallow: /fr/*
 Allow: /fr/security/$
 Sitemap: ${sitemapUrl}`, ["/fr/security/", "/fr/security/test/"], (...args) => findings.push(args));
   assert.deepEqual(findings, [["robots-txt", "/fr/security/test/", "blocked for bingbot"]]);
+});
+
+
+test("archiving changed text keeps the old edition and rejects alteration", () => {
+  const root = mkdtempSync(join(tmpdir(), "histae-legal-fixture-"));
+  const script = fileURLToPath(new URL("../scripts/legal-archive.mjs", import.meta.url));
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: "utf8" });
+  try {
+    mkdirSync(join(root, "config"), { recursive: true });
+    writeFileSync(join(root, "config/site.json"), JSON.stringify({ legalDocuments: { "terms-of-use": { source: "fixture" } } }));
+    for (const language of ["fr", "en", "es", "it"]) {
+      const directory = join(root, "docs/legal", language === "fr" ? "" : language);
+      mkdirSync(directory, { recursive: true });
+      writeFileSync(join(directory, "fixture.md"), "# Synthetic " + language + "\r\n");
+    }
+    assert.equal(run("--append").status, 0);
+    const manifest = join(root, "docs/legal/editions/manifest.json");
+    const prior = JSON.parse(readFileSync(manifest, "utf8"));
+    const old = prior[0];
+    const archived = join(root, "docs/legal/editions", old.version, "fr.md");
+    assert.equal(readFileSync(archived, "utf8"), "# Synthetic fr\n");
+    writeFileSync(join(root, "docs/legal/fixture.md"), "# Synthetic revised\n");
+    assert.notEqual(run().status, 0);
+    assert.equal(run("--append").status, 0);
+    assert.equal(JSON.parse(readFileSync(manifest, "utf8")).length, 2);
+    assert(existsSync(archived));
+    assert.equal(run().status, 0);
+    writeFileSync(archived, "# Altered\n");
+    assert.notEqual(run().status, 0);
+    writeFileSync(archived, "# Synthetic fr\n");
+    const baseline = join(root, "baseline.json");
+    writeFileSync(baseline, JSON.stringify(prior));
+    const remaining = JSON.parse(readFileSync(manifest, "utf8")).filter(item => item.version !== old.version);
+    writeFileSync(manifest, JSON.stringify(remaining));
+    assert.notEqual(run("--against", baseline).status, 0);
+  } finally {
+    // The target was created exclusively by mkdtempSync in this test.
+    rmSync(root, { recursive: true, force: true });
+  }
 });

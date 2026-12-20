@@ -5,7 +5,8 @@
   "license": "SEE LICENSE IN LICENSE.md",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "legal:check": "node scripts/legal-archive.mjs",
+    "build": "node scripts/legal-archive.mjs && next build",
     "postbuild": "node scripts/fix-static-seo.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
