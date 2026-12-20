@@ -1,4 +1,9 @@
 {
+  "legalReader": {
+    "loading": "Caricamento del documento…",
+    "unavailable": "Edizione non disponibile. Riprova più tardi.",
+    "fallback": "La versione online non è disponibile. Questa copia potrebbe non essere aggiornata."
+  },
   "nav": {
     "home": "Home",
     "feature": "Funzioni",

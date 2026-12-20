@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
+import editions from "../docs/legal/editions/manifest.json";
 import siteConfig from "../config/site.json";
 import type { Locale } from "./site-config";
 
@@ -17,11 +17,11 @@ export function legalDocumentHref(locale: Locale, document: LegalDocumentId): st
   return `/${locale}/legal/${document}/`;
 }
 
-export function readLegalDocument(document: LegalDocumentId, locale: Locale): Promise<string> {
-  const directory = path.join(process.cwd(), "docs", "legal");
-  const source = legalDocuments[document].source;
-  const file = locale === "fr"
-    ? path.join(directory, `${source}.md`)
-    : path.join(directory, locale, `${source}.md`);
-  return readFile(file, "utf8");
+// The static export carries a read-only rescue copy, never a draft.
+export async function readLegalBackup(document: LegalDocumentId, locale: Locale) {
+  const snapshot = editions.find(item => item.slug === document);
+  const translation = snapshot?.translations.find(item => item.language === locale);
+  if (!snapshot || !translation) throw new Error("Missing legal backup");
+  const markdown = await readFile(`docs/legal/editions/${snapshot.version}/${locale}.md`, "utf8");
+  return { version: snapshot.version, sha256: translation.sha256, markdown };
 }

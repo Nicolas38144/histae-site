@@ -63,24 +63,12 @@
     }
   },
   "legalDocuments": {
-    "terms-of-use": {
-      "source": "conditions-utilisation"
-    },
-    "acceptable-use-policy": {
-      "source": "politique-utilisation-acceptable"
-    },
-    "law-enforcement-policy": {
-      "source": "protocole-forces-ordre"
-    },
-    "privacy-policy": {
-      "source": "politique-confidentialite"
-    },
-    "sensitive-data-consent": {
-      "source": "consentement-donnees-sensibles"
-    },
-    "location-consent": {
-      "source": "consentement-localisation"
-    }
+    "terms-of-use": {},
+    "acceptable-use-policy": {},
+    "law-enforcement-policy": {},
+    "privacy-policy": {},
+    "sensitive-data-consent": {},
+    "location-consent": {}
   },
   "plans": {
     "free": {

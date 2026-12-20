@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 
 const root = 'docs/legal';
 const archive = root + '/editions';
 const index = archive + '/manifest.json';
-const add = process.argv.includes('--append');
+assert(!process.argv.includes('--append'), 'Use the administrator editor to publish new editions');
 const against = process.argv.indexOf('--against');
 const langs = ['fr', 'en', 'es', 'it'];
 const types = {
@@ -51,15 +51,7 @@ if (against !== -1) {
   }
 }
 
-for (const [slug, { source }] of Object.entries(documents)) {
-  const texts = langs.map(lang => read(root + '/' + (lang === 'fr' ? '' : lang + '/') + source + '.md'));
-  const edition = describe(slug, texts);
-  if (seen.has(edition.version)) continue;
-  assert(add, 'Unarchived changes in ' + slug + '. Review before running legal-archive.mjs --append');
-  const dir = archive + '/' + edition.version;
-  mkdirSync(dir, { recursive: true });
-  langs.forEach((lang, i) => writeFileSync(dir + '/' + lang + '.md', texts[i], { flag: 'wx' }));
-  versions.push(edition);
+for (const slug of Object.keys(documents)) {
+  assert.equal(versions.filter(item => item.slug === slug).length, 1, 'Expected one migration backup per document');
 }
-if (add) writeFileSync(index, JSON.stringify(versions, null, 2) + '\n');
 console.log(versions.length + ' archives, ' + versions.length * langs.length + ' translations');

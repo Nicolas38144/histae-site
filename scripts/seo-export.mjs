@@ -96,7 +96,9 @@ export async function auditExport(directory = "out") {
     }
     if (definition.routePath.startsWith("legal/")) {
       if (!page.main.some(node => node.tagName === "article" && attr(node, "lang") === definition.locale)) error("legal", "missing translated article");
-      if (definition.routePath.endsWith("privacy-policy") && !page.main.some(node => node.tagName === "table")) error("legal", "missing privacy table");
+      const [, slug, version] = definition.routePath.split("/");
+      if (!version && !page.main.some(node => attr(node, "data-legal-reader") === slug)) error("legal", "missing published document reader");
+      if (version && slug === "privacy-policy" && !page.main.some(node => node.tagName === "table")) error("legal", "missing archived privacy table");
     }
     if (definition.routePath === site.accountPages.data.path && page.meta("referrer")[0] !== "no-referrer") error("privacy", "missing no-referrer");
     if (page.main.filter(node => !["script", "style"].includes(node.tagName)).every(node => !tidy(text(node)))) error("content", "empty initial HTML");

@@ -1,4 +1,9 @@
 {
+  "legalReader": {
+    "loading": "Loading document…",
+    "unavailable": "This edition is unavailable. Try again later.",
+    "fallback": "The live version is unavailable. This backup may be out of date."
+  },
   "nav": {
     "home": "Home",
     "feature": "Features",

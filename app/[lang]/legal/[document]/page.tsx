@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { LegalReader } from "../../../../components/legal-reader";
 import {
   isLegalDocumentId,
   legalDocumentIds,
-  readLegalDocument,
+  readLegalBackup,
 } from "../../../../lib/legal-documents";
 import { createPathMetadata } from "../../../../lib/metadata";
 import { isLocale, localizedHref } from "../../../../lib/site-config";
@@ -23,11 +22,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LegalPageProps): Promise<Metadata> {
   const { lang, document } = await params;
   if (!isLocale(lang) || !isLegalDocumentId(document)) return {};
-  const [source, t] = await Promise.all([
-    readLegalDocument(document, lang),
-    getTranslations({ locale: lang }),
-  ]);
-  const title = source.match(/^# (.+)/)?.[1] ?? t(`footer.legalLinks.${document}`);
+  const t = await getTranslations({ locale: lang });
+  const title = t(`footer.legalLinks.${document}`);
   const description = `${t("footer.legalTitle")} — ${t(`footer.legalLinks.${document}`)}. Histae.`;
 
   return createPathMetadata(lang, `legal/${document}`, title, description, { indexable: false });
@@ -38,7 +34,7 @@ export default async function LegalPage({ params }: LegalPageProps) {
   if (!isLocale(lang) || !isLegalDocumentId(document)) notFound();
   setRequestLocale(lang);
   const [source, t] = await Promise.all([
-    readLegalDocument(document, lang),
+    readLegalBackup(document, lang),
     getTranslations({ locale: lang }),
   ]);
 
@@ -46,15 +42,9 @@ export default async function LegalPage({ params }: LegalPageProps) {
     <main id="main-content" tabIndex={-1} className="information-page legal-page">
       <div className="shell legal-content">
         <p className="eyebrow">{t("footer.legalTitle")}</p>
-        <article className="legal-document" lang={lang}>
-          <Markdown remarkPlugins={[remarkGfm]} components={{
-            table: ({ children }) => (
-              <div className="legal-table-scroll" role="region" aria-label={t("footer.legalLinks.privacy-policy")} tabIndex={0}>
-                <table>{children}</table>
-              </div>
-            ),
-          }}>{source}</Markdown>
-        </article>
+        <LegalReader key={lang + document} language={lang} slug={document} backup={source}
+          title={t(`footer.legalLinks.${document}`)}
+          labels={{ loading: t("legalReader.loading"), unavailable: t("legalReader.unavailable"), fallback: t("legalReader.fallback") }} />
       </div>
       <section className="shell page-closing">
         <Link className="text-link" href={localizedHref(lang, "home")}>
