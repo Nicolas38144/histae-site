@@ -1,5 +1,6 @@
 {
   "legalReader": {
+    "heading": "Legal information",
     "loading": "Loading document…",
     "unavailable": "This edition is unavailable. Try again later.",
     "retry": "Try again"

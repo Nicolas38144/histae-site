@@ -1,5 +1,6 @@
 {
   "legalReader": {
+    "heading": "Informazioni legali",
     "loading": "Caricamento del documento…",
     "unavailable": "Edizione non disponibile. Riprova più tardi.",
     "retry": "Riprova"
