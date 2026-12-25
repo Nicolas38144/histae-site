@@ -32,7 +32,7 @@
     "eslint-config-next": "16.4.6",
     "parse5": "8.1.1",
     "saxes": "6.0.0",
-    "typescript": "~5.9.3"
+    "typescript": "~6.0.3"
   },
   "type": "module"
 }
