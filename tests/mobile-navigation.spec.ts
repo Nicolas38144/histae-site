@@ -20,5 +20,7 @@ test("the mobile menu works with the keyboard without JavaScript", async ({ page
 
   await page.keyboard.press("Enter");
   await security.press("Enter");
-  await expect(page).toHaveURL(/\/fr\/security\/$/);
+  // The dev server skips trailing-slash redirects to keep API URLs intact.
+  await expect(page).toHaveURL(/\/fr\/security\/?$/);
+  await expect(page.getByRole("heading", { name: "Sécurité", level: 1, exact: true })).toBeVisible();
 });
