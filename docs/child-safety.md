@@ -9,6 +9,13 @@ for the French public URL. Before submitting in Play Console, verify the live HT
 a session, confirm the contact inbox is monitored, and check that a test in-app report reaches the
 person responsible for handling it. [Google Play child-safety standards](https://support.google.com/googleplay/android-developer/answer/14747720?hl=en)
 
+## Publish an update
+
+Review the four translations, update `policyPages.childSafety.updatedAt` and run the
+[export checks](development.md#checks). This page is included in the sitemap.
+It uses the [website deployment](deployment.md), separately from the six
+[API-backed documents](legal/README.md). Verify both links to the terms and privacy notice.
+
 ## Handling a report
 
 1. Monitor the reporting queue and support mailbox. Assign an operator and a backup. If a child

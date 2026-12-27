@@ -17,6 +17,18 @@ as `security-headers.caddy`. Deploy or roll back the export and the map together
 
 ## API routing
 
+The local Docker example serves the static export only. In production the
+`histae-reverse-proxy` project handles three cases before the static fallback.
+
+| Request on `www.histae.com` | Destination and expected behavior |
+| --- | --- |
+| `GET` or `HEAD /api/public/legal` | API with the original query and without browser cookies or authorization |
+| `/{lang}/legal/{slug}/{version}/` | Edge checks the edition via API HEAD. For a known edition it serves the unversioned reader at the original browser URL. Unknown editions return 404 |
+| `/api/web/account/*` and `/api/web/privacy/*` | Account API with the browser origin and session cookie |
+
+Verify the [archive flow](legal/README.md#check-a-release) through the edge. A standalone
+site container does not implement these routes. The development server uses its own rewrites.
+
 On `https://www.histae.com`, route `/api/web/account/*` and `/api/web/privacy/*` to the account API
 before routing the rest of the host to the static container. Preserve HTTP methods, paths, request
 bodies, `Origin` and cookies, as well as the upstream status, `Set-Cookie` and cache headers.
@@ -49,6 +61,18 @@ Caddy also sets anti-framing, MIME sniffing and browser permission headers, and 
 and source maps. `caddy-common.caddy` drops full requests and response headers from access logs.
 Review proxy and CDN logs separately for sensitive paths, query strings and cookies. Keep
 secrets out of the export and the container build context.
+
+## Update an existing Histae installation
+
+From the common project directory on a configured server, use the targeted deployment script
+after preparing the new sources and retaining the last working image.
+
+```sh
+sudo bash histae-scripts/reset-site.sh --production
+```
+
+For the first deployment of API-backed legal pages, deploy the API and edge routes before the
+reader. Publishing a new edition of an existing document does not require this command.
 
 ## Release checks
 

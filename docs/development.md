@@ -1,7 +1,11 @@
 # Development
 
 The [README](../README.md#get-started) lists the prerequisites and startup commands.
-`pnpm dev` runs the Next.js development server. To exercise the account page against a local API,
+
+## Connect a local API
+
+`pnpm dev` uses the [Next.js rewrites](../next.config.ts) for the legal reader and account page.
+To exercise them against another local API,
 set `HISTAE_API_DEV_UPSTREAM` in `.env.local` to its origin, with no trailing slash. The default is
 `http://127.0.0.1:8080`. Restart Next.js after changing it. The API must accept the exact origin
 open in the browser, including its scheme, host and port. See the [account contract](account.md).
@@ -34,6 +38,14 @@ The pricing cards read that configuration at build time and link to app availabi
 store supplies the actual purchase price. Recheck availability copy and store links when publishing
 a change to the launch status. The [legal content guide](legal/README.md) explains how the site reads publications from the API.
 
+The site displays Free, Premium Monthly (€5 per month) and Premium Annual (€48 per year)
+from two plan definitions. Free includes two weekly credits, room for three ad credits and
+a cap of five successful continuations per week. Compare these values with `GET /api/plans`
+when changing the catalogue. The site does not initiate a purchase.
+
+The Android link currently targets an invitation-only Play listing. The iOS entry is in preparation.
+Change `mobilePlatforms` and the related copy together when availability changes.
+
 ## Images and accessibility
 
 `public/branding/` contains the logo, icons and social image. `lib/branding.ts` defines the metadata
@@ -61,7 +73,9 @@ changes to a form or dialog, check labels, focus and status announcements with a
 
 ## Checks
 
-Run the build first to generate Next.js types and the static export.
+The [CI workflow](../.github/workflows/site.yml) separates code checks from export checks.
+Type checking runs `next typegen`. The export suite also needs `pnpm build` to generate
+`out/` and the CSP map.
 
 ```sh
 pnpm build

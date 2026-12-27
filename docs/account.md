@@ -6,6 +6,15 @@ required for self-service SMS sign-in. The authenticated page offers profile pho
 erasure with consent withdrawal, sensitive profile data erasure with consent withdrawal, and
 account erasure. Incomplete onboarding and Free access are supported.
 
+## Public entry points
+
+The public entry points for store declarations are [account erasure](https://www.histae.com/fr/account/data/#delete-account)
+and [partial data erasure](https://www.histae.com/fr/account/data/#delete-data).
+
+Keep the two fragment identifiers when editing the page. Verify both links while signed out,
+then use a disposable account for the authenticated flow. For a privacy notice change, use
+the [legal document workflow](legal/README.md) in the dashboard.
+
 ## Session and transport
 
 All requests use the website origin. The [reverse proxy](deployment.md#api-routing) forwards
@@ -55,6 +64,3 @@ All deletion actions require typing `HISTAE`. Full account erasure first request
 The `202` receipt acknowledges an accepted request for background erasure. If the response to the
 erasure request is lost, the page asks the user to contact support and sends no automatic retry.
 Store subscriptions are managed with the original store, including after account erasure.
-
-The public entry points for store declarations are [account erasure](https://www.histae.com/fr/account/data/#delete-account)
-and [partial data erasure](https://www.histae.com/fr/account/data/#delete-data).
