@@ -120,8 +120,17 @@ jobs:
       - name: Install dependencies for the HTTP checks
         run: pnpm install --frozen-lockfile
 
+      - uses: docker/setup-buildx-action@v4
+
       - name: Build production image
-        run: docker build -t histae-site:ci .
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          tags: histae-site:ci
+          load: true
+          cache-from: type=gha,scope=histae-site
+          # The pnpm install layer belongs to the intermediate build stage.
+          cache-to: type=gha,scope=histae-site,mode=max,ignore-error=true
 
       - name: Validate Caddy configuration
         run: |

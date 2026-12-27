@@ -77,8 +77,14 @@ The [CI workflow](../.github/workflows/site.yml) runs on pull requests, pushes t
 manual requests and Mondays at 05:00 UTC. It checks tracked files, types, lint, unit tests
 and high-severity dependency advisories. A second job builds the site and runs both browser
 suites in Chromium. A third builds the Docker image, validates Caddy and crawls the local
-container. Both builds check the files served to visitors. Type checking runs `next typegen`.
-The export suite needs `pnpm build` to generate `out/` and the CSP map.
+container. Both builds check the files served to visitors.
+
+The production job stores intermediate Docker layers in the GitHub Actions cache. The
+Dockerfile copies the package manifests and lockfile before the application source, so a
+source-only change can reuse the layer containing the installed dependencies.
+
+Type checking runs `next typegen`. The export suite needs `pnpm build` to generate `out/`
+and the CSP map.
 
 ```sh
 pnpm build
