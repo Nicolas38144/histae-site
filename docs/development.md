@@ -71,6 +71,17 @@ When changing navigation or layout, check focus order, visible focus, the skip l
 in the language dialog and native mobile navigation. Review narrow screens and 200% zoom. For
 changes to a form or dialog, check labels, focus and status announcements with a screen reader.
 
+## Dependabot auto-merge
+
+The [merge workflow](../.github/workflows/dependabot-auto-merge.yml) runs after **Site CI**. It accepts a single verified Dependabot
+commit targeting `main` only when every update is minor or patch. Major, Docker, Docker Compose
+and unclassified updates stay open for review. A mixed group stays open as a whole.
+
+All expected jobs and all reported checks and statuses must succeed on the same commit.
+Keep `workflows` and `EXPECTED` in sync with CI names. If an external check finishes late,
+rerun the merge workflow. GitHub must allow squash merging and the workflow's write permission.
+Required reviews still apply. The workflow never approves a PR.
+
 ## Checks
 
 The [CI workflow](../.github/workflows/site.yml) runs on pull requests, pushes to `main`,
