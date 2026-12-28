@@ -2,7 +2,6 @@ import { faqTopics } from "../lib/faq";
 import { FaqExplorer } from "./faq-explorer";
 import { SubscriptionHelp } from "./subscription-help";
 import Link from "next/link";
-import { AppScreenshot } from "./app-screenshot";
 import { getTranslations } from "next-intl/server";
 import { getCommercialValues } from "../lib/plans";
 import { localizedHref, type Locale } from "../lib/site-config";
@@ -21,7 +20,7 @@ export async function FaqPage({ locale }: { locale: Locale }) {
         <p>{messages.faq.intro}</p>
       </section>
 
-      <section className="shell faq-illustrated" aria-label={messages.faq.title}>
+      <section className="shell faq-topics" aria-label={messages.faq.title}>
         <FaqExplorer copy={messages.discovery} entries={faqTopics.map(topic => {
           const { id, category, route } = topic;
           const fragment = "anchor" in topic ? `#${topic.anchor}` : "";
@@ -32,7 +31,6 @@ export async function FaqPage({ locale }: { locale: Locale }) {
             href: `${localizedHref(locale, route)}${fragment}`,
           };
         })} />
-        <AppScreenshot locale={locale} screen="chat" />
       </section>
 
       <SubscriptionHelp copy={messages.discovery} />

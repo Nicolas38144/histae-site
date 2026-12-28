@@ -9,12 +9,13 @@ const require = createRequire(import.meta.url);
 const sharp = createRequire(require.resolve('next/package.json'))('sharp');
 const input = resolve(process.argv[2] ?? resolve(root, '../histae-app/build/previews/website'));
 let bytes = 0;
+let files = 0;
 const versions = {};
 for (const locale of ['fr', 'en', 'es', 'it']) {
   const output = resolve(root, 'public/images/app', locale);
   versions[locale] = {};
   await mkdir(output, { recursive: true });
-  for (const screen of ['feed', 'profile', 'chat', 'credits', 'privacy']) {
+  for (const screen of ['credits', 'privacy']) {
     const source = sharp(resolve(input, locale, `${screen}.png`));
     const { width, height } = await source.metadata();
     if (width !== 780 || height !== 1688) {
@@ -31,13 +32,8 @@ for (const locale of ['fr', 'en', 'es', 'it']) {
       original: createHash('sha256').update(original).digest('hex').slice(0, 12),
       small: createHash('sha256').update(small).digest('hex').slice(0, 12),
     };
-    if (screen === 'feed') {
-      const medium = await source.clone().resize({ width: 480 }).webp({ quality: 88, effort: 6 }).toBuffer();
-      await writeFile(resolve(output, 'feed-480.webp'), medium);
-      versions[locale][screen].medium = createHash('sha256').update(medium).digest('hex').slice(0, 12);
-      bytes += medium.length;
-    }
+    files += 2;
   }
 }
 await writeFile(resolve(root, 'config/app-screenshots.json'), JSON.stringify(versions, null, 2) + '\n');
-console.log(`Exported 44 localized app screenshot files (${Math.round(bytes / 1024)} KiB).`);
+console.log(`Exported ${files} localized app screenshot files (${Math.round(bytes / 1024)} KiB).`);

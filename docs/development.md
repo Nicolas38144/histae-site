@@ -16,8 +16,10 @@ The site uses Next.js App Router, React, strict TypeScript and next-intl. `app/[
 the localized page entry points, while `components/` holds the layouts and presentation.
 `app/[lang]/layout.tsx` enumerates the locales for static export and applies the shared header and
 footer through `PageShell`. Pages render at build time. Interactive parts such as the language dialog,
-FAQ search, product demo and account form use client components. The demo uses fictional content
-and keeps its state in memory.
+FAQ search, product demo and account form use client components. The demo uses a sample profile
+and keeps the photo sharing choices in memory.
+Edit sample profiles in `messages/{locale}/home.json` and `discovery.json`. The home and download
+pages render these examples as text so the same profiles stay consistent across pages.
 
 `config/site.json` defines route paths, languages and which product pages appear in the main menu.
 The header uses those navigation flags, and the footer defines its own groups, including the FAQ and
@@ -52,20 +54,17 @@ Change `mobilePlatforms` and the related copy together when availability changes
 for the icons and share image, and `app/manifest.ts` defines the manifest icons. Colours, type and
 responsive layouts are in `app/globals.css`.
 
-To refresh app screenshots, start with PNGs of the five screens using fictional profiles and
-messages. The input folder must contain `{fr,en,es,it}/{feed,profile,chat,credits,privacy}.png`,
+To refresh the credits and consent screenshots, supply `{fr,en,es,it}/{credits,privacy}.png`,
 each at 780 × 1688 px. Pass its path explicitly. The source PNGs can be supplied from any location.
 
 ```sh
 node scripts/export-app-screenshots.mjs /path/to/website-screenshots
 ```
 
-The converter writes 320 and 780 px WebP variants in `public/images/app/`, plus a 480 px feed
-variant for the home page. It updates their cache versions in `config/app-screenshots.json`.
-Keep both outputs in the change. Review the localized
-alternatives in `messages/{locale}/home.json` if a screen changes. `AppScreenshot` loads the home
-hero eagerly and the other captures lazily. Use empty alternatives for decorative images, including
-the logos inside already named links.
+The converter writes 320 and 780 px WebP variants in `public/images/app/` and updates their
+cache versions in `config/app-screenshots.json`. Keep both outputs in the change. Review the
+localized alternatives in `messages/{locale}/home.json` if a screen changes. Use empty alternatives
+for decorative images, including the logos inside already named links.
 
 When changing navigation or layout, check focus order, visible focus, the skip link, the Escape key
 in the language dialog and native mobile navigation. Review narrow screens and 200% zoom. For

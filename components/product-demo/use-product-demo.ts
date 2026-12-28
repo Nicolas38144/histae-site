@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export const demoSteps = ['profile', 'conversation', 'photos'] as const;
+export const demoSteps = ['profile', 'photos'] as const;
 type DemoStep = typeof demoSteps[number];
 
 export function useProductDemo() {
@@ -8,8 +8,7 @@ export function useProductDemo() {
   const [mine, setMine] = useState(false);
   const [theirs, setTheirs] = useState(false);
   const advance = () => {
-    if (step === 'profile') setStep('conversation');
-    else if (step === 'conversation') setStep('photos');
+    if (step === 'profile') setStep('photos');
     else {
       setStep('profile');
       setMine(false);

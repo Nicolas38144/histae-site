@@ -52,3 +52,21 @@ test("every legal URL exports a reader without a bundled edition", async ({ requ
     expect(await readdir("out" + url)).not.toContainEqual(expect.stringMatching(/^ed-/));
   }
 });
+
+test("the profile demo goes straight to mutual photo sharing and resets both choices", async ({ page }) => {
+  await page.goto("/fr/feature/#demo");
+  const demo = page.locator("#demo");
+  await expect(demo.getByRole("group").getByRole("button")).toHaveCount(2);
+  const next = demo.getByRole("button", { name: "Passer aux photos" });
+  await next.click();
+  const choices = demo.getByRole("checkbox");
+  const portrait = demo.getByRole("img");
+  await choices.first().check();
+  await expect(portrait).toHaveCount(0);
+  await choices.last().check();
+  await expect(portrait).toBeVisible();
+  await demo.getByRole("button", { name: "Recommencer" }).click();
+  await next.click();
+  await expect(choices.first()).not.toBeChecked();
+  await expect(choices.last()).not.toBeChecked();
+});

@@ -1,27 +1,15 @@
 {
   "discovery": {
-    "title": "Make the first move",
-    "intro": "Read Camille’s profile, then see how the first chat and photo sharing can begin.",
-    "fiction": "Fictional demo. No Histae account needed.",
+    "title": "From a profile to sharing photos",
+    "intro": "Read Camille’s profile and try both sharing options to see when photos appear.",
+    "fiction": "This profile is fictional. You can try the demo without an account.",
     "steps": [
       "The profile",
-      "The conversation",
       "The photos"
     ],
     "name": "Camille, 29",
-    "bio": "I go to gigs without knowing the band. Last Friday I ended up in the front row. On Saturday I’d lost my voice, which made it hard to explain why it was worth it.",
-    "chatIntro": "You liked each other. The gig gives you something to ask straight away.",
-    "chat": [
-      "So, was it worth losing your voice?",
-      "Definitely. But I need a second opinion for the next gig.",
-      "I’m in if you promise me the second row."
-    ],
-    "continuationExample": {
-      "title": "What happens next in this example",
-      "agree": "After 24 hours, sending pauses. In the 24-hour decision window, you choose to continue and one of your credits is held. Camille agrees too. You’re both on Free, so the chat reopens and you use one credit each.",
-      "decline": "If Camille says no or the deadline passes without her agreement, the match ends and your credit is released."
-    },
-    "photoIntro": "Once you match, photos can be shared as soon as both people agree. Try selecting both choices below.",
+    "bio": "I work in a bookshop and get Mondays off. I love going to the cinema at 2 pm when there are about three people in the room.\n\nCould really do with a gig buddy. Apparently my friends have had enough punk for one lifetime.",
+    "photoIntro": "Once you match, you can choose to share your photo. Tick one box, then the other to see what changes.",
     "mine": "I want to share my photos",
     "theirs": "Camille also agrees (simulation)",
     "waiting": "Photos stay private until both people agree.",
@@ -35,15 +23,15 @@
     "tips": [
       {
         "title": "A detail that makes someone smile",
-        "text": "‘People invite me for my tiramisu. I’m rarely the one who makes it.’"
+        "text": "‘I learnt to make tiramisu just so I could have it for breakfast.’"
       },
       {
         "title": "A date you’d actually enjoy",
-        "text": "‘A match at the stadium and chips on the way home, even if our team loses.’"
+        "text": "‘Fancy a match on Saturday? I know a great chip shop by the stadium.’"
       },
       {
         "title": "A question to get chatting",
-        "text": "‘What film would you happily watch again tonight?’"
+        "text": "‘What’s one film you could watch ten times?’"
       }
     ],
     "guideEnd": "Use the profile preview to see how your introduction will look.",
@@ -74,10 +62,6 @@
         "text": "In iPhone Settings, open your Apple Account → Subscriptions → Histae to manage renewal. After reinstalling, use Restore purchases in Histae with the same Apple and Histae accounts.",
         "action": "Open Apple subscriptions"
       }
-    },
-    "chatSpeakers": [
-      "You",
-      "Camille"
-    ]
+    }
   }
 }

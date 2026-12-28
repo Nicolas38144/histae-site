@@ -2,6 +2,7 @@ import Link from "next/link";
 import { accountDataHref, childSafetyHref, type Locale } from "../lib/site-config";
 import { getMessagesForLocale } from "../messages";
 import { AppStory, StoryPassage } from "./app-story";
+import { AppScreenshot } from "./app-screenshot";
 import { InformationPage } from "./information-page";
 
 export function SecurityPage({ locale }: { locale: Locale }) {
@@ -13,8 +14,11 @@ export function SecurityPage({ locale }: { locale: Locale }) {
       <section className="shell editorial-statement">
         <h2>{blocks.promise.title}</h2><p>{blocks.promise.text}</p>
       </section>
-      <AppStory locale={locale} screen="privacy" id="privacy" anchorId="privacy" main={blocks.consents}
-        supporting={{ consentWithdrawal: blocks.consentWithdrawal }} reverse />
+      <div className="shell app-story app-story-reverse" id="privacy">
+        <AppStory label={messages.home.screens.privacyLabel} id="privacy" main={blocks.consents}
+          supporting={{ consentWithdrawal: blocks.consentWithdrawal }} />
+        <AppScreenshot locale={locale} screen="privacy" />
+      </div>
       <section className="shell editorial-pair">
         <StoryPassage block={blocks.passwordless} />
         <div>

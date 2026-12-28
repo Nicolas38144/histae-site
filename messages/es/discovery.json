@@ -1,27 +1,15 @@
 {
   "discovery": {
-    "title": "Da el primer paso",
-    "intro": "Lee el perfil de Camille y descubre cómo podéis empezar a hablar y compartir fotos.",
-    "fiction": "Demo ficticia, sin cuenta de Histae.",
+    "title": "Del perfil a compartir fotos",
+    "intro": "Lee el perfil de Camille y prueba las dos opciones para ver cuándo se muestran las fotos.",
+    "fiction": "El perfil es ficticio. Puedes probar la demo sin cuenta.",
     "steps": [
       "El perfil",
-      "La conversación",
       "Las fotos"
     ],
     "name": "Camille, 29 años",
-    "bio": "Voy a conciertos sin conocer al grupo. El viernes acabé en primera fila. El sábado no tenía voz para contar por qué valió la pena.",
-    "chatIntro": "Os habéis gustado. El concierto te da pie a hacerle la primera pregunta.",
-    "chat": [
-      "Entonces, ¿valió la pena quedarse sin voz?",
-      "Sí. Pero para el próximo concierto necesito una segunda opinión.",
-      "Me apunto si me prometes la segunda fila."
-    ],
-    "continuationExample": {
-      "title": "Así sigue este match de ejemplo",
-      "agree": "Después de 24 horas, se pausa el envío. Durante las 24 horas de decisión, eliges seguir y se reserva uno de tus créditos. Camille también acepta. Los dos usáis Free, así que se reabre el chat y cada uno usa un crédito.",
-      "decline": "Si Camille dice que no o el plazo termina sin su acuerdo, el match termina y se libera tu crédito."
-    },
-    "photoIntro": "Tras hacer match, las fotos se pueden compartir en cuanto ambos dais vuestro permiso. Prueba las dos opciones.",
+    "bio": "Trabajo en una librería y descanso los lunes. Me encanta ir al cine a las cuatro de la tarde cuando hay tres personas en la sala.\n\nMe vendría bien alguien con quien ir a conciertos. Por lo visto mis amigos ya han tenido suficiente punk para toda la vida.",
+    "photoIntro": "En cuanto haces match puedes elegir si quieres enseñar tu foto. Marca una casilla y luego la otra para ver qué cambia.",
     "mine": "Quiero compartir mis fotos",
     "theirs": "Camille también acepta (simulación)",
     "waiting": "Las fotos siguen siendo privadas hasta que ambas personas acepten.",
@@ -35,15 +23,15 @@
     "tips": [
       {
         "title": "Un detalle que haga sonreír",
-        "text": "«Me invitan por mi tiramisú. Casi nunca lo hago yo.»"
+        "text": "«Aprendí a hacer tiramisú solo para poder desayunarlo.»"
       },
       {
         "title": "Un plan que sí te apetezca",
-        "text": "«Un partido en el estadio y patatas fritas al volver. Aunque pierda nuestro equipo.»"
+        "text": "«¿Vamos al partido el sábado? Conozco un bar al lado del estadio que hace unas bravas buenísimas.»"
       },
       {
         "title": "Una pregunta para romper el hielo",
-        "text": "«¿Qué película volverías a ver esta noche sin dudarlo?»"
+        "text": "«¿Qué peli podrías ver diez veces?»"
       }
     ],
     "guideEnd": "Usa la vista previa para ver cómo quedará tu presentación.",
@@ -74,10 +62,6 @@
         "text": "En Ajustes del iPhone, abre tu cuenta de Apple → Suscripciones → Histae para gestionar la renovación. Tras reinstalar, usa Restaurar compras en Histae con las mismas cuentas de Apple y Histae.",
         "action": "Abrir suscripciones de Apple"
       }
-    },
-    "chatSpeakers": [
-      "Tú",
-      "Camille"
-    ]
+    }
   }
 }

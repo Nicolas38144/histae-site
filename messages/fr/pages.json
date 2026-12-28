@@ -10,8 +10,8 @@
           "text": "Vous voyez son prénom, son âge, sa présentation et ses réponses. La photo reste cachée. L’aperçu permet aussi de vérifier comment votre propre profil apparaît."
         },
         "preferences": {
-          "title": "Les préférences comptent pour vous deux",
-          "text": "Votre âge, les personnes que vous recherchez et la distance doivent convenir aux deux. Par exemple, si vous acceptez 50 km et l’autre personne 20 km, vous ne pourrez vous découvrir qu’à 20 km maximum."
+          "title": "Des préférences compatibles",
+          "text": "L’âge, les personnes recherchées et la distance doivent convenir aux deux. Par exemple, si tu choisis un rayon de 50 km et l’autre personne un rayon de 20 km, tu ne verras son profil qu’à 20 km ou moins."
         },
         "location": {
           "title": "Pourquoi demander votre position ?",
@@ -115,7 +115,7 @@
         "status": "En préparation",
         "text": "La version iPhone est en préparation. Le test iOS et le lien App Store restent à annoncer."
       },
-      "previewTitle": "Explorez les écrans de Histae",
+      "previewTitle": "Deux exemples de profils",
       "footerNote": "Histae est réservé aux personnes de 18 ans et plus. L’inscription prend actuellement en charge les numéros français en +33."
     }
   }

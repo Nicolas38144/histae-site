@@ -1,52 +1,40 @@
 {
   "discovery": {
-    "title": "Faites le premier pas",
-    "intro": "Lisez le profil de Camille, puis voyez comment la conversation et le partage des photos peuvent commencer.",
-    "fiction": "Scène fictive, sans compte Histae.",
+    "title": "Du profil au partage des photos",
+    "intro": "Lis le profil de Camille, puis essaie les deux options de partage pour voir quand les photos apparaissent.",
+    "fiction": "Profil fictif. Tu peux essayer sans compte Histae.",
     "steps": [
       "Le profil",
-      "La conversation",
       "Les photos"
     ],
     "name": "Camille, 29 ans",
-    "bio": "Je vais souvent à des concerts sans connaître le groupe. Vendredi, j’ai fini au premier rang. Samedi, je n’avais plus de voix pour raconter pourquoi ça valait le coup.",
-    "chatIntro": "Vous vous êtes plu. Le détail du concert vous donne votre première question.",
-    "chat": [
-      "Alors, ça valait le coup de perdre votre voix ?",
-      "Oui. Mais j’ai besoin d’un avis extérieur pour le prochain concert.",
-      "Je viens si vous me promettez le deuxième rang."
-    ],
-    "continuationExample": {
-      "title": "La suite du match, dans cet exemple",
-      "agree": "Après 24 heures, l’envoi s’arrête. Pendant les 24 heures de décision, vous choisissez de poursuivre et votre crédit est réservé. Camille accepte aussi. Vous êtes tous les deux sur Free, la conversation reprend et chacun utilise un crédit.",
-      "decline": "Si Camille refuse ou si le délai expire sans son accord, le match se termine et votre crédit est libéré."
-    },
-    "photoIntro": "Dans un match, vous pouvez partager vos photos dès que vous le souhaitez tous les deux. Essayez avec ces deux accords.",
+    "bio": "Je bosse en librairie et le lundi c’est mon jour de repos. J’adore aller au ciné à 14 h quand il y a trois personnes dans la salle.\n\nEn ce moment je cherche surtout quelqu’un pour m’accompagner à des concerts. Mes potes en ont marre du punk, apparemment.",
+    "photoIntro": "Dès le match, tu peux choisir de montrer ta photo. Coche une case, puis l’autre pour voir ce qui change.",
     "mine": "Je souhaite montrer mes photos",
     "theirs": "Camille donne aussi son accord (simulation)",
     "waiting": "Les photos restent privées tant que les deux personnes n’ont pas donné leur accord.",
-    "revealed": "Les deux accords sont réunis : les photos peuvent être révélées.",
+    "revealed": "Les deux personnes sont d’accord. Les photos apparaissent.",
     "portrait": "Portrait illustré pour la démonstration",
-    "next": "Passez à la suite",
+    "next": "Passer aux photos",
     "restart": "Recommencer",
     "try": "Essayer la démo",
-    "guideTitle": "Des idées pour votre profil",
-    "guideIntro": "Quelques mots qui vous ressemblent peuvent donner envie de vous répondre.",
+    "guideTitle": "Des idées pour ton profil",
+    "guideIntro": "Pense à ce que tu raconterais à quelqu’un qui vient de te rencontrer.",
     "tips": [
       {
         "title": "Un détail qui fait sourire",
-        "text": "« On m’invite pour mon tiramisu. C’est rarement moi qui le fais. »"
+        "text": "« J’ai appris à faire le tiramisu juste pour pouvoir en manger au petit déj. »"
       },
       {
-        "title": "Un rendez-vous qui vous plairait",
-        "text": "« Un match au stade et des frites au retour. Même si notre équipe perd. »"
+        "title": "Un rendez-vous qui te plairait",
+        "text": "« On va voir un match samedi ? Je connais une bonne baraque à frites à côté du stade. »"
       },
       {
         "title": "Une question pour lancer l’échange",
-        "text": "« Quel film pourriez-vous revoir ce soir sans hésiter ? »"
+        "text": "« C’est quoi le film que tu pourrais revoir dix fois ? »"
       }
     ],
-    "guideEnd": "Relisez votre présentation dans l’aperçu du profil.",
+    "guideEnd": "Relis ta présentation dans l’aperçu de ton profil.",
     "search": "Rechercher une réponse",
     "category": "Sujet",
     "categories": {
@@ -74,10 +62,6 @@
         "text": "Dans les réglages de votre iPhone, ouvrez votre compte Apple → Abonnements → Histae pour gérer le renouvellement. Après une réinstallation, utilisez Restaurer mes achats dans Histae avec les mêmes comptes Apple et Histae.",
         "action": "Ouvrir les abonnements Apple"
       }
-    },
-    "chatSpeakers": [
-      "Vous",
-      "Camille"
-    ]
+    }
   }
 }

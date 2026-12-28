@@ -1,7 +1,3 @@
-import { getMessagesForLocale } from "../messages";
-import type { Locale } from "../lib/site-config";
-import { AppScreenshot } from "./app-screenshot";
-
 type StoryBlock = { title: string; text: string };
 type StoryBlocks = Readonly<Record<string, StoryBlock>>;
 
@@ -24,27 +20,20 @@ export function StoryDetails({ blocks }: { blocks: StoryBlocks }) {
   );
 }
 
-export function AppStory({ locale, screen, id, main, supporting = {}, more = {}, reverse = false, anchorId }: {
-  locale: Locale;
-  screen: "feed" | "chat" | "privacy";
+export function AppStory({ label, id, main, supporting = {}, more = {} }: {
+  label: string;
   id: string;
   main: StoryBlock;
   supporting?: StoryBlocks;
   more?: StoryBlocks;
-  reverse?: boolean;
-  anchorId?: string;
 }) {
-  const screens = getMessagesForLocale(locale).home.screens;
   return (
-    <section id={anchorId} className={`shell app-story${reverse ? " app-story-reverse" : ""}`} aria-labelledby={`story-${id}`}>
-      <div className="story-copy">
-        <p className="eyebrow">{screens[`${screen}Label`]}</p>
-        <h2 id={`story-${id}`}>{main.title}</h2>
-        <p className="story-lead">{main.text}</p>
-        {Object.entries(supporting).map(([key, block]) => <StoryPassage key={key} block={block} />)}
-        <StoryDetails blocks={more} />
-      </div>
-      <AppScreenshot locale={locale} screen={screen} />
+    <section className="story-copy" aria-labelledby={`story-${id}`}>
+      <p className="eyebrow">{label}</p>
+      <h2 id={`story-${id}`}>{main.title}</h2>
+      <p className="story-lead">{main.text}</p>
+      {Object.entries(supporting).map(([key, block]) => <StoryPassage key={key} block={block} />)}
+      <StoryDetails blocks={more} />
     </section>
   );
 }

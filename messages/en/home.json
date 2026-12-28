@@ -5,10 +5,9 @@
     "intro": "Read someone’s profile, chat if the interest is mutual and share photos when you both feel like it.",
     "primary": "Check how to get access",
     "status": "Android by invitation · iPhone in development",
-    "scene": {
-      "title": "It started with a gig.",
-      "intro": "Camille mentions ending up in the front row at her last gig. Once you match, you already know what you want to ask.",
-      "caption": "Fictional conversation"
+    "preview": {
+      "name": "Léa, 27",
+      "bio": "I moved here in September. I know exactly when the bakery opens, still figuring out the rest 😅\n\nI read a lot of crime fiction. Got any recommendations?"
     },
     "journey": {
       "title": "How does it work?",
@@ -36,17 +35,18 @@
       "examples": {
         "sam": {
           "name": "Sam, 22",
-          "line": "I’m unbeatable online. At bowling, I aim for the gutter."
+          "line": "I’m doing an apprenticeship. Usually free on Thursday nights if you fancy a game of bowling?"
         },
         "nina": {
           "name": "Nina, 27",
-          "line": "My vote is for a market, two coffees and something neither of us knows how to cook."
+          "line": "My sister and I go to the market on Sundays. We usually come back with a roast chicken and all the local gossip."
         },
         "alex": {
           "name": "Alex, 32",
-          "line": "My dog picks the route. I pick where we stop for a drink afterwards."
+          "line": "My kid’s with me every other week. I’d like something serious eventually. Happy to take it slow."
         }
-      }
+      },
+      "caption": "Fictional example profile"
     },
     "answers": {
       "title": "Before you try it",
@@ -73,10 +73,7 @@
     "closingTitle": "Want to see how it starts?",
     "closingText": "Histae is in invitation-only testing on Android. You can try the demo here without an invitation.",
     "screens": {
-      "caption": "App screenshots · fictional profiles and conversations.",
-      "feed": "The Histae feed shows Léa, 27, and a long personal introduction, without a photo.",
-      "profile": "Camille’s Histae profile, with a detailed personal introduction.",
-      "chat": "A Histae conversation between Léa and Camille, with three fictional messages.",
+      "caption": "Histae app screenshot",
       "credits": "The Histae credits screen separates weekly credits from optional video credits.",
       "privacy": "The Histae consent screen offers separate controls for sensitive data and location.",
       "feedLabel": "Discover each other",

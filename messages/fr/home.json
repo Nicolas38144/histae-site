@@ -5,10 +5,9 @@
     "intro": "Lisez un profil, discutez si l’intérêt est partagé et montrez vos photos quand vous en avez tous les deux envie.",
     "primary": "Voir les conditions d’accès",
     "status": "Android sur invitation · iPhone en préparation",
-    "scene": {
-      "title": "Tout est parti d’un concert.",
-      "intro": "Camille parle du dernier concert où elle a fini au premier rang. Après le match, vous avez déjà une question à lui poser.",
-      "caption": "Exemple de conversation fictive"
+    "preview": {
+      "name": "Léa, 27 ans",
+      "bio": "J’ai emménagé ici en septembre. Je connais déjà les horaires de la boulangerie par cœur. Pour le reste, je découvre encore 😅\n\nJe lis pas mal de polars. Si t’en as un à me conseiller, je prends !"
     },
     "journey": {
       "title": "Comment ça se passe ?",
@@ -29,24 +28,25 @@
       "link": "Découvrir le fonctionnement"
     },
     "profiles": {
-      "title": "Quelques mots suffisent pour commencer.",
-      "intro": "Une habitude bizarre ou ce que vous aimeriez faire samedi. Écrivez comme vous parlez.",
-      "link": "Des idées pour écrire votre profil",
+      "title": "Qu’est-ce que tu mettrais sur ton profil ?",
+      "intro": "Une habitude, un truc que tu aimerais essayer à deux… Écris comme tu parles.",
+      "link": "Des idées pour ton profil",
       "examplesLabel": "Exemples de profils fictifs",
       "examples": {
         "sam": {
           "name": "Sam, 22 ans",
-          "line": "En ligne, je suis imbattable. Au bowling, je vise les rigoles."
+          "line": "Je suis en alternance, souvent dispo le jeudi soir. Ça te dit un bowling ?"
         },
         "nina": {
           "name": "Nina, 27 ans",
-          "line": "Je vote pour un marché, deux cafés et quelque chose qu’on ne sait pas cuisiner."
+          "line": "Le dimanche je vais au marché avec ma sœur. En général on rentre avec du poulet rôti et les derniers potins du quartier."
         },
         "alex": {
           "name": "Alex, 32 ans",
-          "line": "Mon chien choisit le trajet. Je choisis où on prend l’apéro après."
+          "line": "Papa une semaine sur deux. J’aimerais bien rencontrer quelqu’un avec qui ça peut devenir sérieux, en prenant le temps."
         }
-      }
+      },
+      "caption": "Exemple de profil fictif"
     },
     "answers": {
       "title": "Avant d’essayer",
@@ -73,10 +73,7 @@
     "closingTitle": "Envie de voir comment ça commence ?",
     "closingText": "Histae est en test sur Android pour les personnes invitées. Vous pouvez essayer la démo ici, même sans invitation.",
     "screens": {
-      "caption": "Captures de l’application · profils et échanges fictifs.",
-      "feed": "Le feed Histae affiche Léa, 27 ans, et une longue présentation personnelle, sans photo.",
-      "profile": "Le profil Camille dans Histae, avec une présentation personnelle développée.",
-      "chat": "Une conversation Histae entre Léa et Camille, avec trois messages fictifs.",
+      "caption": "Capture de l’application Histae",
       "credits": "L’écran des crédits Histae distingue les crédits hebdomadaires et les crédits des vidéos facultatives.",
       "privacy": "L’écran Histae des consentements permet de gérer séparément les données sensibles et la localisation.",
       "feedLabel": "Se découvrir",

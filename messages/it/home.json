@@ -5,10 +5,9 @@
     "intro": "Leggi un profilo, scrivi se l’interesse è reciproco e condividi le foto quando ne avete voglia entrambi.",
     "primary": "Scopri come accedere",
     "status": "Android su invito · iPhone in preparazione",
-    "scene": {
-      "title": "È cominciato tutto con un concerto.",
-      "intro": "Camille racconta di essere finita in prima fila all’ultimo concerto. Dopo il match sai già cosa chiederle.",
-      "caption": "Esempio di conversazione inventata"
+    "preview": {
+      "name": "Léa, 27 anni",
+      "bio": "Mi sono trasferita qui a settembre. Del panificio so già gli orari a memoria, per il resto mi sto ancora orientando 😅\n\nLeggo un sacco di gialli. Me ne consigli uno?"
     },
     "journey": {
       "title": "Come funziona?",
@@ -36,17 +35,18 @@
       "examples": {
         "sam": {
           "name": "Sam, 22 anni",
-          "line": "Online sono imbattibile. A bowling miro al canale."
+          "line": "Sto facendo un apprendistato e di solito il giovedì sera sono libero. Ti va una partita a bowling?"
         },
         "nina": {
           "name": "Nina, 27 anni",
-          "line": "Io voto per un mercato, due caffè e qualcosa che nessuno dei due sappia cucinare."
+          "line": "La domenica vado al mercato con mia sorella. Di solito torniamo con un pollo arrosto e tutti i pettegolezzi del quartiere."
         },
         "alex": {
           "name": "Alex, 32 anni",
-          "line": "Il mio cane sceglie la strada. Io scelgo dove fermarci a bere qualcosa dopo."
+          "line": "Ho un figlio che sta con me a settimane alterne. Mi piacerebbe una storia seria, senza correre."
         }
-      }
+      },
+      "caption": "Esempio di profilo di fantasia"
     },
     "answers": {
       "title": "Prima di provare",
@@ -73,10 +73,7 @@
     "closingTitle": "Ti va di vedere come comincia?",
     "closingText": "Histae è in prova su Android su invito. Qui puoi provare la demo anche senza invito.",
     "screens": {
-      "caption": "Schermate dell’app · profili e conversazioni di fantasia.",
-      "feed": "Il feed di Histae mostra Léa, 27 anni, e una lunga presentazione personale, senza foto.",
-      "profile": "Il profilo di Camille su Histae, con una presentazione personale approfondita.",
-      "chat": "Una conversazione su Histae tra Léa e Camille, con tre messaggi di fantasia.",
+      "caption": "Schermata dell’app Histae",
       "credits": "La schermata dei crediti di Histae distingue i crediti settimanali da quelli dei video facoltativi.",
       "privacy": "La schermata dei consensi di Histae offre controlli separati per dati sensibili e posizione.",
       "feedLabel": "Scoprirsi",

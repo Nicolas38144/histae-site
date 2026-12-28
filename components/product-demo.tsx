@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 import type { AppMessages } from '../messages';
-import { DemoProfile, DemoConversation, DemoPhotos } from './product-demo/demo-panels';
+import { DemoProfile, DemoPhotos } from './product-demo/demo-panels';
 import { demoSteps, useProductDemo } from './product-demo/use-product-demo';
 
 type Copy = Pick<AppMessages['discovery'],
-  'title' | 'intro' | 'fiction' | 'steps' | 'name' | 'bio' | 'chatIntro' | 'chat' | 'chatSpeakers' | 'continuationExample' |
+  'title' | 'intro' | 'fiction' | 'steps' | 'name' | 'bio' |
   'photoIntro' | 'mine' | 'theirs' | 'revealed' | 'waiting' | 'portrait' | 'next' | 'restart'>;
 
 export function ProductDemo({ copy }: { copy: Copy }) {
@@ -34,7 +34,6 @@ export function ProductDemo({ copy }: { copy: Copy }) {
       <div className="demo-panel" id="demo-panel">
         <h3 ref={heading} tabIndex={-1}>{copy.steps[demoSteps.indexOf(journey.step)]}</h3>
         {journey.step === 'profile' && <DemoProfile copy={copy} />}
-        {journey.step === 'conversation' && <DemoConversation copy={copy} />}
         {journey.step === 'photos' && <DemoPhotos copy={copy} mine={journey.mine} theirs={journey.theirs} onMineChange={journey.setMine} onTheirsChange={journey.setTheirs} />}
       </div>
       <div className="demo-actions">

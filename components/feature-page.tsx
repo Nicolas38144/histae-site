@@ -20,12 +20,14 @@ export async function FeaturePage({ locale }: { locale: Locale }) {
   return (
     <InformationPage locale={locale} page={page}>
       <ProductDemo copy={messages.discovery} />
-      <AppStory locale={locale} screen="feed" id="profile" main={blocks.profile}
-        supporting={{ reading: blocks.reading, preferences: blocks.preferences }}
-        more={{ discovery: blocks.discovery, location: blocks.location, stableDecisions: blocks.stableDecisions, pause: blocks.pause }} />
-      <AppStory locale={locale} screen="chat" id="conversationWindow" main={blocks.conversationWindow}
-        supporting={{ continuationWindow: blocks.continuationWindow, photoReveal: blocks.photoReveal }}
-        more={{ reciprocity: blocks.reciprocity, messaging: blocks.messaging, notifications: blocks.notifications }} reverse />
+      <div className="shell feature-stories">
+        <AppStory label={messages.home.screens.feedLabel} id="profile" main={blocks.profile}
+          supporting={{ reading: blocks.reading, preferences: blocks.preferences }}
+          more={{ discovery: blocks.discovery, location: blocks.location, stableDecisions: blocks.stableDecisions, pause: blocks.pause }} />
+        <AppStory label={messages.home.screens.chatLabel} id="conversationWindow" main={blocks.conversationWindow}
+          supporting={{ continuationWindow: blocks.continuationWindow, photoReveal: blocks.photoReveal }}
+          more={{ reciprocity: blocks.reciprocity, messaging: blocks.messaging, notifications: blocks.notifications }} />
+      </div>
       <ProfileWritingGuide copy={messages.discovery} />
       <section className="shell editorial-pair">
         <StoryPassage block={blocks.dailyUse} />

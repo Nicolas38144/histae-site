@@ -1,18 +1,5 @@
 {
   "fr": {
-    "feed": {
-      "original": "26736c419290",
-      "small": "4ca4248f7e55",
-      "medium": "2bc9752b27bb"
-    },
-    "profile": {
-      "original": "91e0e023092b",
-      "small": "5028b81ed072"
-    },
-    "chat": {
-      "original": "c9ebfac78754",
-      "small": "d2adf15fedbc"
-    },
     "credits": {
       "original": "1d123be85540",
       "small": "1fef8f4afca4"
@@ -23,19 +10,6 @@
     }
   },
   "en": {
-    "feed": {
-      "original": "55b95c968cb8",
-      "small": "226453322a9a",
-      "medium": "791b243f2847"
-    },
-    "profile": {
-      "original": "a091f7f8a86f",
-      "small": "e09483cc35c1"
-    },
-    "chat": {
-      "original": "022c0d30cd33",
-      "small": "06d3c15c7c05"
-    },
     "credits": {
       "original": "346bf4eef8e1",
       "small": "147d75e0f664"
@@ -46,19 +20,6 @@
     }
   },
   "es": {
-    "feed": {
-      "original": "52f0fa0da854",
-      "small": "8c148bdb9b79",
-      "medium": "fdb62cecf4ec"
-    },
-    "profile": {
-      "original": "093e19495e89",
-      "small": "b9de888132bd"
-    },
-    "chat": {
-      "original": "840db5ca47ee",
-      "small": "e80d04f5b073"
-    },
     "credits": {
       "original": "09c68da0ff39",
       "small": "200aecd65d39"
@@ -69,19 +30,6 @@
     }
   },
   "it": {
-    "feed": {
-      "original": "a07a4409fb61",
-      "small": "334636430d60",
-      "medium": "d68d8848d4bb"
-    },
-    "profile": {
-      "original": "cd8fc572a72b",
-      "small": "e3e1d896e392"
-    },
-    "chat": {
-      "original": "5e2659ad9cf5",
-      "small": "6a80bdd465f2"
-    },
     "credits": {
       "original": "7a32da89f584",
       "small": "aa597d468f11"

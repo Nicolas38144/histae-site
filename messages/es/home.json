@@ -5,10 +5,9 @@
     "intro": "Lee un perfil, habla si el interés es mutuo y comparte tus fotos cuando os apetezca a los dos.",
     "primary": "Consulta cómo acceder",
     "status": "Android por invitación · iPhone en preparación",
-    "scene": {
-      "title": "Todo empezó con un concierto.",
-      "intro": "Camille cuenta que en su último concierto acabó en primera fila. Hacéis match y ya tienes algo que preguntarle.",
-      "caption": "Ejemplo de conversación ficticia"
+    "preview": {
+      "name": "Léa, 27 años",
+      "bio": "Me mudé aquí en septiembre. Ya me sé de memoria el horario de la panadería, el resto lo voy descubriendo 😅\n\nLeo bastante novela negra. ¿Me recomiendas alguna?"
     },
     "journey": {
       "title": "¿Cómo funciona?",
@@ -36,17 +35,18 @@
       "examples": {
         "sam": {
           "name": "Sam, 22 años",
-          "line": "En línea soy imbatible. En la bolera, apunto al canal."
+          "line": "Estoy haciendo prácticas y suelo tener libres los jueves por la tarde. ¿Te apetece ir a la bolera?"
         },
         "nina": {
           "name": "Nina, 27 años",
-          "line": "Mi plan: un mercado, dos cafés y algo que ninguno de los dos sepa cocinar."
+          "line": "Los domingos voy al mercado con mi hermana. Solemos volver con un pollo asado y todos los cotilleos del barrio."
         },
         "alex": {
           "name": "Alex, 32 años",
-          "line": "Mi perro elige el camino. Yo elijo dónde nos tomamos algo después."
+          "line": "Mi peque está conmigo una semana sí y otra no. Me gustaría encontrar algo serio, sin prisas."
         }
-      }
+      },
+      "caption": "Ejemplo de perfil ficticio"
     },
     "answers": {
       "title": "Antes de probar",
@@ -73,10 +73,7 @@
     "closingTitle": "¿Te apetece ver cómo empieza?",
     "closingText": "Histae está en pruebas en Android por invitación. Puedes probar la demo aquí sin invitación.",
     "screens": {
-      "caption": "Capturas de la app · perfiles y conversaciones ficticios.",
-      "feed": "El feed de Histae muestra a Léa, de 27 años, y una presentación personal larga, sin foto.",
-      "profile": "El perfil de Camille en Histae, con una presentación personal detallada.",
-      "chat": "Una conversación de Histae entre Léa y Camille, con tres mensajes ficticios.",
+      "caption": "Captura de la app Histae",
       "credits": "La pantalla de créditos de Histae distingue los créditos semanales y los de vídeos opcionales.",
       "privacy": "La pantalla de consentimientos de Histae ofrece controles separados para datos sensibles y ubicación.",
       "feedLabel": "Descubrirse",

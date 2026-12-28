@@ -4,8 +4,7 @@ import { getCommercialValues } from "../lib/plans";
 import { localizedHref, type Locale } from "../lib/site-config";
 import { getMessagesForLocale } from "../messages";
 import { StructuredData } from "./structured-data";
-import { AppScreenshot } from "./app-screenshot";
-import { ConversationMessages } from "./product-demo/demo-panels";
+import { ProfilePreview } from "./profile-preview";
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "home" });
@@ -19,7 +18,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
   return (
     <main id="main-content" className="home-page" tabIndex={-1}>
       <StructuredData locale={locale} />
-      <section className="hero shell screenshot-hero" aria-labelledby="hero-title">
+      <section className="hero shell profile-hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">{home.eyebrow}</p>
           <h1 id="hero-title">{home.title}</h1>
@@ -30,17 +29,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </div>
           <p className="hero-status">{home.status}</p>
         </div>
-        <AppScreenshot locale={locale} screen="feed" priority />
-      </section>
-      <section className="shell home-scene" aria-labelledby="scene-title">
-        <div className="section-heading">
-          <h2 id="scene-title">{home.scene.title}</h2>
-          <p>{home.scene.intro}</p>
-        </div>
-        <figure>
-          <ConversationMessages copy={discovery} />
-          <figcaption>{home.scene.caption}</figcaption>
-        </figure>
+        <ProfilePreview profile={home.preview} caption={home.profiles.caption} />
       </section>
       <section className="shell home-journey" aria-labelledby="journey-title">
         <div className="section-heading"><h2 id="journey-title">{home.journey.title}</h2></div>
@@ -53,14 +42,15 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
       <section className="shell home-profiles" aria-labelledby="profiles-title">
         <div className="section-heading">
+          <p className="eyebrow">{home.profiles.examplesLabel}</p>
           <h2 id="profiles-title">{home.profiles.title}</h2>
           <p>{home.profiles.intro}</p>
           <Link className="text-link" href={`${features}#writing-guide`}>{home.profiles.link}<span aria-hidden="true"> →</span></Link>
         </div>
-        <ul aria-label={home.profiles.examplesLabel}>
+        <ul>
           {Object.values(home.profiles.examples).map(example => <li key={example.name}>
             <p className="profile-name">{example.name}</p>
-            <blockquote>{example.line}</blockquote>
+            <p>{example.line}</p>
           </li>)}
         </ul>
       </section>
