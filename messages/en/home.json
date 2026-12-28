@@ -73,7 +73,7 @@
     "closingTitle": "Want to see how it starts?",
     "closingText": "Histae is in invitation-only testing on Android. You can try the demo here without an invitation.",
     "screens": {
-      "caption": "Histae app screenshot",
+      "caption": "Histae app preview",
       "credits": "The Histae credits screen separates weekly credits from optional video credits.",
       "privacy": "The Histae consent screen offers separate controls for sensitive data and location.",
       "feedLabel": "Discover each other",

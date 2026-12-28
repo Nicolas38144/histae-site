@@ -70,3 +70,26 @@ test("the profile demo goes straight to mutual photo sharing and resets both cho
   await expect(choices.first()).not.toBeChecked();
   await expect(choices.last()).not.toBeChecked();
 });
+
+test("app previews preserve the entire phone screen below the site header", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/fr/");
+  await expect(page.locator(".app-screenshot")).toBeInViewport({ ratio: 1 });
+
+  await page.setViewportSize({ width: 375, height: 667 });
+  for (const [route, count] of [["", 1], ["download/", 2], ["pricing/", 1], ["security/", 1]]) {
+    await page.goto("/fr/" + route);
+    const screens = page.locator(".phone-frame img");
+    await expect(screens).toHaveCount(count);
+    for (const screen of await screens.all()) {
+      const { width, height, available } = await screen.evaluate(async image => {
+        image.scrollIntoView({ block: "center", behavior: "instant" });
+        await image.decode();
+        const { width, height } = image.getBoundingClientRect();
+        return { width, height, available: innerHeight - document.querySelector(".site-header").offsetHeight };
+      });
+      expect(height).toBeLessThanOrEqual(available);
+      expect(Math.abs(height - width * 844 / 390)).toBeLessThan(1);
+    }
+  }
+});

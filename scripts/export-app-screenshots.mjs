@@ -15,7 +15,7 @@ for (const locale of ['fr', 'en', 'es', 'it']) {
   const output = resolve(root, 'public/images/app', locale);
   versions[locale] = {};
   await mkdir(output, { recursive: true });
-  for (const screen of ['credits', 'privacy']) {
+  for (const screen of ['feed', 'profile', 'credits', 'privacy']) {
     const source = sharp(resolve(input, locale, `${screen}.png`));
     const { width, height } = await source.metadata();
     if (width !== 780 || height !== 1688) {

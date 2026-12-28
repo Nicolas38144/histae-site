@@ -2,12 +2,11 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { localizedHref, mobilePlatforms, type Locale } from "../lib/site-config";
 import { getMessagesForLocale } from "../messages";
-import { ProfilePreview } from "./profile-preview";
+import { AppScreenshot } from "./app-screenshot";
 
 export async function DownloadPage({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
-  const { home, discovery, pages } = getMessagesForLocale(locale);
-  const page = pages.download;
+  const page = getMessagesForLocale(locale).pages.download;
   return (
     <main id="main-content" tabIndex={-1} className="information-page availability-page">
       <section className="shell page-intro" aria-labelledby="page-title">
@@ -35,8 +34,8 @@ export async function DownloadPage({ locale }: { locale: Locale }) {
       <section className="shell availability-previews" aria-labelledby="previews-title">
         <h2 id="previews-title">{page.previewTitle}</h2>
         <div className="launch-gallery">
-          <ProfilePreview profile={home.preview} caption={home.profiles.caption} />
-          <ProfilePreview profile={discovery} caption={home.profiles.caption} />
+          <AppScreenshot locale={locale} screen="feed" />
+          <AppScreenshot locale={locale} screen="profile" />
         </div>
       </section>
       <section className="shell page-closing">

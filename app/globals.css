@@ -334,32 +334,30 @@ main.page-intro { max-width: 54rem; padding-block: clamp(5rem, 11vw, 10rem) clam
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
-/* Real application screens give the editorial pages a visual rhythm. */
-.app-screenshot { margin: 0; width: min(100%, 330px); justify-self: center; position: relative; }
-.phone-frame { padding: 8px; background: #1b2333; border: 1px solid rgba(249,247,242,.24); border-radius: 32px; box-shadow: 0 28px 65px rgba(0,0,0,.35); overflow: hidden; }
-.app-screenshot .phone-frame img { display: block; width: 100%; height: auto; border-radius: 24px; background: #001722; }
+/* Reserve space for the sticky header, frame and caption. Keep the whole 390 × 844 screen visible. */
+.app-screenshot {
+  --screen-height: calc(100svh - var(--site-header-height) - 5rem - var(--preview-offset, 0px));
+  margin: 0;
+  width: min(100%, 330px, calc(var(--screen-height) * 390 / 844 + 18px));
+  justify-self: center;
+}
+.phone-frame { padding: 8px; background: #1b2333; border: 1px solid rgba(249,247,242,.24); border-radius: 32px; box-shadow: 0 28px 65px rgba(0,0,0,.35); }
+.phone-frame img { display: block; width: 100%; height: auto; border-radius: 8% / 3.7%; background: var(--night); }
 .app-screenshot figcaption { max-width: 28rem; margin: 1.1rem auto 0; text-align: center; color: var(--faint); font-size: .73rem; line-height: 1.6; }
 .home-page > :is(.profile-hero, .home-journey, .home-profiles, .home-answers) { max-width: 52rem; }
 .profile-hero {
+  --hero-padding: clamp(2rem, 4.5vw, 3.75rem);
   grid-template-columns: minmax(0, 1fr) minmax(0, 18.5rem);
-  min-height: auto; gap: clamp(1.75rem, 4vw, 3.5rem); padding-block: clamp(2rem, 4.5vw, 3.75rem);
+  min-height: auto; gap: clamp(1.75rem, 4vw, 3.5rem); padding-block: var(--hero-padding);
+}
+@media (min-width: 641px) {
+  .profile-hero .app-screenshot { --preview-offset: var(--hero-padding); align-self: start; }
 }
 .profile-hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.75rem); letter-spacing: -.05em; line-height: 1.04; }
 .profile-hero .hero-intro { max-width: 43ch; margin-top: 1.2rem; }
 .profile-hero .hero-actions { margin-top: 1.6rem; gap: .55rem 1.35rem; }
 .profile-hero .hero-actions .text-link { min-height: 44px; }
 .hero-status { margin-top: .85rem; color: var(--muted); font-size: .88rem; }
-.profile-preview { width: min(100%, 20rem); margin: 0; justify-self: center; }
-.profile-preview .phone-frame { background: var(--night); padding: 1.15rem .8rem .85rem; border: 6px solid #293144; }
-.profile-preview .wordmark-logo { width: 7rem; margin: 0 0 1rem .45rem; }
-.profile-preview article {
-  padding: 1rem; border-radius: 1rem; background: linear-gradient(160deg, #24243d, #171f30);
-  border: 1px solid var(--line); border-top-color: #dfabca; overflow-wrap: anywhere;
-}
-.profile-preview .preview-name { margin-top: 0; font: 400 1.85rem/1.1 Georgia, serif; letter-spacing: -.04em; }
-.profile-preview p { margin-top: .9rem; font-size: .95rem; }
-.profile-preview .preview-name + p { border-top: 1px solid var(--line); padding-top: .9rem; }
-.profile-preview figcaption { margin-top: .85rem; text-align: center; color: var(--muted); font-size: .8rem; }
 .feature-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 5rem); padding-block: 2rem 5rem; }
 .app-story { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(3rem,8vw,8rem); align-items: center; padding-block: clamp(3.5rem,8vw,7rem); }
 .app-story-reverse .story-copy { order: 2; }
@@ -387,7 +385,6 @@ main.page-intro { max-width: 54rem; padding-block: clamp(5rem, 11vw, 10rem) clam
 .editorial-statement { max-width: 800px; margin-block: 3rem 1rem; text-align: center; }
 .editorial-statement > p { margin-top: 1.4rem; color: var(--muted); font-family: Georgia,"Times New Roman",serif; font-size: clamp(1.3rem,3vw,1.8rem); line-height: 1.65; }
 .launch-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,20rem)); justify-content: center; gap: 2.5rem; align-items: start; padding-block: 3rem; }
-.launch-gallery .profile-preview:nth-child(2) { margin-top: 4rem; }
 .pricing-reading { padding-block: 3rem; }
 .pricing-reading .story-passage:first-child { margin-top: 0; }
 .faq-topics { max-width: 52rem; }
@@ -442,10 +439,8 @@ main.page-intro { max-width: 54rem; padding-block: clamp(5rem, 11vw, 10rem) clam
 @media (max-width: 640px) {
   .app-story { grid-template-columns: 1fr; }
   .app-story-reverse .story-copy { order: 0; }
-  .app-story .app-screenshot { width: min(100%,300px); }
   .editorial-pair, .feature-stories { grid-template-columns: 1fr; }
   .launch-gallery { grid-template-columns: 1fr; gap: 2.5rem; }
-  .launch-gallery .profile-preview:nth-child(2) { margin-top: 0; }
   .credits-invitation { padding: 1.5rem; }
 }
 
@@ -494,7 +489,7 @@ main.page-intro { max-width: 54rem; padding-block: clamp(5rem, 11vw, 10rem) clam
 .plan-price strong { overflow-wrap: anywhere; }
 .pricing-card .plan-price strong { font-size: clamp(1.7rem,3vw,2.8rem); }
 @media (max-width: 850px) {
-  .profile-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); padding-block: 2rem 2.4rem; }
+  .profile-hero { --hero-padding: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); padding-bottom: 2.4rem; }
 }
 @media (max-width: 640px) {
   .profile-hero { grid-template-columns: minmax(0, 1fr); }

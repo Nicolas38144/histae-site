@@ -4,7 +4,7 @@ import { getCommercialValues } from "../lib/plans";
 import { localizedHref, type Locale } from "../lib/site-config";
 import { getMessagesForLocale } from "../messages";
 import { StructuredData } from "./structured-data";
-import { ProfilePreview } from "./profile-preview";
+import { AppScreenshot } from "./app-screenshot";
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "home" });
@@ -29,7 +29,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </div>
           <p className="hero-status">{home.status}</p>
         </div>
-        <ProfilePreview profile={home.preview} caption={home.profiles.caption} />
+        <AppScreenshot locale={locale} screen="feed" priority />
       </section>
       <section className="shell home-journey" aria-labelledby="journey-title">
         <div className="section-heading"><h2 id="journey-title">{home.journey.title}</h2></div>

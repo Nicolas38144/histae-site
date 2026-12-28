@@ -4,11 +4,19 @@ import type { Locale } from "../lib/site-config";
 
 type ScreenKind = keyof typeof screenshotVersions[Locale];
 
-export function AppScreenshot({ locale, screen }: {
+export function AppScreenshot({ locale, screen, priority = false }: {
   locale: Locale;
   screen: ScreenKind;
+  priority?: boolean;
 }) {
-  const copy = getMessagesForLocale(locale).home.screens;
+  const { home, discovery } = getMessagesForLocale(locale);
+  const alt = {
+    feed: `${home.preview.name} — ${home.preview.bio}`,
+    profile: `${discovery.name} — ${discovery.bio}`,
+    credits: home.screens.credits,
+    privacy: home.screens.privacy,
+  }[screen];
+  const caption = screen === "feed" || screen === "profile" ? home.profiles.caption : home.screens.caption;
   const version = screenshotVersions[locale][screen];
   const base = `/images/app/${locale}/${screen}`;
   const original = `${base}.webp?v=${version.original}`;
@@ -21,9 +29,9 @@ export function AppScreenshot({ locale, screen }: {
         {/* Static export: ship already resized and compressed local assets. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={original} srcSet={sources} sizes={sizes} width={780} height={1688}
-          alt={copy[screen]} loading="lazy" decoding="async" />
+          alt={alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />
       </div>
-      <figcaption>{copy.caption}</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }

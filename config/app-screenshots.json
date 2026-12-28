@@ -1,42 +1,74 @@
 {
   "fr": {
+    "feed": {
+      "original": "e196bbcba924",
+      "small": "5ade26aff979"
+    },
+    "profile": {
+      "original": "f469ef53f63c",
+      "small": "00655e6abcae"
+    },
     "credits": {
-      "original": "1d123be85540",
-      "small": "1fef8f4afca4"
+      "original": "8a190cee0248",
+      "small": "5bf3f10e9afd"
     },
     "privacy": {
-      "original": "e4ef2f06203f",
-      "small": "d2d383b12fd0"
+      "original": "1e371746a09e",
+      "small": "5ed4c82ec2db"
     }
   },
   "en": {
+    "feed": {
+      "original": "2bbf1aa87ee8",
+      "small": "1047bd145254"
+    },
+    "profile": {
+      "original": "c7321efe0cba",
+      "small": "c1d8cb90fb7a"
+    },
     "credits": {
-      "original": "346bf4eef8e1",
-      "small": "147d75e0f664"
+      "original": "dbc8a705d026",
+      "small": "c68884760b33"
     },
     "privacy": {
-      "original": "1f09edbdaa06",
-      "small": "0b3d02dc2924"
+      "original": "2783e6b1178d",
+      "small": "b9635bf04afd"
     }
   },
   "es": {
+    "feed": {
+      "original": "fe617b90a869",
+      "small": "cbd704152acd"
+    },
+    "profile": {
+      "original": "30648a5314df",
+      "small": "2db42ee15a6c"
+    },
     "credits": {
-      "original": "09c68da0ff39",
-      "small": "200aecd65d39"
+      "original": "695be5378121",
+      "small": "49c3c37ab6f0"
     },
     "privacy": {
-      "original": "6752c310ba82",
-      "small": "6dec2c81f82b"
+      "original": "ba021a336911",
+      "small": "bd46f32c1677"
     }
   },
   "it": {
+    "feed": {
+      "original": "3d749db9be5f",
+      "small": "cd3e16012d4f"
+    },
+    "profile": {
+      "original": "6690277b121f",
+      "small": "52ec1a2e38ee"
+    },
     "credits": {
-      "original": "7a32da89f584",
-      "small": "aa597d468f11"
+      "original": "1709cfeb47bb",
+      "small": "71da82a4c06e"
     },
     "privacy": {
-      "original": "3d02bc675eef",
-      "small": "1e247b0fb887"
+      "original": "b585612cb7c9",
+      "small": "3957ca23c04c"
     }
   }
 }

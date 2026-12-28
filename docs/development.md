@@ -18,8 +18,8 @@ the localized page entry points, while `components/` holds the layouts and prese
 footer through `PageShell`. Pages render at build time. Interactive parts such as the language dialog,
 FAQ search, product demo and account form use client components. The demo uses a sample profile
 and keeps the photo sharing choices in memory.
-Edit sample profiles in `messages/{locale}/home.json` and `discovery.json`. The home and download
-pages render these examples as text so the same profiles stay consistent across pages.
+Edit sample profiles in `messages/{locale}/home.json` and `discovery.json`. Refresh the feed and
+profile screenshots when changing the bios of Léa or Camille. The same text provides their image alternatives.
 
 `config/site.json` defines route paths, languages and which product pages appear in the main menu.
 The header uses those navigation flags, and the footer defines its own groups, including the FAQ and
@@ -54,8 +54,12 @@ Change `mobilePlatforms` and the related copy together when availability changes
 for the icons and share image, and `app/manifest.ts` defines the manifest icons. Colours, type and
 responsive layouts are in `app/globals.css`.
 
-To refresh the credits and consent screenshots, supply `{fr,en,es,it}/{credits,privacy}.png`,
-each at 780 × 1688 px. Pass its path explicitly. The source PNGs can be supplied from any location.
+Supply `{fr,en,es,it}/{feed,profile,credits,privacy}.png` at 780 × 1688 px. Capture the full
+390 × 844 Flutter view at 2×, including the toolbar and bottom navigation. Use the sample bios above
+and omit chat previews. The feed and profile tabs already include the app navigation. For the
+website previews of Credits and Consents, render the pages inside a preview-only Scaffold with
+`MainNavigationBar` below the body and `MainTab.profile` selected. The mobile app itself opens
+these pages on separate routes. Check the bottom labels in all four languages before converting.
 
 ```sh
 node scripts/export-app-screenshots.mjs /path/to/website-screenshots
