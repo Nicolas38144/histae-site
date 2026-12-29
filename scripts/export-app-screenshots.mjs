@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import site from '../config/site.json' with { type: 'json' };
+import { screens, screenshotVersion } from './app-screenshots.mjs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,11 +12,11 @@ const input = resolve(process.argv[2] ?? resolve(root, '../histae-app/build/prev
 let bytes = 0;
 let files = 0;
 const versions = {};
-for (const locale of ['fr', 'en', 'es', 'it']) {
+for (const locale of Object.keys(site.locales)) {
   const output = resolve(root, 'public/images/app', locale);
   versions[locale] = {};
   await mkdir(output, { recursive: true });
-  for (const screen of ['feed', 'profile', 'credits', 'privacy']) {
+  for (const screen of screens) {
     const source = sharp(resolve(input, locale, `${screen}.png`));
     const { width, height } = await source.metadata();
     if (width !== 780 || height !== 1688) {
@@ -29,8 +30,8 @@ for (const locale of ['fr', 'en', 'es', 'it']) {
     ]);
     bytes += original.length + small.length;
     versions[locale][screen] = {
-      original: createHash('sha256').update(original).digest('hex').slice(0, 12),
-      small: createHash('sha256').update(small).digest('hex').slice(0, 12),
+      original: screenshotVersion(original),
+      small: screenshotVersion(small),
     };
     files += 2;
   }

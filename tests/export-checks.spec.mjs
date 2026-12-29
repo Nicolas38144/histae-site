@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { expectedPages, parsePage, retired, verifyPageCsp } from "../scripts/seo-html.mjs";
+import versions from "../config/app-screenshots.json" with { type: "json" };
+import { expectedPages, locales, parsePage, retired, verifyPageCsp } from "../scripts/seo-html.mjs";
 
 test("every exported page has exact inline-script hashes and a bounded header", async () => {
   const { policies, fallback } = JSON.parse(await readFile(".generated/security-headers.json", "utf8"));
@@ -58,38 +59,81 @@ test("the profile demo goes straight to mutual photo sharing and resets both cho
   const demo = page.locator("#demo");
   await expect(demo.getByRole("group").getByRole("button")).toHaveCount(2);
   const next = demo.getByRole("button", { name: "Passer aux photos" });
-  await next.click();
+  await next.press("Enter");
   const choices = demo.getByRole("checkbox");
   const portrait = demo.getByRole("img");
-  await choices.first().check();
+  await expect(demo.locator("h3")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(choices.first()).toBeFocused();
+  await page.keyboard.press("Space");
   await expect(portrait).toHaveCount(0);
-  await choices.last().check();
+  await page.keyboard.press("Tab");
+  await expect(choices.last()).toBeFocused();
+  await page.keyboard.press("Space");
   await expect(portrait).toBeVisible();
-  await demo.getByRole("button", { name: "Recommencer" }).click();
-  await next.click();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Space");
+  await expect(portrait).toHaveCount(0);
+  await page.keyboard.press("Space");
+  await expect(portrait).toBeVisible();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(demo.getByRole("button", { name: "Recommencer" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(next).toBeVisible();
+  await next.press("Enter");
   await expect(choices.first()).not.toBeChecked();
   await expect(choices.last()).not.toBeChecked();
+  await expect(portrait).toHaveCount(0);
 });
 
-test("app previews preserve the entire phone screen below the site header", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/fr/");
-  await expect(page.locator(".app-screenshot")).toBeInViewport({ ratio: 1 });
+const previews = {
+  "": ["feed"],
+  "download/": ["feed", "profile"],
+  "pricing/": ["credits"],
+  "security/": ["privacy"],
+};
 
-  await page.setViewportSize({ width: 375, height: 667 });
-  for (const [route, count] of [["", 1], ["download/", 2], ["pricing/", 1], ["security/", 1]]) {
-    await page.goto("/fr/" + route);
-    const screens = page.locator(".phone-frame img");
-    await expect(screens).toHaveCount(count);
-    for (const screen of await screens.all()) {
-      const { width, height, available } = await screen.evaluate(async image => {
-        image.scrollIntoView({ block: "center", behavior: "instant" });
-        await image.decode();
-        const { width, height } = image.getBoundingClientRect();
-        return { width, height, available: innerHeight - document.querySelector(".site-header").offsetHeight };
+for (const [width, height, deviceScaleFactor] of [[375, 667, 2], [1280, 720, 1]]) {
+  test.describe(`app previews at ${width} × ${height}`, () => {
+    test.use({ viewport: { width, height }, deviceScaleFactor });
+
+    for (const locale of locales) {
+      test(`${locale} loads complete localized screens below the header`, async ({ page }) => {
+        const { home } = JSON.parse(await readFile(`messages/${locale}/home.json`, "utf8"));
+        const { discovery } = JSON.parse(await readFile(`messages/${locale}/discovery.json`, "utf8"));
+        const alternatives = {
+          feed: `${home.preview.name} — ${home.preview.bio}`,
+          profile: `${discovery.name} — ${discovery.bio}`,
+          credits: home.screens.credits,
+          privacy: home.screens.privacy,
+        };
+        for (const [route, names] of Object.entries(previews)) {
+          await page.goto(`/${locale}/${route}`);
+          const images = page.locator(".phone-frame img");
+          await expect(images).toHaveCount(names.length);
+          if (!route && width === 1280) {
+            await expect(page.locator(".app-screenshot")).toBeInViewport({ ratio: 1 });
+          }
+          for (const [index, name] of names.entries()) {
+            const image = images.nth(index);
+            await expect(image).toHaveAttribute("alt", alternatives[name]);
+            const size = await image.evaluate(async element => {
+              element.scrollIntoView({ block: "center", behavior: "instant" });
+              await element.decode();
+              const { width, height, top } = element.getBoundingClientRect();
+              const header = document.querySelector(".site-header").getBoundingClientRect();
+              return { width, height, top, headerBottom: header.bottom, src: element.currentSrc };
+            });
+            const version = versions[locale][name];
+            const file = deviceScaleFactor === 2 ? `${name}.webp?v=${version.original}` : `${name}-320.webp?v=${version.small}`;
+            expect(size.src).toBe(new URL(`/images/app/${locale}/${file}`, page.url()).href);
+            await expect(image).toBeInViewport({ ratio: 1 });
+            expect(size.top).toBeGreaterThanOrEqual(size.headerBottom);
+            expect(Math.abs(size.height - size.width * 844 / 390)).toBeLessThan(1);
+          }
+        }
       });
-      expect(height).toBeLessThanOrEqual(available);
-      expect(Math.abs(height - width * 844 / 390)).toBeLessThan(1);
     }
-  }
-});
+  });
+}

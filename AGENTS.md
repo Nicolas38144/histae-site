@@ -39,3 +39,11 @@ Le script `postbuild` contrôle le référencement et génère les en-têtes. Po
 
 - Si les commandes, les contrats ou les parcours changent, actualiser les guides concernés et la [feuille de route](ROADMAP.md). Dater les validations et préciser leur environnement.
 - Résumer les modifications, les vérifications effectuées et les limites restantes. Terminer chaque réponse par une proposition de message de commit en anglais pour chaque projet concerné.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

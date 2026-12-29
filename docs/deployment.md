@@ -1,8 +1,10 @@
 # Deployment
 
 `pnpm build` creates the Next.js static export in `out/`. The postbuild checks the export and
-writes `.generated/security-headers.caddy`. The Dockerfile builds with Node.js 24 and serves the
-result from `/srv` using its pinned Caddy image. The container runs as UID/GID 1000 on HTTP port 80.
+writes `.generated/security-headers.caddy`. Use Node.js 24 for local development, as in the
+[CI jobs](../.github/workflows/site.yml) that run Node.js directly.
+The [Dockerfile](../Dockerfile) builds the site with Node.js 26
+and serves the result from `/srv` using its pinned Caddy image. The container runs as UID/GID 1000 on HTTP port 80.
 Terminate public HTTPS at the edge.
 
 ```sh

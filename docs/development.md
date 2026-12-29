@@ -66,7 +66,9 @@ node scripts/export-app-screenshots.mjs /path/to/website-screenshots
 ```
 
 The converter writes 320 and 780 px WebP variants in `public/images/app/` and updates their
-cache versions in `config/app-screenshots.json`. Keep both outputs in the change. Review the
+cache versions in `config/app-screenshots.json`. Keep both outputs in the change.
+`pnpm test:unit` checks the set of 32 WebP files and compares their SHA-256 prefixes
+with every entry in the cache manifest. Review the
 localized alternatives in `messages/{locale}/home.json` if a screen changes. Use empty alternatives
 for decorative images, including the logos inside already named links.
 
@@ -99,7 +101,9 @@ pnpm test:unit
 Unit checks cover the SEO parser, JSON-LD serialization, API response validation and request
 handling. Playwright runs the account and keyboard navigation scenarios against a local
 development server. The export suite serves the build with its generated CSP and checks hashes,
-404s and browser behavior. The account browser tests use simulated responses.
+404s and browser behavior. It checks localized screenshots and their alternative text at
+375 × 667 and 1280 × 720, and exercises the photo sharing demo with the keyboard.
+The account browser tests use simulated responses for signed-out links and erasure flows.
 
 ```sh
 pnpm exec playwright install chromium

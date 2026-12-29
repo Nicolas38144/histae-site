@@ -44,6 +44,22 @@ async function simulateApi(page: Page, authenticated = false) {
   return state;
 }
 
+test("signed-out erasure links lead to the relevant section and require sign-in", async ({ page }) => {
+  const state = await simulateApi(page);
+  for (const [id, actions] of [["delete-account", 1], ["delete-data", 3]] as const) {
+    await page.goto(`/fr/account/data/#${id}`);
+    await expect(page.getByRole("button", { name: "Recevoir un code" })).toBeEnabled();
+    const section = page.locator(`#${id}:target`);
+    await expect(section.locator("h2")).toBeInViewport();
+    await expect(section.locator('a[href="#data-login"]')).toHaveCount(actions);
+    await expect(section.getByRole("button")).toHaveCount(0);
+    await section.getByRole("link").first().click();
+    await expect(page.locator("#data-login:target h2")).toBeInViewport();
+  }
+  expect(state.categories).toEqual([]);
+  expect(state.deleted).toBe(0);
+});
+
 test("SMS login permits partial erasure without requiring onboarding or a subscription", async ({ page }) => {
   const state = await simulateApi(page);
   await page.goto("/fr/account/data/");
@@ -98,6 +114,9 @@ test("account deletion uses a one-time token and displays acceptance rather than
   await expect(page.getByRole("status")).toContainText(requestId);
   await expect(page.getByRole("button", { name: "Supprimer mon compte", exact: true })).toHaveCount(0);
   expect(state.tokens).toBe(1); expect(state.deleted).toBe(1);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Recevoir un code" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Se déconnecter" })).toHaveCount(0);
 });
 
 test("a lost destructive response never claims successful deletion or retries automatically", async ({ page }) => {
